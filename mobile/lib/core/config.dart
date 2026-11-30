@@ -6,7 +6,7 @@
 class AppConfig {
   static const apiBaseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'https://krishi-plattform.vercel.app',
+    defaultValue: 'https://hadiana.com',
   );
 
   /// The website, for things the app sends people to (payment, KYC upload).
