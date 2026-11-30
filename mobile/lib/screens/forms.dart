@@ -97,7 +97,9 @@ class _PurchaseFormState extends State<PurchaseForm> with _Submit {
       submitLabel: l.actConfirmPurchase,
       busy: busy,
       error: error,
-      enabled: (int.tryParse(_animals.text) ?? 0) > 0 && (double.tryParse(_cost.text) ?? 0) > 0,
+      enabled: (int.tryParse(_animals.text) ?? 0) > 0 &&
+          (widget.batch.units <= 0 || (int.tryParse(_animals.text) ?? 0) <= widget.batch.units) &&
+          (double.tryParse(_cost.text) ?? 0) > 0,
       onSubmit: () => submit(() => context.api.postForm('/api/farmer/investments/${widget.batch.id}/purchase', {
             'animals': _animals.text,
             'total_cost': _cost.text,

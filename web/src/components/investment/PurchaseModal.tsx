@@ -73,6 +73,7 @@ export function PurchaseModal({
               id={ids.animals}
               type="number"
               min={1}
+              max={defaultAnimals || undefined}
               required
               inputMode="numeric"
               value={animals}

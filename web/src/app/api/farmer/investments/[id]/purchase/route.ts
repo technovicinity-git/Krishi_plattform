@@ -6,6 +6,7 @@ import { uploadUpdatePhoto } from "@/lib/investments/photos";
 import { createAnimalsForPurchase } from "@/lib/animals";
 import { notify, investmentParties } from "@/lib/notifications/notify";
 import { timeline } from "@/lib/investments/timeline";
+import { getCapitalSpent } from "@/lib/investments/spending";
 
 export const runtime = "nodejs";
 
@@ -60,7 +61,7 @@ export async function POST(
   const db = createAdminClient();
   const { data: inv } = await db
     .from("investments")
-    .select("id, current_stage")
+    .select("id, current_stage, units, amount")
     .eq("id", id)
     .eq("farmer_id", user.id)
     .maybeSingle();
@@ -69,6 +70,27 @@ export async function POST(
   if (inv.current_stage !== "awaiting_purchase") {
     return NextResponse.json(
       { error: "This batch is not waiting for a purchase" },
+      { status: 400 },
+    );
+  }
+
+  // No more animals than the investor paid for.
+  const funded = Number(inv.units ?? 0);
+  if (funded > 0 && parsed.data.animals > funded) {
+    return NextResponse.json(
+      { error: `This batch is funded for ${funded} ${funded === 1 ? "animal" : "animals"}; you can't record more` },
+      { status: 400 },
+    );
+  }
+
+  // The purchase plus the care money already requested may not exceed the
+  // money the investor put in (the same budget fund requests are held to).
+  const capital = Number(inv.amount ?? 0);
+  const { otherRequests: careCommitted } = await getCapitalSpent(inv.id, { includePending: true });
+  const maxCost = Math.max(0, capital - careCommitted);
+  if (parsed.data.total_cost > maxCost) {
+    return NextResponse.json(
+      { error: `The animals can cost at most ৳${maxCost.toLocaleString("en-IN")} (this batch's money, less the care money already requested)` },
       { status: 400 },
     );
   }
