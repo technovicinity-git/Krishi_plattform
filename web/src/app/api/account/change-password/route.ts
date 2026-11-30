@@ -22,6 +22,10 @@ export async function POST(request: Request) {
     if (!user) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
+    // Admins change their password in the console (longer rule, audit-logged).
+    if (user.role === "admin") {
+      return NextResponse.json({ error: "Use Krishi Console → Settings" }, { status: 403 });
+    }
 
     const body = await request.json();
     const parsed = schema.safeParse(body);

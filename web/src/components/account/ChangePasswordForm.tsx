@@ -5,7 +5,14 @@ import { useTranslations } from "next-intl";
 import { useDialog } from "@/components/ui/dialog-provider";
 import { FormPasswordInput } from "@/components/auth/FormPasswordInput";
 
-export function ChangePasswordForm() {
+export function ChangePasswordForm({
+  endpoint = "/api/account/change-password",
+  admin = false,
+}: {
+  endpoint?: string;
+  /** Admin accounts need a longer password (12+). */
+  admin?: boolean;
+} = {}) {
   const t = useTranslations("app.passwordForm");
   const tc = useTranslations("app.common");
   const { alert } = useDialog();
@@ -26,7 +33,7 @@ export function ChangePasswordForm() {
 
     setSubmitting(true);
     try {
-      const res = await fetch("/api/account/change-password", {
+      const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ currentPassword, newPassword }),
@@ -70,7 +77,7 @@ export function ChangePasswordForm() {
         onChange={setNewPassword}
         required
         autoComplete="new-password"
-        helper={t("helper")}
+        helper={admin ? t("helperAdmin") : t("helper")}
       />
       <FormPasswordInput
         label={t("confirm")}
