@@ -668,3 +668,41 @@ bool matchesQuery(String query, Iterable<Object?> fields) {
   if (q.isEmpty) return true;
   return fields.any((f) => f != null && '$f'.toLowerCase().contains(q));
 }
+
+/// Shows the first [initial] rows with a "Show all (n)" button for the rest.
+class CollapsibleColumn extends StatefulWidget {
+  const CollapsibleColumn({super.key, required this.children, this.initial = 5, this.divided = false});
+  final List<Widget> children;
+  final int initial;
+
+  /// Put a divider between rows (for rows inside one card).
+  final bool divided;
+
+  @override
+  State<CollapsibleColumn> createState() => _CollapsibleColumnState();
+}
+
+class _CollapsibleColumnState extends State<CollapsibleColumn> {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final all = widget.children;
+    final extra = all.length - widget.initial;
+    // Hiding a single row saves nothing.
+    final collapsed = !_open && extra > 1;
+    final rows = collapsed ? all.take(widget.initial).toList() : all;
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      for (var i = 0; i < rows.length; i++) ...[
+        rows[i],
+        if (widget.divided && i < rows.length - 1) const Divider(indent: 16, endIndent: 16),
+      ],
+      if (extra > 1)
+        TextButton.icon(
+          onPressed: () => setState(() => _open = !_open),
+          icon: Icon(_open ? Icons.expand_less : Icons.expand_more),
+          label: Text(_open ? context.l.showLess : context.l.showAllCount(all.length)),
+        ),
+    ]);
+  }
+}

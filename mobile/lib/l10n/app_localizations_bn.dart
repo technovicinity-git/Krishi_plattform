@@ -1765,4 +1765,45 @@ class AppLocalizationsBn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get yourSteward => 'আপনার স্টুয়ার্ড';
+
+  @override
+  String get yourStewardHint => 'ব্যাচ নিয়ে সাহায্য লাগলে কল করুন।';
+
+  @override
+  String requestLeftHint(String amount) {
+    return 'এই ব্যাচের টাকা থেকে আর $amount চাওয়া যাবে।';
+  }
+
+  @override
+  String get noBudgetLeft =>
+      'এই ব্যাচের সব টাকা চাওয়া হয়ে গেছে। আপনার স্টুয়ার্ডের সাথে কথা বলুন।';
+
+  @override
+  String moreThanLeft(String amount) {
+    return 'বাকি টাকার ($amount) চেয়ে বেশি';
+  }
+
+  @override
+  String purchaseMaxHint(String amount) {
+    return 'পশুর দাম সর্বোচ্চ $amount হতে পারে।';
+  }
+
+  @override
+  String showAllCount(int count) {
+    return 'সব দেখুন ($count)';
+  }
+
+  @override
+  String get showLess => 'কম দেখুন';
+
+  @override
+  String get searchAnimals => 'ট্যাগ, কানের ট্যাগ, জাত বা ব্যাচ দিয়ে খুঁজুন';
+
+  @override
+  String heldForSale(String amount) {
+    return 'সেটেলমেন্টের অপেক্ষায় থাকা বিক্রয়ের জন্য আরও $amount আটকে আছে।';
+  }
 }

@@ -1785,4 +1785,45 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get yourSteward => 'Your steward';
+
+  @override
+  String get yourStewardHint => 'Call them for help with your batches.';
+
+  @override
+  String requestLeftHint(String amount) {
+    return '$amount of this batch\'s money is left to request.';
+  }
+
+  @override
+  String get noBudgetLeft =>
+      'All of this batch\'s money has already been requested. Talk to your steward.';
+
+  @override
+  String moreThanLeft(String amount) {
+    return 'More than what is left ($amount)';
+  }
+
+  @override
+  String purchaseMaxHint(String amount) {
+    return 'The animals can cost at most $amount.';
+  }
+
+  @override
+  String showAllCount(int count) {
+    return 'Show all ($count)';
+  }
+
+  @override
+  String get showLess => 'Show less';
+
+  @override
+  String get searchAnimals => 'Search by tag, ear tag, breed or batch';
+
+  @override
+  String heldForSale(String amount) {
+    return '$amount more is held for a sale waiting to be settled.';
+  }
 }

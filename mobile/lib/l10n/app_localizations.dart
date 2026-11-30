@@ -3157,6 +3157,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{# farmer} other{# farmers}}'**
   String farmersCount(int count);
+
+  /// No description provided for @yourSteward.
+  ///
+  /// In en, this message translates to:
+  /// **'Your steward'**
+  String get yourSteward;
+
+  /// No description provided for @yourStewardHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Call them for help with your batches.'**
+  String get yourStewardHint;
+
+  /// No description provided for @requestLeftHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} of this batch\'s money is left to request.'**
+  String requestLeftHint(String amount);
+
+  /// No description provided for @noBudgetLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'All of this batch\'s money has already been requested. Talk to your steward.'**
+  String get noBudgetLeft;
+
+  /// No description provided for @moreThanLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'More than what is left ({amount})'**
+  String moreThanLeft(String amount);
+
+  /// No description provided for @purchaseMaxHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The animals can cost at most {amount}.'**
+  String purchaseMaxHint(String amount);
+
+  /// No description provided for @showAllCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all ({count})'**
+  String showAllCount(int count);
+
+  /// No description provided for @showLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get showLess;
+
+  /// No description provided for @searchAnimals.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by tag, ear tag, breed or batch'**
+  String get searchAnimals;
+
+  /// No description provided for @heldForSale.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} more is held for a sale waiting to be settled.'**
+  String heldForSale(String amount);
 }
 
 class _AppLocalizationsDelegate

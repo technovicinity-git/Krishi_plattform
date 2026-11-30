@@ -509,5 +509,15 @@
   "viewAsInvestor": "বিনিয়োগকারীরা যেভাবে দেখেন",
   "reviewInterests": "রিভিউ করুন",
   "planTerms": "প্ল্যান",
-  "farmersCount": "{count, plural, other{{count} জন কৃষক}}"
+  "farmersCount": "{count, plural, other{{count} জন কৃষক}}",
+  "yourSteward": "আপনার স্টুয়ার্ড",
+  "yourStewardHint": "ব্যাচ নিয়ে সাহায্য লাগলে কল করুন।",
+  "requestLeftHint": "এই ব্যাচের টাকা থেকে আর {amount} চাওয়া যাবে।",
+  "noBudgetLeft": "এই ব্যাচের সব টাকা চাওয়া হয়ে গেছে। আপনার স্টুয়ার্ডের সাথে কথা বলুন।",
+  "moreThanLeft": "বাকি টাকার ({amount}) চেয়ে বেশি",
+  "purchaseMaxHint": "পশুর দাম সর্বোচ্চ {amount} হতে পারে।",
+  "showAllCount": "সব দেখুন ({count})",
+  "showLess": "কম দেখুন",
+  "searchAnimals": "ট্যাগ, কানের ট্যাগ, জাত বা ব্যাচ দিয়ে খুঁজুন",
+  "heldForSale": "সেটেলমেন্টের অপেক্ষায় থাকা বিক্রয়ের জন্য আরও {amount} আটকে আছে।"
 }

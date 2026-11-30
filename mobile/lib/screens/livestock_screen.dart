@@ -16,13 +16,30 @@ class LivestockScreen extends StatefulWidget {
 
 class _LivestockScreenState extends State<LivestockScreen> {
   final _loader = GlobalKey<LoaderState<List<Animal>>>();
+  final _search = TextEditingController();
   String _filter = 'active';
 
-  bool _matches(Animal a) => switch (_filter) {
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  bool _inFilter(Animal a, String filter) => switch (filter) {
         'active' => a.status == 'active' || a.status == 'death_reported',
         'all' => true,
-        _ => a.status == _filter,
+        _ => a.status == filter,
       };
+
+  bool _matches(Animal a, String lang) =>
+      _inFilter(a, _filter) &&
+      matchesQuery(_search.text, [
+        a.tag,
+        a.earTag,
+        a.breed,
+        a.batch['reference'],
+        planName(lang, a.batch['planEn'] as String?, a.batch['planBn'] as String?),
+      ]);
 
   @override
   Widget build(BuildContext context) {
@@ -38,34 +55,32 @@ class _LivestockScreenState extends State<LivestockScreen> {
           return (data['animals'] as List).map((e) => Animal(Json.from(e as Map))).toList();
         },
         builder: (context, animals, reload) {
-          final shown = animals.where(_matches).toList();
+          final shown = animals.where((a) => _matches(a, lang)).toList();
+          int count(String f) => animals.where((a) => _inFilter(a, f)).length;
           return ListView(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
             children: [
               ResponsiveBody(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: Row(children: [
-                      for (final (key, text) in [
-                        ('active', l.filterActive),
-                        ('sold', l.filterSold),
-                        ('dead', l.filterDead),
-                        ('all', l.filterAll),
-                      ])
-                        Padding(
-                          padding: const EdgeInsets.only(right: 8),
-                          child: ChoiceChip(
-                            label: Text(text),
-                            selected: _filter == key,
-                            onSelected: (_) => setState(() => _filter = key),
-                          ),
-                        ),
-                    ]),
+                  if (animals.length > 5) ...[
+                    SearchField(controller: _search, hint: l.searchAnimals, onChanged: (_) => setState(() {})),
+                    const SizedBox(height: 10),
+                  ],
+                  FilterChips<String>(
+                    options: [
+                      ('active', l.filterActive, count('active')),
+                      ('sold', l.filterSold, count('sold')),
+                      ('dead', l.filterDead, count('dead')),
+                      ('all', l.filterAll, animals.length),
+                    ],
+                    selected: _filter,
+                    onSelected: (v) => setState(() => _filter = v),
                   ),
                   const SizedBox(height: 10),
                   if (shown.isEmpty)
-                    EmptyView(icon: Icons.pets_outlined, title: l.noAnimalsYet)
+                    animals.isEmpty
+                        ? EmptyView(icon: Icons.pets_outlined, title: l.noAnimalsYet)
+                        : EmptyView(icon: Icons.search_off, title: l.noMatches, body: l.noMatchesHint)
                   else
                     for (final a in shown)
                       Padding(

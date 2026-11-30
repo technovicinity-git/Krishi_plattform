@@ -791,5 +791,20 @@
   "reviewInterests": "Review",
   "planTerms": "Plan",
   "farmersCount": "{count, plural, one{# farmer} other{# farmers}}",
-  "@farmersCount": {"placeholders": {"count": {"type": "int"}}}
+  "@farmersCount": {"placeholders": {"count": {"type": "int"}}},
+  "yourSteward": "Your steward",
+  "yourStewardHint": "Call them for help with your batches.",
+  "requestLeftHint": "{amount} of this batch's money is left to request.",
+  "@requestLeftHint": {"placeholders": {"amount": {"type": "String"}}},
+  "noBudgetLeft": "All of this batch's money has already been requested. Talk to your steward.",
+  "moreThanLeft": "More than what is left ({amount})",
+  "@moreThanLeft": {"placeholders": {"amount": {"type": "String"}}},
+  "purchaseMaxHint": "The animals can cost at most {amount}.",
+  "@purchaseMaxHint": {"placeholders": {"amount": {"type": "String"}}},
+  "showAllCount": "Show all ({count})",
+  "@showAllCount": {"placeholders": {"count": {"type": "int"}}},
+  "showLess": "Show less",
+  "searchAnimals": "Search by tag, ear tag, breed or batch",
+  "heldForSale": "{amount} more is held for a sale waiting to be settled.",
+  "@heldForSale": {"placeholders": {"amount": {"type": "String"}}}
 }

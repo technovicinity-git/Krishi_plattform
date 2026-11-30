@@ -92,6 +92,8 @@ class _PurchaseFormState extends State<PurchaseForm> with _Submit {
   @override
   Widget build(BuildContext context) {
     final l = context.l;
+    final max = widget.batch.purchaseMax;
+    final costTooHigh = max != null && (double.tryParse(_cost.text) ?? 0) > max;
     return FormSheet(
       title: l.purchaseTitle,
       submitLabel: l.actConfirmPurchase,
@@ -99,7 +101,8 @@ class _PurchaseFormState extends State<PurchaseForm> with _Submit {
       error: error,
       enabled: (int.tryParse(_animals.text) ?? 0) > 0 &&
           (widget.batch.units <= 0 || (int.tryParse(_animals.text) ?? 0) <= widget.batch.units) &&
-          (double.tryParse(_cost.text) ?? 0) > 0,
+          (double.tryParse(_cost.text) ?? 0) > 0 &&
+          !costTooHigh,
       onSubmit: () => submit(() => context.api.postForm('/api/farmer/investments/${widget.batch.id}/purchase', {
             'animals': _animals.text,
             'total_cost': _cost.text,
@@ -111,7 +114,9 @@ class _PurchaseFormState extends State<PurchaseForm> with _Submit {
         TextField(controller: _animals, keyboardType: TextInputType.number, inputFormatters: [FilteringTextInputFormatter.digitsOnly],
             decoration: _dec(l.animalsBought), onChanged: (_) => setState(() {})),
         TextField(controller: _cost, keyboardType: const TextInputType.numberWithOptions(decimal: true), inputFormatters: _money,
-            decoration: _dec(l.totalCost), onChanged: (_) => setState(() {})),
+            decoration: _dec(l.totalCost, helper: max == null ? null : l.purchaseMaxHint(bdt(max)))
+                .copyWith(errorText: costTooHigh ? l.moreThanLeft(bdt(max)) : null),
+            onChanged: (_) => setState(() {})),
         TextField(controller: _breed, decoration: _dec(l.optional(l.breed))),
         TextField(controller: _weight, keyboardType: const TextInputType.numberWithOptions(decimal: true), inputFormatters: _money,
             decoration: _dec(l.optional(l.avgWeight))),
@@ -140,12 +145,15 @@ class _FundRequestFormState extends State<FundRequestForm> with _Submit {
   Widget build(BuildContext context) {
     final l = context.l;
     final lang = context.lang;
+    final left = widget.batch.requestLeft;
+    final amount = double.tryParse(_amount.text) ?? 0;
+    final tooMuch = left != null && amount > left;
     return FormSheet(
       title: l.fundRequestTitle,
       submitLabel: l.send,
       busy: busy,
       error: error,
-      enabled: (double.tryParse(_amount.text) ?? 0) > 0,
+      enabled: amount > 0 && !tooMuch,
       onSubmit: () => submit(() => context.api.post('/api/farmer/fund-requests', {
             'investment_id': widget.batch.id,
             'purpose': _purpose,
@@ -153,6 +161,7 @@ class _FundRequestFormState extends State<FundRequestForm> with _Submit {
             if (_note.text.trim().isNotEmpty) 'note': _note.text.trim(),
           })),
       children: [
+        if (left != null && left <= 0) InfoBanner(text: l.noBudgetLeft, tone: Tone.warning),
         ChoiceField(
           label: l.purpose,
           value: _purpose,
@@ -160,7 +169,9 @@ class _FundRequestFormState extends State<FundRequestForm> with _Submit {
           onChanged: (v) => setState(() => _purpose = v ?? _purpose),
         ),
         TextField(controller: _amount, keyboardType: const TextInputType.numberWithOptions(decimal: true), inputFormatters: _money,
-            decoration: _dec(l.amountBdt, helper: l.budgetLeftHint), onChanged: (_) => setState(() {})),
+            decoration: _dec(l.amountBdt, helper: left == null ? l.budgetLeftHint : l.requestLeftHint(bdt(left)))
+                .copyWith(errorText: tooMuch ? l.moreThanLeft(bdt(left)) : null),
+            onChanged: (_) => setState(() {})),
         TextField(controller: _note, minLines: 2, maxLines: 4, decoration: _dec(l.optional(l.note))),
       ],
     );
