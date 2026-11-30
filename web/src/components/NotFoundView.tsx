@@ -7,8 +7,7 @@ export interface NotFoundLink {
 
 /**
  * The 404 screen: logo, a big "404", a short message and links home.
- * Plain markup (no next-intl), so it also works in global-not-found, which
- * renders outside every layout and provider.
+ * Plain markup (no next-intl), so the site and the console can both use it.
  */
 export function NotFoundView({
   title,
@@ -23,7 +22,7 @@ export function NotFoundView({
   body: React.ReactNode;
   primary: NotFoundLink;
   secondary?: NotFoundLink;
-  /** A second language line under the message (global page only). */
+  /** An extra line under the message. */
   extra?: React.ReactNode;
   homeHref?: string;
   fullScreen?: boolean;
@@ -39,8 +38,8 @@ export function NotFoundView({
       <div className="flex w-full max-w-[520px] flex-col items-center gap-6 text-center">
         {fullScreen && (
           <Link href={homeHref} aria-label="Krishi" className="mb-2 block">
-            {/* eslint-disable-next-line @next/next/no-img-element -- plain img: this page may render outside next/image's setup */}
-            <img src="/logo.png" alt="Krishi" width={168} height={62} className="h-[62px] w-auto object-contain" />
+            {/* eslint-disable-next-line @next/next/no-img-element -- small static logo, no resizing needed */}
+            <img src="/logo.png" alt="Krishi" width={240} height={88} className="h-[88px] w-auto object-contain" />
           </Link>
         )}
         <p className="font-serif text-[88px] leading-none text-brand sm:text-[112px]">404</p>

@@ -13,11 +13,6 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: appRoot,
   },
-  // The site has several root layouts (site, admin console), so the 404 for
-  // unknown URLs is app/global-not-found.tsx.
-  experimental: {
-    globalNotFound: true,
-  },
   // pdfkit reads its own font metric files from disk at runtime, so load it
   // with Node's require instead of bundling it.
   serverExternalPackages: ["pdfkit"],
