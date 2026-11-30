@@ -3061,6 +3061,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You got from this batch'**
   String get mpTotal;
+
+  /// No description provided for @searchFarmers.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name or phone'**
+  String get searchFarmers;
+
+  /// No description provided for @searchBatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by batch, plan or name'**
+  String get searchBatches;
+
+  /// No description provided for @noMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches your search'**
+  String get noMatches;
+
+  /// No description provided for @noMatchesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another word or clear the filter.'**
+  String get noMatchesHint;
+
+  /// No description provided for @farmerActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get farmerActive;
+
+  /// No description provided for @needsFarmer.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a farmer'**
+  String get needsFarmer;
+
+  /// No description provided for @contactSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get contactSection;
+
+  /// No description provided for @addedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get addedLabel;
+
+  /// No description provided for @activatedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Activated'**
+  String get activatedLabel;
+
+  /// No description provided for @noFarmerBatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No batches assigned to this farmer yet.'**
+  String get noFarmerBatches;
+
+  /// No description provided for @noPlanInterests.
+  ///
+  /// In en, this message translates to:
+  /// **'No investor has shown interest yet.'**
+  String get noPlanInterests;
+
+  /// No description provided for @noPlanBatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No batches from this plan yet.'**
+  String get noPlanBatches;
+
+  /// No description provided for @viewAsInvestor.
+  ///
+  /// In en, this message translates to:
+  /// **'See it as investors do'**
+  String get viewAsInvestor;
+
+  /// No description provided for @reviewInterests.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get reviewInterests;
+
+  /// No description provided for @planTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan'**
+  String get planTerms;
+
+  /// No description provided for @farmersCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{# farmer} other{# farmers}}'**
+  String farmersCount(int count);
 }
 
 class _AppLocalizationsDelegate

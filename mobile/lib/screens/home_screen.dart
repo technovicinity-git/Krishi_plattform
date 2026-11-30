@@ -116,7 +116,7 @@ class HomeScreen extends StatelessWidget {
         tone: Tone.info,
         title: l.awaitingFarmerTitle(d.awaitingFarmer),
         text: l.awaitingFarmerBody,
-        onTap: () => context.go('/batches'),
+        onTap: () => context.go('/batches?filter=needs_farmer'),
       ));
     }
     return [for (final c in cards) Padding(padding: const EdgeInsets.only(bottom: 10), child: c)];

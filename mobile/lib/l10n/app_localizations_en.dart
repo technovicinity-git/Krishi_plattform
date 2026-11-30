@@ -1729,4 +1729,60 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mpTotal => 'You got from this batch';
+
+  @override
+  String get searchFarmers => 'Search by name or phone';
+
+  @override
+  String get searchBatches => 'Search by batch, plan or name';
+
+  @override
+  String get noMatches => 'Nothing matches your search';
+
+  @override
+  String get noMatchesHint => 'Try another word or clear the filter.';
+
+  @override
+  String get farmerActive => 'Active';
+
+  @override
+  String get needsFarmer => 'Needs a farmer';
+
+  @override
+  String get contactSection => 'Contact';
+
+  @override
+  String get addedLabel => 'Added';
+
+  @override
+  String get activatedLabel => 'Activated';
+
+  @override
+  String get noFarmerBatches => 'No batches assigned to this farmer yet.';
+
+  @override
+  String get noPlanInterests => 'No investor has shown interest yet.';
+
+  @override
+  String get noPlanBatches => 'No batches from this plan yet.';
+
+  @override
+  String get viewAsInvestor => 'See it as investors do';
+
+  @override
+  String get reviewInterests => 'Review';
+
+  @override
+  String get planTerms => 'Plan';
+
+  @override
+  String farmersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# farmers',
+      one: '# farmer',
+    );
+    return '$_temp0';
+  }
 }

@@ -1710,4 +1710,59 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get mpTotal => 'এই ব্যাচ থেকে আপনি পেয়েছেন';
+
+  @override
+  String get searchFarmers => 'নাম বা ফোন নম্বর দিয়ে খুঁজুন';
+
+  @override
+  String get searchBatches => 'ব্যাচ, প্ল্যান বা নাম দিয়ে খুঁজুন';
+
+  @override
+  String get noMatches => 'আপনার খোঁজের সাথে কিছু মেলেনি';
+
+  @override
+  String get noMatchesHint => 'অন্য শব্দ দিয়ে খুঁজুন বা ফিল্টার সরিয়ে দিন।';
+
+  @override
+  String get farmerActive => 'সক্রিয়';
+
+  @override
+  String get needsFarmer => 'কৃষক দরকার';
+
+  @override
+  String get contactSection => 'যোগাযোগ';
+
+  @override
+  String get addedLabel => 'যোগ করা হয়েছে';
+
+  @override
+  String get activatedLabel => 'চালু হয়েছে';
+
+  @override
+  String get noFarmerBatches => 'এই কৃষককে এখনো কোনো ব্যাচ দেওয়া হয়নি।';
+
+  @override
+  String get noPlanInterests => 'এখনো কোনো বিনিয়োগকারী আগ্রহ দেখাননি।';
+
+  @override
+  String get noPlanBatches => 'এই প্ল্যান থেকে এখনো কোনো ব্যাচ নেই।';
+
+  @override
+  String get viewAsInvestor => 'বিনিয়োগকারীরা যেভাবে দেখেন';
+
+  @override
+  String get reviewInterests => 'রিভিউ করুন';
+
+  @override
+  String get planTerms => 'প্ল্যান';
+
+  @override
+  String farmersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count জন কৃষক',
+    );
+    return '$_temp0';
+  }
 }

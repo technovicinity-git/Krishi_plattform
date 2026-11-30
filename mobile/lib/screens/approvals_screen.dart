@@ -18,6 +18,7 @@ class ApprovalsScreen extends StatefulWidget {
 
 class _ApprovalsScreenState extends State<ApprovalsScreen> {
   final _loader = GlobalKey<LoaderState<Json>>();
+  String _type = 'all'; // all | interests | deaths | sales | funds | expenses
 
   Future<void> _decided(Future<bool> decision) async {
     if (await decision) _loader.currentState?.reload();
@@ -47,24 +48,40 @@ class _ApprovalsScreenState extends State<ApprovalsScreen> {
               EmptyView(icon: Icons.task_alt, title: l.nothingToApprove, body: l.nothingToApproveHint),
             ]);
           }
+          final groups = [
+            ('interests', l.interestsToReview, interests.length),
+            ('deaths', l.deathReportsTitle, deaths.length),
+            ('sales', l.salesTitle, sales.length),
+            ('funds', l.fundRequestsTitle, funds.length),
+            ('expenses', l.expensesTitle, expenses.length),
+          ].where((g) => g.$3 > 0).toList();
+          // A type that has nothing left (just approved) falls back to all.
+          final type = groups.any((g) => g.$1 == _type) ? _type : 'all';
+          bool show(String t) => type == 'all' || type == t;
           return ListView(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
             children: [
               ResponsiveBody(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  if (interests.isNotEmpty) _Group(title: l.interestsToReview, count: interests.length, children: [
+                  if (groups.length > 1)
+                    FilterChips<String>(
+                      options: [('all', l.filterAll, groups.fold<int>(0, (s, g) => s + g.$3)), ...groups],
+                      selected: type,
+                      onSelected: (v) => setState(() => _type = v),
+                    ),
+                  if (interests.isNotEmpty && show('interests')) _Group(title: l.interestsToReview, count: interests.length, children: [
                     for (final i in interests) _interest(context, i),
                   ]),
-                  if (deaths.isNotEmpty) _Group(title: l.deathReportsTitle, count: deaths.length, children: [
+                  if (deaths.isNotEmpty && show('deaths')) _Group(title: l.deathReportsTitle, count: deaths.length, children: [
                     for (final d in deaths) _death(context, d),
                   ]),
-                  if (sales.isNotEmpty) _Group(title: l.salesTitle, count: sales.length, children: [
+                  if (sales.isNotEmpty && show('sales')) _Group(title: l.salesTitle, count: sales.length, children: [
                     for (final s in sales) _sale(context, s),
                   ]),
-                  if (funds.isNotEmpty) _Group(title: l.fundRequestsTitle, count: funds.length, children: [
+                  if (funds.isNotEmpty && show('funds')) _Group(title: l.fundRequestsTitle, count: funds.length, children: [
                     for (final f in funds) _fund(context, f),
                   ]),
-                  if (expenses.isNotEmpty) _Group(title: l.expensesTitle, count: expenses.length, children: [
+                  if (expenses.isNotEmpty && show('expenses')) _Group(title: l.expensesTitle, count: expenses.length, children: [
                     for (final e in expenses) _expense(context, e),
                   ]),
                 ]),

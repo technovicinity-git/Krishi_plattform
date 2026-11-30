@@ -774,5 +774,22 @@
   "@mpMonthlyTotal": {"placeholders": {"count": {"type": "int"}}},
   "mpTopup": "Rest of the share, paid at settlement",
   "mpKept": "Monthly pay above the share (you keep it)",
-  "mpTotal": "You got from this batch"
+  "mpTotal": "You got from this batch",
+  "searchFarmers": "Search by name or phone",
+  "searchBatches": "Search by batch, plan or name",
+  "noMatches": "Nothing matches your search",
+  "noMatchesHint": "Try another word or clear the filter.",
+  "farmerActive": "Active",
+  "needsFarmer": "Needs a farmer",
+  "contactSection": "Contact",
+  "addedLabel": "Added",
+  "activatedLabel": "Activated",
+  "noFarmerBatches": "No batches assigned to this farmer yet.",
+  "noPlanInterests": "No investor has shown interest yet.",
+  "noPlanBatches": "No batches from this plan yet.",
+  "viewAsInvestor": "See it as investors do",
+  "reviewInterests": "Review",
+  "planTerms": "Plan",
+  "farmersCount": "{count, plural, one{# farmer} other{# farmers}}",
+  "@farmersCount": {"placeholders": {"count": {"type": "int"}}}
 }
