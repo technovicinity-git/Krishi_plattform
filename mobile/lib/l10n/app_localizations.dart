@@ -3217,6 +3217,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{amount} more is held for a sale waiting to be settled.'**
   String heldForSale(String amount);
+
+  /// No description provided for @interestFilterOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get interestFilterOpen;
+
+  /// No description provided for @interestFilterInvested.
+  ///
+  /// In en, this message translates to:
+  /// **'Invested'**
+  String get interestFilterInvested;
+
+  /// No description provided for @interestFilterClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get interestFilterClosed;
+
+  /// No description provided for @viewPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'View plan'**
+  String get viewPlan;
+
+  /// No description provided for @expectedProfit.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated profit'**
+  String get expectedProfit;
+
+  /// No description provided for @expectedProfitRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{min} – {max}'**
+  String expectedProfitRange(String min, String max);
+
+  /// No description provided for @roiDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'An estimate, not a guaranteed return. The actual result is known after the sale and settlement.'**
+  String get roiDisclaimer;
+
+  /// No description provided for @searchInterests.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by plan, reference or steward'**
+  String get searchInterests;
 }
 
 class _AppLocalizationsDelegate

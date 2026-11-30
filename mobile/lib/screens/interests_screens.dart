@@ -14,8 +14,28 @@ import '../ui/widgets.dart';
 // Investor: interests, the steps from an approved interest to a batch
 // (identity → payout account → payment → Krishi's check), and the KYC form.
 
-class InterestsScreen extends StatelessWidget {
+class InterestsScreen extends StatefulWidget {
   const InterestsScreen({super.key});
+
+  @override
+  State<InterestsScreen> createState() => _InterestsScreenState();
+}
+
+class _InterestsScreenState extends State<InterestsScreen> {
+  final _search = TextEditingController();
+  String _filter = 'all'; // all | open | invested | closed
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  static String _group(String status) => switch (status) {
+        'submitted' || 'under_review' || 'approved' || 'onboarding' => 'open',
+        'converted' => 'invested',
+        _ => 'closed',
+      };
 
   @override
   Widget build(BuildContext context) {
@@ -35,12 +55,35 @@ class InterestsScreen extends StatelessWidget {
               Center(child: FilledButton(onPressed: () => context.go('/plans'), child: Text(l.browsePlans))),
             ]);
           }
+          int count(String g) => items.where((i) => _group(i.status) == g).length;
+          final shown = items
+              .where((i) => _filter == 'all' || _group(i.status) == _filter)
+              .where((i) => matchesQuery(_search.text, [i.reference, i.plan(lang), i.stewardName]))
+              .toList();
           return ListView(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
             children: [
               ResponsiveBody(
-                child: Column(children: [
-                  for (final i in items)
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  if (items.length > 4) ...[
+                    SearchField(controller: _search, hint: l.searchInterests, onChanged: (_) => setState(() {})),
+                    const SizedBox(height: 10),
+                  ],
+                  if (items.length > 1) ...[
+                    FilterChips<String>(
+                      options: [
+                        ('all', l.filterAll, items.length),
+                        ('open', l.interestFilterOpen, count('open')),
+                        ('invested', l.interestFilterInvested, count('invested')),
+                        ('closed', l.interestFilterClosed, count('closed')),
+                      ],
+                      selected: _filter,
+                      onSelected: (v) => setState(() => _filter = v),
+                    ),
+                    const SizedBox(height: 10),
+                  ],
+                  if (shown.isEmpty) EmptyView(icon: Icons.search_off, title: l.noMatches, body: l.noMatchesHint),
+                  for (final i in shown)
                     Padding(
                       padding: const EdgeInsets.only(bottom: 10),
                       child: Card(
@@ -64,14 +107,34 @@ class InterestsScreen extends StatelessWidget {
                               const SizedBox(height: 6),
                               InfoBanner(text: l.interestNotApproved(i.rejectionReason!), tone: Tone.danger),
                             ],
-                            if (i.readyToPay) ...[
-                              const SizedBox(height: 10),
-                              FilledButton(onPressed: () => context.push('/onboarding/${i.reference}'), child: Text(l.continuePayment)),
-                            ],
-                            if (i.investmentId != null) ...[
-                              const SizedBox(height: 10),
-                              OutlinedButton(onPressed: () => context.push('/batches/${i.investmentId}'), child: Text(l.openBatch)),
-                            ],
+                            const SizedBox(height: 10),
+                            Row(children: [
+                              if (i.offeringId != null)
+                                Expanded(
+                                  child: OutlinedButton(
+                                    onPressed: () => context.push('/plans/${i.offeringId}'),
+                                    child: Text(l.viewPlan),
+                                  ),
+                                ),
+                              if (i.readyToPay) ...[
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: FilledButton(
+                                    onPressed: () => context.push('/onboarding/${i.reference}'),
+                                    child: Text(l.continuePayment),
+                                  ),
+                                ),
+                              ],
+                              if (i.investmentId != null) ...[
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: FilledButton(
+                                    onPressed: () => context.push('/batches/${i.investmentId}'),
+                                    child: Text(l.openBatch),
+                                  ),
+                                ),
+                              ],
+                            ]),
                           ]),
                         ),
                       ),

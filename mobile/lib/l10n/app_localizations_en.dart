@@ -1826,4 +1826,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String heldForSale(String amount) {
     return '$amount more is held for a sale waiting to be settled.';
   }
+
+  @override
+  String get interestFilterOpen => 'In progress';
+
+  @override
+  String get interestFilterInvested => 'Invested';
+
+  @override
+  String get interestFilterClosed => 'Closed';
+
+  @override
+  String get viewPlan => 'View plan';
+
+  @override
+  String get expectedProfit => 'Estimated profit';
+
+  @override
+  String expectedProfitRange(String min, String max) {
+    return '$min – $max';
+  }
+
+  @override
+  String get roiDisclaimer =>
+      'An estimate, not a guaranteed return. The actual result is known after the sale and settlement.';
+
+  @override
+  String get searchInterests => 'Search by plan, reference or steward';
 }

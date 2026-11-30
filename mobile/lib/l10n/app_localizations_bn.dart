@@ -1806,4 +1806,31 @@ class AppLocalizationsBn extends AppLocalizations {
   String heldForSale(String amount) {
     return 'সেটেলমেন্টের অপেক্ষায় থাকা বিক্রয়ের জন্য আরও $amount আটকে আছে।';
   }
+
+  @override
+  String get interestFilterOpen => 'চলমান';
+
+  @override
+  String get interestFilterInvested => 'বিনিয়োগ হয়েছে';
+
+  @override
+  String get interestFilterClosed => 'বন্ধ';
+
+  @override
+  String get viewPlan => 'প্ল্যান দেখুন';
+
+  @override
+  String get expectedProfit => 'আনুমানিক মুনাফা';
+
+  @override
+  String expectedProfitRange(String min, String max) {
+    return '$min – $max';
+  }
+
+  @override
+  String get roiDisclaimer =>
+      'এটি আনুমানিক হিসাব, নিশ্চিত রিটার্ন নয়। আসল ফলাফল বিক্রয় ও সেটেলমেন্টের পরে জানা যাবে।';
+
+  @override
+  String get searchInterests => 'প্ল্যান, রেফারেন্স বা স্টুয়ার্ড দিয়ে খুঁজুন';
 }

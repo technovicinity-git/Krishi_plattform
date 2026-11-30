@@ -224,6 +224,9 @@ class _Header extends StatelessWidget {
           KeyValue(l.invested, bdt(b.amount), bold: true),
           KeyValue(l.unitsCount(b.units), l.monthsCount(b.durationMonths)),
           KeyValue(l.estReturn, roiText(b.roiMin, b.roiMax)),
+          if (b.viewerRole == 'investor' && b.stage != 'settled' && b.roiMax > 0)
+            KeyValue(l.expectedProfit,
+                l.expectedProfitRange(bdt(b.amount * b.roiMin / 100), bdt(b.amount * b.roiMax / 100))),
           const Divider(height: 22),
           _Person(role: l.steward, name: b.stewardName, phone: b.stewardPhone),
           _Person(role: l.farmer, name: b.farmerName ?? l.notAssigned, phone: b.farmerPhone),
