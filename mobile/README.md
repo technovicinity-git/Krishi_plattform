@@ -44,7 +44,7 @@ Settings (all `--dart-define`):
 
 | Name | Default | |
 |---|---|---|
-| `API_BASE_URL` | `https://krishi-plattform.vercel.app` | Backend the app calls |
+| `API_BASE_URL` | `https://hadiana.com` | Backend the app calls |
 | `WEB_BASE_URL` | same as `API_BASE_URL` | Website the app opens for payment, KYC, sign-up |
 
 Release builds must use **https**; plain http is only allowed in debug builds
