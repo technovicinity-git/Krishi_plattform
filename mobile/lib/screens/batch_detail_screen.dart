@@ -224,8 +224,11 @@ class _Header extends StatelessWidget {
           KeyValue(l.invested, bdt(b.amount), bold: true),
           KeyValue(l.unitsCount(b.units), l.monthsCount(b.durationMonths)),
           KeyValue(l.estReturn, roiText(b.roiMin, b.roiMax)),
+          if (b.viewerRole == 'investor' && b.stage != 'settled' && b.roiMax > 0)
+            KeyValue(l.expectedProfit,
+                l.expectedProfitRange(bdt(b.amount * b.roiMin / 100), bdt(b.amount * b.roiMax / 100))),
           const Divider(height: 22),
-          _Person(role: l.steward, name: b.stewardName),
+          _Person(role: l.steward, name: b.stewardName, phone: b.stewardPhone),
           _Person(role: l.farmer, name: b.farmerName ?? l.notAssigned, phone: b.farmerPhone),
           if (b.isSteward) _Person(role: l.investor, name: b.investorName, phone: b.investorPhone),
         ]),
@@ -485,8 +488,8 @@ class _AnimalsCard extends StatelessWidget {
       padding: EdgeInsets.zero,
       child: animals.isEmpty
           ? Padding(padding: const EdgeInsets.all(16), child: Text(l.noAnimals))
-          : Column(children: [
-              for (final a in animals) ...[
+          : CollapsibleColumn(divided: true, children: [
+              for (final a in animals) Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 ListTile(
                   onTap: () async {
                     final changed = await showAnimalSheet(context, animal: a, role: b.viewerRole);
@@ -516,8 +519,7 @@ class _AnimalsCard extends StatelessWidget {
                       onReject: () => onDecide(Decisions.death(context, a.id, approve: false)),
                     ),
                   ),
-                if (a != animals.last) const Divider(indent: 16, endIndent: 16),
-              ],
+              ]),
             ]),
     );
   }
@@ -538,8 +540,8 @@ class _FundRequestsCard extends StatelessWidget {
       padding: EdgeInsets.zero,
       child: items.isEmpty
           ? Padding(padding: const EdgeInsets.all(16), child: Text(l.noFundRequests))
-          : Column(children: [
-              for (final r in items) ...[
+          : CollapsibleColumn(divided: true, children: [
+              for (final r in items) Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 ListTile(
                   title: Text(label(lang, 'purpose', r.purpose), style: const TextStyle(fontWeight: FontWeight.w600)),
                   subtitle: Text([
@@ -560,8 +562,7 @@ class _FundRequestsCard extends StatelessWidget {
                       onReject: () => onDecide(Decisions.fundRequest(context, r.id, approve: false)),
                     ),
                   ),
-                if (r != items.last) const Divider(indent: 16, endIndent: 16),
-              ],
+              ]),
             ]),
     );
   }
@@ -582,8 +583,8 @@ class _ExpensesCard extends StatelessWidget {
       padding: EdgeInsets.zero,
       child: items.isEmpty
           ? Padding(padding: const EdgeInsets.all(16), child: Text(l.noExpenses))
-          : Column(children: [
-              for (final e in items) ...[
+          : CollapsibleColumn(divided: true, children: [
+              for (final e in items) Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 ListTile(
                   leading: e.receiptUrl != null ? PhotoThumb(e.receiptUrl!, size: 44) : null,
                   title: Text(label(lang, 'purpose', e.category), style: const TextStyle(fontWeight: FontWeight.w600)),
@@ -606,8 +607,7 @@ class _ExpensesCard extends StatelessWidget {
                       onReject: () => onDecide(Decisions.expense(context, e.id, approve: false)),
                     ),
                   ),
-                if (e != items.last) const Divider(indent: 16, endIndent: 16),
-              ],
+              ]),
             ]),
     );
   }
@@ -626,7 +626,7 @@ class _Timeline extends StatelessWidget {
       title: l.timelineTitle,
       child: items.isEmpty
           ? Text(l.noUpdates)
-          : Column(children: [
+          : CollapsibleColumn(children: [
               for (final u in items)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 14),

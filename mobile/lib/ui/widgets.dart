@@ -606,3 +606,103 @@ class ChoiceField extends StatelessWidget {
         onChanged: onChanged,
       );
 }
+
+/// Search box for filtering a list on the device.
+class SearchField extends StatelessWidget {
+  const SearchField({super.key, required this.controller, required this.hint, required this.onChanged});
+  final TextEditingController controller;
+  final String hint;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<TextEditingValue>(
+        valueListenable: controller,
+        builder: (context, value, _) => TextField(
+          controller: controller,
+          onChanged: onChanged,
+          textInputAction: TextInputAction.search,
+          decoration: InputDecoration(
+            prefixIcon: const Icon(Icons.search),
+            hintText: hint,
+            suffixIcon: value.text.isEmpty
+                ? null
+                : IconButton(
+                    icon: const Icon(Icons.close),
+                    onPressed: () {
+                      controller.clear();
+                      onChanged('');
+                    },
+                  ),
+          ),
+        ),
+      );
+}
+
+/// A row of choice chips that scrolls sideways. Each option is (value, label, count?).
+class FilterChips<T> extends StatelessWidget {
+  const FilterChips({super.key, required this.options, required this.selected, required this.onSelected});
+  final List<(T, String, int?)> options;
+  final T selected;
+  final ValueChanged<T> onSelected;
+
+  @override
+  Widget build(BuildContext context) => SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(children: [
+          for (final (value, text, count) in options)
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: ChoiceChip(
+                label: Text(count == null ? text : '$text ($count)'),
+                selected: value == selected,
+                onSelected: (_) => onSelected(value),
+              ),
+            ),
+        ]),
+      );
+}
+
+/// Lower-case text for matching a search query (null-safe).
+bool matchesQuery(String query, Iterable<Object?> fields) {
+  final q = query.trim().toLowerCase();
+  if (q.isEmpty) return true;
+  return fields.any((f) => f != null && '$f'.toLowerCase().contains(q));
+}
+
+/// Shows the first [initial] rows with a "Show all (n)" button for the rest.
+class CollapsibleColumn extends StatefulWidget {
+  const CollapsibleColumn({super.key, required this.children, this.initial = 5, this.divided = false});
+  final List<Widget> children;
+  final int initial;
+
+  /// Put a divider between rows (for rows inside one card).
+  final bool divided;
+
+  @override
+  State<CollapsibleColumn> createState() => _CollapsibleColumnState();
+}
+
+class _CollapsibleColumnState extends State<CollapsibleColumn> {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final all = widget.children;
+    final extra = all.length - widget.initial;
+    // Hiding a single row saves nothing.
+    final collapsed = !_open && extra > 1;
+    final rows = collapsed ? all.take(widget.initial).toList() : all;
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      for (var i = 0; i < rows.length; i++) ...[
+        rows[i],
+        if (widget.divided && i < rows.length - 1) const Divider(indent: 16, endIndent: 16),
+      ],
+      if (extra > 1)
+        TextButton.icon(
+          onPressed: () => setState(() => _open = !_open),
+          icon: Icon(_open ? Icons.expand_less : Icons.expand_more),
+          label: Text(_open ? context.l.showLess : context.l.showAllCount(all.length)),
+        ),
+    ]);
+  }
+}

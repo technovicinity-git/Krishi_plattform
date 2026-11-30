@@ -135,6 +135,7 @@ class Dashboard {
   int get pendingExpenses => (j['pendingExpenses'] as num?)?.toInt() ?? 0;
   List<Json> get needsPurchase => _list(j['needsPurchase']);
   List<Json> get moneyToSend => _list(j['moneyToSend']);
+  Json? get steward => (j['steward'] as Map?)?.cast<String, dynamic>();
 
   // Steward
   Json get pending => (j['pending'] as Map?)?.cast<String, dynamic>() ?? const {};
@@ -321,6 +322,12 @@ class InvestmentDetail {
   String? get farmerName => _str(_person('farmer')?['fullName']);
   String? get farmerPhone => _str(_person('farmer')?['phone']);
   String? get stewardName => _str(_person('steward')?['fullName']);
+  String? get stewardPhone => _str(_person('steward')?['phone']);
+
+  /// Farmer only: money left to request, and the most the animals may cost.
+  Json? get _budget => (j['budget'] as Map?)?.cast<String, dynamic>();
+  double? get requestLeft => _budget == null ? null : _num(_budget!['requestLeft']);
+  double? get purchaseMax => _budget == null ? null : _num(_budget!['purchaseMax']);
 
   Stats get stats => Stats((j['stats'] as Map).cast<String, dynamic>());
   Sale? get sale => j['sale'] is Map ? Sale((j['sale'] as Map).cast<String, dynamic>()) : null;
@@ -367,6 +374,8 @@ class WalletData {
   WalletData(this.j);
   final Json j;
   double get balance => _num(j['balance']);
+  /// Money held for a sale waiting to be settled (not in balance).
+  double get held => _num(j['held']);
   double get pending => _num(j['pending']);
   double get earned => _num(j['earned']);
   double get withdrawn => _num(j['withdrawn']);

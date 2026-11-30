@@ -499,7 +499,18 @@ class _InterestFormState extends State<_InterestForm> {
         Card(
           child: Padding(
             padding: const EdgeInsets.all(14),
-            child: KeyValue(l.totalAmount, bdt(p.unitPrice * _units), bold: true, valueColor: KColors.greenDeep),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              KeyValue(l.totalAmount, bdt(p.unitPrice * _units), bold: true, valueColor: KColors.greenDeep),
+              if (p.roiMax > 0) ...[
+                KeyValue(
+                  '${l.expectedProfit} (${roiText(p.roiMin, p.roiMax)})',
+                  l.expectedProfitRange(bdt(p.unitPrice * _units * p.roiMin / 100), bdt(p.unitPrice * _units * p.roiMax / 100)),
+                ),
+                KeyValue(l.duration, l.monthsCount(p.durationMonths)),
+                const SizedBox(height: 4),
+                Text(l.roiDisclaimer, style: const TextStyle(fontSize: 12, color: KColors.inkMuted)),
+              ],
+            ]),
           ),
         ),
         TextField(controller: _message, minLines: 2, maxLines: 4, decoration: InputDecoration(labelText: l.optional(l.note))),

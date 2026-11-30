@@ -5,6 +5,7 @@ import { getInvestmentDetail } from "@/lib/investments/detail";
 import { totalLossBlocker } from "@/lib/investments/total-loss";
 import { getReviewForInvestment } from "@/lib/reviews";
 import { getBatchMonthlyPay } from "@/lib/investments/monthly-pay";
+import { getCapitalSpent } from "@/lib/investments/spending";
 
 export const runtime = "nodejs";
 
@@ -87,6 +88,23 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
         }
       : null;
 
+  // Farmer: what is left of the batch's money (same rules as the purchase and
+  // fund request APIs), and the steward's phone to call them.
+  let budget: { requestLeft: number; purchaseMax: number } | null = null;
+  let stewardPhone: string | null = null;
+  if (access.role === "farmer") {
+    const capital = Number(inv.amount ?? 0);
+    const [spent, { data: steward }] = await Promise.all([
+      getCapitalSpent(id, { includePending: true }),
+      createAdminClient().from("users").select("phone").eq("id", inv.steward.id).maybeSingle(),
+    ]);
+    budget = {
+      requestLeft: Math.max(0, capital - spent.released),
+      purchaseMax: Math.max(0, capital - spent.otherRequests),
+    };
+    stewardPhone = steward?.phone ?? null;
+  }
+
   // Phone numbers only for the people who need to call each other.
   const showPhones = access.role !== "investor";
   return json({
@@ -95,6 +113,8 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
     viewerRole: access.role,
     investor: { ...inv.investor, phone: access.role === "steward" ? inv.investor.phone : null },
     farmer: inv.farmer ? { ...inv.farmer, phone: showPhones ? inv.farmer.phone : null } : null,
+    steward: { ...inv.steward, phone: stewardPhone },
+    budget,
     sale: inv.sale
       ? { ...inv.sale, buyerPhone: access.role === "investor" ? null : inv.sale.buyerPhone }
       : null,

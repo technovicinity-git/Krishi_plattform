@@ -6,8 +6,31 @@ import '../core/models.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 
-class BatchesScreen extends StatelessWidget {
-  const BatchesScreen({super.key});
+class BatchesScreen extends StatefulWidget {
+  const BatchesScreen({super.key, this.filter});
+
+  /// Filter to open with, e.g. "needs_farmer" from the home screen.
+  final String? filter;
+
+  @override
+  State<BatchesScreen> createState() => _BatchesScreenState();
+}
+
+class _BatchesScreenState extends State<BatchesScreen> {
+  final _search = TextEditingController();
+  late String _filter = widget.filter ?? 'all'; // all | active | needs_farmer | settled
+
+  @override
+  void didUpdateWidget(BatchesScreen old) {
+    super.didUpdateWidget(old);
+    if (widget.filter != old.filter && widget.filter != null) _filter = widget.filter!;
+  }
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -34,13 +57,51 @@ class BatchesScreen extends StatelessWidget {
               ),
             ]);
           }
-          final active = items.where((i) => !i.settled).toList();
-          final settled = items.where((i) => i.settled).toList();
+          final lang = context.lang;
+          final needsFarmer = items.where((i) => i.stage == 'awaiting_farmer').length;
+          final filter = _filter == 'needs_farmer' && needsFarmer == 0 ? 'all' : _filter;
+          final shown = items.where((i) {
+            final ok = switch (filter) {
+              'active' => !i.settled,
+              'settled' => i.settled,
+              'needs_farmer' => i.stage == 'awaiting_farmer',
+              _ => true,
+            };
+            return ok &&
+                matchesQuery(_search.text, [
+                  i.reference,
+                  i.plan(lang),
+                  i.investorName,
+                  i.farmerName,
+                  i.stewardName,
+                  label(lang, 'stage', i.stage),
+                ]);
+          }).toList();
+          final active = shown.where((i) => !i.settled).toList();
+          final settled = shown.where((i) => i.settled).toList();
+          // Search and filters only help once there are a few batches.
+          final tools = items.length > 3 || filter != 'all';
           return ListView(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
             children: [
               ResponsiveBody(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  if (tools) ...[
+                    SearchField(controller: _search, hint: l.searchBatches, onChanged: (_) => setState(() {})),
+                    const SizedBox(height: 10),
+                    FilterChips<String>(
+                      options: [
+                        ('all', l.filterAll, items.length),
+                        ('active', l.activeBatches, items.where((i) => !i.settled).length),
+                        if (me.isSteward && needsFarmer > 0) ('needs_farmer', l.needsFarmer, needsFarmer),
+                        ('settled', l.settledBatches, items.where((i) => i.settled).length),
+                      ],
+                      selected: filter,
+                      onSelected: (v) => setState(() => _filter = v),
+                    ),
+                    const SizedBox(height: 4),
+                  ],
+                  if (shown.isEmpty) EmptyView(icon: Icons.search_off, title: l.noMatches, body: l.noMatchesHint),
                   if (active.isNotEmpty) ...[
                     _Heading('${l.activeBatches} (${active.length})'),
                     for (final i in active) BatchCard(item: i),

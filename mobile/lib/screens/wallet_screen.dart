@@ -133,6 +133,10 @@ class _WalletScreenState extends State<WalletScreen> {
                       ),
                       const SizedBox(height: 6),
                       Text(l.minimumWithdrawal(bdt(w.minimum)), style: const TextStyle(color: Colors.white70, fontSize: 12)),
+                      if (w.held > 0) ...[
+                        const SizedBox(height: 4),
+                        Text(l.heldForSale(bdt(w.held)), style: const TextStyle(color: Colors.white, fontSize: 12.5, fontWeight: FontWeight.w600)),
+                      ],
                     ]),
                   ),
                 ),

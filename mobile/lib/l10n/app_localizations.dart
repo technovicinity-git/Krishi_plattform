@@ -3061,6 +3061,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You got from this batch'**
   String get mpTotal;
+
+  /// No description provided for @searchFarmers.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name or phone'**
+  String get searchFarmers;
+
+  /// No description provided for @searchBatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by batch, plan or name'**
+  String get searchBatches;
+
+  /// No description provided for @noMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches your search'**
+  String get noMatches;
+
+  /// No description provided for @noMatchesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another word or clear the filter.'**
+  String get noMatchesHint;
+
+  /// No description provided for @farmerActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get farmerActive;
+
+  /// No description provided for @needsFarmer.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a farmer'**
+  String get needsFarmer;
+
+  /// No description provided for @contactSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get contactSection;
+
+  /// No description provided for @addedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get addedLabel;
+
+  /// No description provided for @activatedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Activated'**
+  String get activatedLabel;
+
+  /// No description provided for @noFarmerBatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No batches assigned to this farmer yet.'**
+  String get noFarmerBatches;
+
+  /// No description provided for @noPlanInterests.
+  ///
+  /// In en, this message translates to:
+  /// **'No investor has shown interest yet.'**
+  String get noPlanInterests;
+
+  /// No description provided for @noPlanBatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No batches from this plan yet.'**
+  String get noPlanBatches;
+
+  /// No description provided for @viewAsInvestor.
+  ///
+  /// In en, this message translates to:
+  /// **'See it as investors do'**
+  String get viewAsInvestor;
+
+  /// No description provided for @reviewInterests.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get reviewInterests;
+
+  /// No description provided for @planTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan'**
+  String get planTerms;
+
+  /// No description provided for @farmersCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{# farmer} other{# farmers}}'**
+  String farmersCount(int count);
+
+  /// No description provided for @yourSteward.
+  ///
+  /// In en, this message translates to:
+  /// **'Your steward'**
+  String get yourSteward;
+
+  /// No description provided for @yourStewardHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Call them for help with your batches.'**
+  String get yourStewardHint;
+
+  /// No description provided for @requestLeftHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} of this batch\'s money is left to request.'**
+  String requestLeftHint(String amount);
+
+  /// No description provided for @noBudgetLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'All of this batch\'s money has already been requested. Talk to your steward.'**
+  String get noBudgetLeft;
+
+  /// No description provided for @moreThanLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'More than what is left ({amount})'**
+  String moreThanLeft(String amount);
+
+  /// No description provided for @purchaseMaxHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The animals can cost at most {amount}.'**
+  String purchaseMaxHint(String amount);
+
+  /// No description provided for @showAllCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all ({count})'**
+  String showAllCount(int count);
+
+  /// No description provided for @showLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get showLess;
+
+  /// No description provided for @searchAnimals.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by tag, ear tag, breed or batch'**
+  String get searchAnimals;
+
+  /// No description provided for @heldForSale.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} more is held for a sale waiting to be settled.'**
+  String heldForSale(String amount);
+
+  /// No description provided for @interestFilterOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get interestFilterOpen;
+
+  /// No description provided for @interestFilterInvested.
+  ///
+  /// In en, this message translates to:
+  /// **'Invested'**
+  String get interestFilterInvested;
+
+  /// No description provided for @interestFilterClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get interestFilterClosed;
+
+  /// No description provided for @viewPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'View plan'**
+  String get viewPlan;
+
+  /// No description provided for @expectedProfit.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated profit'**
+  String get expectedProfit;
+
+  /// No description provided for @expectedProfitRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{min} – {max}'**
+  String expectedProfitRange(String min, String max);
+
+  /// No description provided for @roiDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'An estimate, not a guaranteed return. The actual result is known after the sale and settlement.'**
+  String get roiDisclaimer;
+
+  /// No description provided for @searchInterests.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by plan, reference or steward'**
+  String get searchInterests;
 }
 
 class _AppLocalizationsDelegate

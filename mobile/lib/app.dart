@@ -110,7 +110,7 @@ class _KrishiAppState extends State<KrishiApp> {
           routes: [
             GoRoute(path: '/home', pageBuilder: (_, _) => const NoTransitionPage(child: HomeScreen())),
             GoRoute(path: '/plans', pageBuilder: (_, _) => const NoTransitionPage(child: PlansScreen())),
-            GoRoute(path: '/batches', pageBuilder: (_, _) => const NoTransitionPage(child: BatchesScreen())),
+            GoRoute(path: '/batches', pageBuilder: (_, state) => NoTransitionPage(child: BatchesScreen(filter: state.uri.queryParameters['filter']))),
             GoRoute(path: '/approvals', pageBuilder: (_, _) => const NoTransitionPage(child: ApprovalsScreen())),
             GoRoute(path: '/livestock', pageBuilder: (_, _) => const NoTransitionPage(child: LivestockScreen())),
             GoRoute(path: '/wallet', pageBuilder: (_, _) => const NoTransitionPage(child: WalletScreen())),
@@ -135,7 +135,17 @@ class _KrishiAppState extends State<KrishiApp> {
         ),
         GoRoute(path: '/kyc', parentNavigatorKey: _rootKey, builder: (_, _) => const KycScreen()),
         GoRoute(path: '/farmers', parentNavigatorKey: _rootKey, builder: (_, _) => const FarmersScreen()),
+        GoRoute(
+          path: '/farmers/:id',
+          parentNavigatorKey: _rootKey,
+          builder: (_, state) => FarmerDetailScreen(id: state.pathParameters['id']!),
+        ),
         GoRoute(path: '/steward-plans', parentNavigatorKey: _rootKey, builder: (_, _) => const StewardPlansScreen()),
+        GoRoute(
+          path: '/steward-plans/:id',
+          parentNavigatorKey: _rootKey,
+          builder: (_, state) => StewardPlanDetailScreen(id: state.pathParameters['id']!),
+        ),
         GoRoute(path: '/profile', parentNavigatorKey: _rootKey, builder: (_, _) => const ProfileScreen()),
         GoRoute(path: '/transactions', parentNavigatorKey: _rootKey, builder: (_, _) => const TransactionsScreen()),
         GoRoute(path: '/notifications', parentNavigatorKey: _rootKey, builder: (_, _) => const NotificationsScreen()),

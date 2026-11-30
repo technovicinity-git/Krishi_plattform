@@ -1729,4 +1729,128 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mpTotal => 'You got from this batch';
+
+  @override
+  String get searchFarmers => 'Search by name or phone';
+
+  @override
+  String get searchBatches => 'Search by batch, plan or name';
+
+  @override
+  String get noMatches => 'Nothing matches your search';
+
+  @override
+  String get noMatchesHint => 'Try another word or clear the filter.';
+
+  @override
+  String get farmerActive => 'Active';
+
+  @override
+  String get needsFarmer => 'Needs a farmer';
+
+  @override
+  String get contactSection => 'Contact';
+
+  @override
+  String get addedLabel => 'Added';
+
+  @override
+  String get activatedLabel => 'Activated';
+
+  @override
+  String get noFarmerBatches => 'No batches assigned to this farmer yet.';
+
+  @override
+  String get noPlanInterests => 'No investor has shown interest yet.';
+
+  @override
+  String get noPlanBatches => 'No batches from this plan yet.';
+
+  @override
+  String get viewAsInvestor => 'See it as investors do';
+
+  @override
+  String get reviewInterests => 'Review';
+
+  @override
+  String get planTerms => 'Plan';
+
+  @override
+  String farmersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# farmers',
+      one: '# farmer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get yourSteward => 'Your steward';
+
+  @override
+  String get yourStewardHint => 'Call them for help with your batches.';
+
+  @override
+  String requestLeftHint(String amount) {
+    return '$amount of this batch\'s money is left to request.';
+  }
+
+  @override
+  String get noBudgetLeft =>
+      'All of this batch\'s money has already been requested. Talk to your steward.';
+
+  @override
+  String moreThanLeft(String amount) {
+    return 'More than what is left ($amount)';
+  }
+
+  @override
+  String purchaseMaxHint(String amount) {
+    return 'The animals can cost at most $amount.';
+  }
+
+  @override
+  String showAllCount(int count) {
+    return 'Show all ($count)';
+  }
+
+  @override
+  String get showLess => 'Show less';
+
+  @override
+  String get searchAnimals => 'Search by tag, ear tag, breed or batch';
+
+  @override
+  String heldForSale(String amount) {
+    return '$amount more is held for a sale waiting to be settled.';
+  }
+
+  @override
+  String get interestFilterOpen => 'In progress';
+
+  @override
+  String get interestFilterInvested => 'Invested';
+
+  @override
+  String get interestFilterClosed => 'Closed';
+
+  @override
+  String get viewPlan => 'View plan';
+
+  @override
+  String get expectedProfit => 'Estimated profit';
+
+  @override
+  String expectedProfitRange(String min, String max) {
+    return '$min – $max';
+  }
+
+  @override
+  String get roiDisclaimer =>
+      'An estimate, not a guaranteed return. The actual result is known after the sale and settlement.';
+
+  @override
+  String get searchInterests => 'Search by plan, reference or steward';
 }

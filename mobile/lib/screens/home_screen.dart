@@ -116,7 +116,7 @@ class HomeScreen extends StatelessWidget {
         tone: Tone.info,
         title: l.awaitingFarmerTitle(d.awaitingFarmer),
         text: l.awaitingFarmerBody,
-        onTap: () => context.go('/batches'),
+        onTap: () => context.go('/batches?filter=needs_farmer'),
       ));
     }
     return [for (final c in cards) Padding(padding: const EdgeInsets.only(bottom: 10), child: c)];
@@ -149,13 +149,39 @@ class HomeScreen extends StatelessWidget {
 
   Widget _farmerStats(BuildContext context, Dashboard d) {
     final l = context.l;
-    return StatGrid(children: [
-      StatCard(label: l.statActiveBatches, value: '${d.activeBatches}', hint: l.unitsCount(d.activeUnits),
-          icon: Icons.inventory_2_outlined, highlight: true, onTap: () => context.go('/batches')),
-      StatCard(label: l.statPendingFunds, value: '${d.pendingFundRequests}', icon: Icons.payments_outlined),
-      StatCard(label: l.statPendingExpenses, value: '${d.pendingExpenses}', icon: Icons.receipt_long_outlined),
-      StatCard(label: l.statWallet, value: bdt(d.walletBalance), icon: Icons.account_balance_wallet_outlined,
-          onTap: () => context.go('/wallet')),
+    final steward = d.steward;
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      StatGrid(children: [
+        StatCard(label: l.statActiveBatches, value: '${d.activeBatches}', hint: l.unitsCount(d.activeUnits),
+            icon: Icons.inventory_2_outlined, highlight: true, onTap: () => context.go('/batches?filter=active')),
+        // Requests and expenses are listed on each batch.
+        StatCard(label: l.statPendingFunds, value: '${d.pendingFundRequests}', icon: Icons.payments_outlined,
+            onTap: () => context.go('/batches?filter=active')),
+        StatCard(label: l.statPendingExpenses, value: '${d.pendingExpenses}', icon: Icons.receipt_long_outlined,
+            onTap: () => context.go('/batches?filter=active')),
+        StatCard(label: l.statWallet, value: bdt(d.walletBalance), icon: Icons.account_balance_wallet_outlined,
+            onTap: () => context.go('/wallet')),
+      ]),
+      if (steward != null) ...[
+        const SizedBox(height: 12),
+        Card(
+          child: ListTile(
+            leading: const CircleAvatar(
+              backgroundColor: KColors.brandTint,
+              child: Icon(Icons.support_agent, color: KColors.greenDeep),
+            ),
+            title: Text('${steward['name'] ?? l.steward}', style: const TextStyle(fontWeight: FontWeight.w700)),
+            subtitle: Text('${l.yourSteward} · ${l.yourStewardHint}'),
+            trailing: steward['phone'] == null
+                ? null
+                : IconButton.filledTonal(
+                    tooltip: l.call,
+                    icon: const Icon(Icons.call),
+                    onPressed: () => callPhone('${steward['phone']}'),
+                  ),
+          ),
+        ),
+      ],
     ]);
   }
 

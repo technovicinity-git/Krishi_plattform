@@ -1710,4 +1710,127 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get mpTotal => 'এই ব্যাচ থেকে আপনি পেয়েছেন';
+
+  @override
+  String get searchFarmers => 'নাম বা ফোন নম্বর দিয়ে খুঁজুন';
+
+  @override
+  String get searchBatches => 'ব্যাচ, প্ল্যান বা নাম দিয়ে খুঁজুন';
+
+  @override
+  String get noMatches => 'আপনার খোঁজের সাথে কিছু মেলেনি';
+
+  @override
+  String get noMatchesHint => 'অন্য শব্দ দিয়ে খুঁজুন বা ফিল্টার সরিয়ে দিন।';
+
+  @override
+  String get farmerActive => 'সক্রিয়';
+
+  @override
+  String get needsFarmer => 'কৃষক দরকার';
+
+  @override
+  String get contactSection => 'যোগাযোগ';
+
+  @override
+  String get addedLabel => 'যোগ করা হয়েছে';
+
+  @override
+  String get activatedLabel => 'চালু হয়েছে';
+
+  @override
+  String get noFarmerBatches => 'এই কৃষককে এখনো কোনো ব্যাচ দেওয়া হয়নি।';
+
+  @override
+  String get noPlanInterests => 'এখনো কোনো বিনিয়োগকারী আগ্রহ দেখাননি।';
+
+  @override
+  String get noPlanBatches => 'এই প্ল্যান থেকে এখনো কোনো ব্যাচ নেই।';
+
+  @override
+  String get viewAsInvestor => 'বিনিয়োগকারীরা যেভাবে দেখেন';
+
+  @override
+  String get reviewInterests => 'রিভিউ করুন';
+
+  @override
+  String get planTerms => 'প্ল্যান';
+
+  @override
+  String farmersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count জন কৃষক',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get yourSteward => 'আপনার স্টুয়ার্ড';
+
+  @override
+  String get yourStewardHint => 'ব্যাচ নিয়ে সাহায্য লাগলে কল করুন।';
+
+  @override
+  String requestLeftHint(String amount) {
+    return 'এই ব্যাচের টাকা থেকে আর $amount চাওয়া যাবে।';
+  }
+
+  @override
+  String get noBudgetLeft =>
+      'এই ব্যাচের সব টাকা চাওয়া হয়ে গেছে। আপনার স্টুয়ার্ডের সাথে কথা বলুন।';
+
+  @override
+  String moreThanLeft(String amount) {
+    return 'বাকি টাকার ($amount) চেয়ে বেশি';
+  }
+
+  @override
+  String purchaseMaxHint(String amount) {
+    return 'পশুর দাম সর্বোচ্চ $amount হতে পারে।';
+  }
+
+  @override
+  String showAllCount(int count) {
+    return 'সব দেখুন ($count)';
+  }
+
+  @override
+  String get showLess => 'কম দেখুন';
+
+  @override
+  String get searchAnimals => 'ট্যাগ, কানের ট্যাগ, জাত বা ব্যাচ দিয়ে খুঁজুন';
+
+  @override
+  String heldForSale(String amount) {
+    return 'সেটেলমেন্টের অপেক্ষায় থাকা বিক্রয়ের জন্য আরও $amount আটকে আছে।';
+  }
+
+  @override
+  String get interestFilterOpen => 'চলমান';
+
+  @override
+  String get interestFilterInvested => 'বিনিয়োগ হয়েছে';
+
+  @override
+  String get interestFilterClosed => 'বন্ধ';
+
+  @override
+  String get viewPlan => 'প্ল্যান দেখুন';
+
+  @override
+  String get expectedProfit => 'আনুমানিক মুনাফা';
+
+  @override
+  String expectedProfitRange(String min, String max) {
+    return '$min – $max';
+  }
+
+  @override
+  String get roiDisclaimer =>
+      'এটি আনুমানিক হিসাব, নিশ্চিত রিটার্ন নয়। আসল ফলাফল বিক্রয় ও সেটেলমেন্টের পরে জানা যাবে।';
+
+  @override
+  String get searchInterests => 'প্ল্যান, রেফারেন্স বা স্টুয়ার্ড দিয়ে খুঁজুন';
 }

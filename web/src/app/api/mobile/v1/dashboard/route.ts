@@ -100,15 +100,21 @@ export async function GET(request: Request) {
   };
 
   if (user.role === "farmer") {
-    const [pendingFunds, pendingExpenses, { data: sales }] = await Promise.all([
+    const [pendingFunds, pendingExpenses, { data: sales }, { data: me }] = await Promise.all([
       count("fund_requests", "pending"),
       count("expenses", "pending"),
       ids.length
         ? db.from("investment_sales").select("investment_id, sale_amount, funds_returned, funds_from_wallet, status").in("investment_id", ids).eq("status", "awaiting_remittance")
         : Promise.resolve({ data: [] as Array<{ investment_id: string; sale_amount: number; funds_returned: number; funds_from_wallet: number; status: string }> }),
+      // The steward who added this farmer, to call from the home screen.
+      db.from("users").select("assigned_steward_id").eq("id", user.id).maybeSingle(),
     ]);
+    const { data: steward } = me?.assigned_steward_id
+      ? await db.from("users").select("full_name, phone").eq("id", me.assigned_steward_id).maybeSingle()
+      : { data: null };
     return json({
       ...base,
+      steward: steward ? { name: steward.full_name, phone: steward.phone } : null,
       pendingFundRequests: pendingFunds,
       pendingExpenses,
       needsPurchase: active.filter((i) => i.current_stage === "awaiting_purchase").map((i) => ({ id: i.id, reference: i.reference })),
