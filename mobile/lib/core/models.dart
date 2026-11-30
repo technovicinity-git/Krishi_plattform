@@ -165,7 +165,12 @@ class Sale {
   String get status => _str(j['status']) ?? '';
   double get saleAmount => _num(j['saleAmount']);
   double get fundsReturned => _num(j['fundsReturned']);
-  double get toSend => saleAmount + fundsReturned;
+  /// The part of [fundsReturned] taken from the farmer's wallet at settlement.
+  double get fundsFromWallet => _num(j['fundsFromWallet']);
+  /// What the farmer sends: sale money + unspent money her wallet doesn't cover.
+  double get toSend => j['toSend'] != null ? _num(j['toSend']) : saleAmount + fundsReturned - fundsFromWallet;
+  /// Unspent fund money the farmer sends herself.
+  double get cashReturn => (fundsReturned - fundsFromWallet).clamp(0, double.infinity).toDouble();
   int get animalsSold => (j['animalsSold'] as num?)?.toInt() ?? 0;
   String? get saleDate => _str(j['saleDate']);
   String? get buyerName => _str(j['buyerName']);

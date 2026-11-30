@@ -408,6 +408,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get fundsReturned => 'ফেরতযোগ্য অব্যবহৃত তহবিল';
 
   @override
+  String get fundsFromWallet => 'সেটেলমেন্টে আপনার ওয়ালেট থেকে কাটা হবে';
+
+  @override
   String get salePendingReview =>
       'স্টুয়ার্ডের বিক্রয় নিশ্চিত করার অপেক্ষায়।';
 

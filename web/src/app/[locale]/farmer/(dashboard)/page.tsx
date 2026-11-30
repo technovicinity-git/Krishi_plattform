@@ -7,6 +7,7 @@ import { cn } from "@/lib/cn";
 import { formatBDT } from "@/lib/utils";
 import { NavIcon, type NavIconName } from "@/components/dashboard/NavIcon";
 import { FarmerBatchCard } from "@/components/farmer/FarmerBatchCard";
+import { saleAmountToSend } from "@/lib/investments/detail";
 import {
   EmptyState,
   PageHeader,
@@ -41,6 +42,7 @@ interface SaleRow {
   status: string;
   sale_amount: number | string;
   funds_returned: number | string | null;
+  funds_from_wallet: number | string | null;
   rejection_reason: string | null;
   remit_rejection_reason: string | null;
 }
@@ -87,7 +89,7 @@ export default async function FarmerDashboard() {
     ids.length
       ? db
           .from("investment_sales")
-          .select("investment_id, status, sale_amount, funds_returned, rejection_reason, remit_rejection_reason")
+          .select("investment_id, status, sale_amount, funds_returned, funds_from_wallet, rejection_reason, remit_rejection_reason")
           .in("investment_id", ids)
       : Promise.resolve({ data: [] as SaleRow[] }),
     db.from("fund_requests").select("status").eq("farmer_id", user.id).eq("status", "pending"),
@@ -117,8 +119,9 @@ export default async function FarmerDashboard() {
     if (a.current_stage === "awaiting_purchase") {
       todos.push({ key: `buy-${a.id}`, icon: "tag", text: t("todoBuy", { plan: planName(a) }), href, cta: t("todoBuyCta") });
     } else if (sale?.status === "awaiting_remittance") {
-      const returned = Number(sale.funds_returned ?? 0);
-      const amount = formatBDT(Number(sale.sale_amount) + returned);
+      // Unspent fund money she sends herself (the rest comes from her wallet).
+      const returned = Math.max(0, Number(sale.funds_returned ?? 0) - Number(sale.funds_from_wallet ?? 0));
+      const amount = formatBDT(saleAmountToSend(sale));
       todos.push(
         sale.remit_rejection_reason
           ? { key: `send-${a.id}`, icon: "coins", text: t("todoSendAgain", { plan: planName(a), reason: sale.remit_rejection_reason }), href, cta: t("todoSendCta"), urgent: true }

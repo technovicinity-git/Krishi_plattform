@@ -102,9 +102,9 @@ export default async function AdminSaleDetailPage({
           {awaitingDecision && b && (
             <SettleSaleActions
               saleId={sale.id}
-              amount={sale.saleAmount + sale.fundsReturned}
+              amount={sale.toSend}
               outcomeText={outcomeText}
-              totalLoss={sale.kind === "total_loss" && sale.fundsReturned === 0}
+              totalLoss={sale.kind === "total_loss" && sale.toSend === 0}
             />
           )}
           {monthlyPay && (monthlyPay.start || monthlyPay.payments.length > 0) && (
@@ -121,6 +121,9 @@ export default async function AdminSaleDetailPage({
             <DetailRow label="Fund requests approved" value={formatBDT(inv.stats.fundsDisbursed)} />
             <DetailRow label="Paid out of capital" value={formatBDT(inv.stats.fundsReleased)} />
             <DetailRow label="Unspent fund money returned" value={formatBDT(sale.fundsReturned)} />
+            {sale.fundsFromWallet > 0 && (
+              <DetailRow label="…of it taken from the farmer's wallet" value={formatBDT(sale.fundsFromWallet)} />
+            )}
             <DetailRow label="Spent on the batch" value={formatBDT(Math.max(0, inv.stats.fundsReleased - sale.fundsReturned))} />
             <DetailRow label="Expenses approved" value={formatBDT(inv.stats.expensesApproved)} />
             <DetailRow label="Category" value={inv.offering.categoryName} />

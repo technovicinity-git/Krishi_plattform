@@ -79,7 +79,13 @@ export async function WalletView({
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label={t("available")} value={formatBDT(wallet.balance)} tone="brand" icon="wallet"
-          hint={wallet.balance > 0 && wallet.balance < WITHDRAWAL_MIN ? t("belowMin", { min: formatBDT(WITHDRAWAL_MIN) }) : undefined} />
+          hint={
+            wallet.held > 0
+              ? t("heldForSale", { amount: formatBDT(wallet.held) })
+              : wallet.balance > 0 && wallet.balance < WITHDRAWAL_MIN
+                ? t("belowMin", { min: formatBDT(WITHDRAWAL_MIN) })
+                : undefined
+          } />
         <StatCard label={t("pending")} value={formatBDT(wallet.pending)} tone={wallet.pending > 0 ? "warning" : "default"} />
         <StatCard label={t("earned")} value={formatBDT(wallet.earned)} />
         <StatCard label={t("withdrawn")} value={formatBDT(wallet.withdrawn)} />

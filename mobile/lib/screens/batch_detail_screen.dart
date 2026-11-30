@@ -292,7 +292,7 @@ class _SaleCard extends StatelessWidget {
       return switch (s.status) {
         'awaiting_remittance' => s.remitRejectionReason != null
             ? (l.remitRejected(s.remitRejectionReason!), Tone.danger)
-            : (b.isFarmer ? l.totalLossReturnFarmer(bdt(s.fundsReturned)) : l.awaitingRemittance(bdt(s.toSend)), Tone.warning),
+            : (b.isFarmer ? l.totalLossReturnFarmer(bdt(s.cashReturn)) : l.awaitingRemittance(bdt(s.toSend)), Tone.warning),
         'remittance_submitted' => (l.totalLossPending, Tone.danger),
         'rejected' => (l.totalLossRejected(s.rejectionReason ?? ''), Tone.danger),
         'settled' => (l.totalLossSettled, Tone.info),
@@ -333,6 +333,7 @@ class _SaleCard extends StatelessWidget {
           if (s.buyerName != null) KeyValue(l.buyer, s.buyerName!),
         ],
         if (s.fundsReturned > 0) KeyValue(l.fundsReturned, bdt(s.fundsReturned)),
+        if (s.fundsFromWallet > 0) KeyValue(l.fundsFromWallet, bdt(s.fundsFromWallet)),
         if (s.note != null) ...[
           const SizedBox(height: 6),
           Text(s.note!, style: const TextStyle(color: KColors.inkSecondary)),

@@ -200,6 +200,7 @@
   "buyer": "Buyer",
   "toSendLabel": "Money to send",
   "fundsReturned": "Unspent fund money to return",
+  "fundsFromWallet": "Taken from your wallet at settlement",
   "salePendingReview": "Waiting for the steward to confirm the sale.",
   "salePendingReviewSteward": "Check the price with the farmer, then confirm the sale or send it back.",
   "saleRejected": "The steward sent this sale back: {reason}",

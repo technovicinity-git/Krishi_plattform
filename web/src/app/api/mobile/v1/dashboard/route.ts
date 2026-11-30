@@ -2,6 +2,7 @@ import { requireMobileUser, json, localeOf, investmentIdsFor, translators, timel
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getWallet } from "@/lib/wallet";
 import { getUnreadCount } from "@/lib/notifications/read";
+import { saleAmountToSend } from "@/lib/investments/detail";
 
 export const runtime = "nodejs";
 
@@ -103,8 +104,8 @@ export async function GET(request: Request) {
       count("fund_requests", "pending"),
       count("expenses", "pending"),
       ids.length
-        ? db.from("investment_sales").select("investment_id, sale_amount, funds_returned, status").in("investment_id", ids).eq("status", "awaiting_remittance")
-        : Promise.resolve({ data: [] as Array<{ investment_id: string; sale_amount: number; funds_returned: number; status: string }> }),
+        ? db.from("investment_sales").select("investment_id, sale_amount, funds_returned, funds_from_wallet, status").in("investment_id", ids).eq("status", "awaiting_remittance")
+        : Promise.resolve({ data: [] as Array<{ investment_id: string; sale_amount: number; funds_returned: number; funds_from_wallet: number; status: string }> }),
     ]);
     return json({
       ...base,
@@ -114,7 +115,7 @@ export async function GET(request: Request) {
       moneyToSend: (sales ?? []).map((s) => ({
         investmentId: s.investment_id,
         reference: refs.get(s.investment_id) ?? "",
-        amount: Number(s.sale_amount) + Number(s.funds_returned ?? 0),
+        amount: saleAmountToSend(s),
       })),
     });
   }

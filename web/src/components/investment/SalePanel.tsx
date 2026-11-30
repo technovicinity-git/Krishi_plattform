@@ -90,8 +90,10 @@ export function SalePanel({
   };
 
   const totalLoss = sale.kind === "total_loss";
-  /** What the farmer sends Krishi: sale money + unspent fund money. */
-  const toSend = sale.saleAmount + sale.fundsReturned;
+  /** What the farmer sends Krishi: sale money + unspent fund money her wallet doesn't cover. */
+  const toSend = sale.toSend;
+  /** Unspent fund money she sends herself (the rest comes from her wallet). */
+  const cashReturn = Math.max(0, sale.fundsReturned - sale.fundsFromWallet);
   const photo = sale.photoUrl;
   const proof = sale.remitProofUrl;
   const remitted = Boolean(sale.remittedAt) && sale.status !== "awaiting_remittance";
@@ -117,6 +119,7 @@ export function SalePanel({
           <div className="flex flex-col">
             <DetailRow label={t("closedOn")} value={fmtDate(sale.saleDate)} />
             {sale.fundsReturned > 0 && <DetailRow label={t("fundsReturned")} value={formatBDT(sale.fundsReturned)} />}
+            {sale.fundsFromWallet > 0 && <DetailRow label={t("fundsFromWallet")} value={formatBDT(sale.fundsFromWallet)} />}
           </div>
         ) : (
         <div className="grid grid-cols-1 gap-x-8 md:grid-cols-2">
@@ -126,6 +129,9 @@ export function SalePanel({
             <DetailRow label={t("saleDate")} value={fmtDate(sale.saleDate)} />
             {sale.fundsReturned > 0 && (
               <DetailRow label={t("fundsReturned")} value={formatBDT(sale.fundsReturned)} />
+            )}
+            {sale.fundsFromWallet > 0 && (
+              <DetailRow label={t("fundsFromWallet")} value={formatBDT(sale.fundsFromWallet)} />
             )}
           </div>
           <div className="flex flex-col">
@@ -150,7 +156,7 @@ export function SalePanel({
         )}
         {sale.note && <p className="rounded-xl bg-cream px-4 py-3 text-[13px] text-ink-secondary">{sale.note}</p>}
 
-        {remitted && (!totalLoss || sale.fundsReturned > 0) && (
+        {remitted && (!totalLoss || cashReturn > 0) && (
           <div className="flex flex-col gap-2">
             <span className="text-[11px] font-bold uppercase tracking-[0.05em] text-ink-muted">
               {t("remittance")}
@@ -279,7 +285,9 @@ function Notice({ sale, viewer }: { sale: InvestmentSale; viewer: SaleViewer }) 
   let tone: "info" | "danger" | "success" = "info";
   let text: string | null = null;
 
-  const returning = sale.fundsReturned > 0 ? formatBDT(sale.fundsReturned) : null;
+  // The unspent money the farmer sends herself; the rest comes from her wallet.
+  const cash = Math.max(0, sale.fundsReturned - sale.fundsFromWallet);
+  const returning = cash > 0 ? formatBDT(cash) : null;
   if (sale.kind === "total_loss") {
     if (sale.status === "awaiting_remittance") {
       tone = sale.remitRejectionReason ? "danger" : "info";
@@ -324,6 +332,9 @@ function Notice({ sale, viewer }: { sale: InvestmentSale; viewer: SaleViewer }) 
       break;
   }
   if (!text) return null;
+  if (sale.fundsFromWallet > 0 && (sale.status === "awaiting_remittance" || sale.status === "remittance_submitted")) {
+    text += ` ${t("fromWallet", { amount: formatBDT(sale.fundsFromWallet) })}`;
+  }
 
   return (
     <p

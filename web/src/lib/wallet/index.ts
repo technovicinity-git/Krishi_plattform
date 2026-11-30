@@ -28,7 +28,10 @@ export interface WithdrawalRequest {
 }
 
 export interface Wallet {
+  /** Free to withdraw: the wallet's total less `held`. */
   balance: number;
+  /** Unspent fund money held for confirmed sales; taken out at settlement. */
+  held: number;
   pending: number;
   earned: number;
   withdrawn: number;
@@ -60,7 +63,7 @@ export function describeDestination(row: {
 /** Balance, totals, recent activity and payout account for one user. Server-only. */
 export async function getWallet(userId: string): Promise<Wallet> {
   const db = createAdminClient();
-  const [{ data: txRows }, { data: wdRows }, payout] = await Promise.all([
+  const [{ data: txRows }, { data: wdRows }, payout, { data: holdRows }] = await Promise.all([
     db
       .from("wallet_transactions")
       .select("id, type, amount, description, investment_id, created_at")
@@ -73,7 +76,14 @@ export async function getWallet(userId: string): Promise<Wallet> {
       .order("created_at", { ascending: false })
       .limit(50),
     getWithdrawalPreference(userId),
+    db
+      .from("investment_sales")
+      .select("funds_from_wallet")
+      .eq("farmer_id", userId)
+      .in("status", ["awaiting_remittance", "remittance_submitted"])
+      .gt("funds_from_wallet", 0),
   ]);
+  const held = round2((holdRows ?? []).reduce((s, r) => s + Number(r.funds_from_wallet), 0));
 
   const transactions = (txRows ?? []).map((t) => ({
     id: t.id,
@@ -98,7 +108,8 @@ export async function getWallet(userId: string): Promise<Wallet> {
   }));
 
   return {
-    balance: round2(transactions.reduce((s, t) => s + t.amount, 0)),
+    balance: round2(transactions.reduce((s, t) => s + t.amount, 0) - held),
+    held,
     pending: round2(withdrawals.filter((w) => w.status === "pending").reduce((s, w) => s + w.amount, 0)),
     earned: round2(
       transactions

@@ -104,8 +104,12 @@ export interface InvestmentSale {
   status: string;
   /** "total_loss": every animal died; no sale, no money (see 20261119000002). */
   kind: "sale" | "total_loss";
-  /** Unspent fund money the farmer sends back with the sale money. */
+  /** Unspent fund money: it goes back to Krishi with the sale money. */
   fundsReturned: number;
+  /** The part of fundsReturned taken from the farmer's wallet at settlement. */
+  fundsFromWallet: number;
+  /** What the farmer sends: sale money + fundsReturned - fundsFromWallet. */
+  toSend: number;
   rejectionReason: string | null;
   reviewedAt: string | null;
   remitMethod: string | null;
@@ -135,8 +139,22 @@ export interface InvestmentSettlement {
   settledAt: string;
 }
 
+/**
+ * What the farmer sends to Krishi for a sale: the sale money plus the unspent
+ * fund money her wallet doesn't cover (that part is taken from the wallet at
+ * settlement).
+ */
+export function saleAmountToSend(row: {
+  sale_amount: number | string | null;
+  funds_returned?: number | string | null;
+  funds_from_wallet?: number | string | null;
+}): number {
+  const n = (v: number | string | null | undefined) => Number(v ?? 0) || 0;
+  return Math.round((n(row.sale_amount) + n(row.funds_returned) - n(row.funds_from_wallet)) * 100) / 100;
+}
+
 const SALE_COLUMNS =
-  "id, reference, kind, funds_returned, animals_sold, sale_amount, buyer_name, buyer_phone, sale_date, note, photo_path, status, rejection_reason, reviewed_at, remit_method, remit_txn_id, remit_sender, remit_note, remit_proof_path, remitted_at, remit_rejection_reason, received_at, created_at";
+  "id, reference, kind, funds_returned, funds_from_wallet, animals_sold, sale_amount, buyer_name, buyer_phone, sale_date, note, photo_path, status, rejection_reason, reviewed_at, remit_method, remit_txn_id, remit_sender, remit_note, remit_proof_path, remitted_at, remit_rejection_reason, received_at, created_at";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function mapSale(row: any, urls: Map<string, string> = new Map()): InvestmentSale {
@@ -154,6 +172,8 @@ export function mapSale(row: any, urls: Map<string, string> = new Map()): Invest
     status: row.status,
     kind: row.kind === "total_loss" ? "total_loss" : "sale",
     fundsReturned: Number(row.funds_returned ?? 0),
+    fundsFromWallet: Number(row.funds_from_wallet ?? 0),
+    toSend: saleAmountToSend(row),
     rejectionReason: row.rejection_reason,
     reviewedAt: row.reviewed_at,
     remitMethod: row.remit_method,

@@ -413,6 +413,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fundsReturned => 'Unspent fund money to return';
 
   @override
+  String get fundsFromWallet => 'Taken from your wallet at settlement';
+
+  @override
   String get salePendingReview =>
       'Waiting for the steward to confirm the sale.';
 
