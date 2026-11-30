@@ -184,6 +184,10 @@ interface WalletCheck {
   /** Where the money came from, and what has gone out. */
   settlements: number;
   fundReleases: number;
+  /** Unspent fund money taken back at settlement (negative). */
+  fundsReturned: number;
+  /** Unspent fund money held for confirmed sales not settled yet. */
+  saleHold: number;
   monthlyPay: number;
   adjustments: number;
   paidOut: number;
@@ -198,7 +202,7 @@ async function walletChecks(userIds: string[]): Promise<Map<string, WalletCheck>
   const out = new Map<string, WalletCheck>();
   if (userIds.length === 0) return out;
   const db = createAdminClient();
-  const [txs, { data: pending }] = await Promise.all([
+  const [txs, { data: pending }, { data: saleHolds }] = await Promise.all([
     (async () => {
       const all: { user_id: string; type: string; amount: number | string }[] = [];
       for (let from = 0; ; from += 1000) {
@@ -213,9 +217,15 @@ async function walletChecks(userIds: string[]): Promise<Map<string, WalletCheck>
       }
     })(),
     db.from("withdrawal_requests").select("user_id, amount").in("user_id", userIds).eq("status", "pending"),
+    db
+      .from("investment_sales")
+      .select("farmer_id, funds_from_wallet")
+      .in("farmer_id", userIds)
+      .in("status", ["awaiting_remittance", "remittance_submitted"])
+      .gt("funds_from_wallet", 0),
   ]);
   for (const id of userIds) {
-    out.set(id, { withdrawable: 0, held: 0, settlements: 0, fundReleases: 0, monthlyPay: 0, adjustments: 0, paidOut: 0 });
+    out.set(id, { withdrawable: 0, held: 0, settlements: 0, fundReleases: 0, fundsReturned: 0, saleHold: 0, monthlyPay: 0, adjustments: 0, paidOut: 0 });
   }
   for (const t of txs) {
     const w = out.get(t.user_id)!;
@@ -223,16 +233,24 @@ async function walletChecks(userIds: string[]): Promise<Map<string, WalletCheck>
     w.withdrawable += amount;
     if (t.type === "settlement_payout" || t.type === "settlement_share") w.settlements += amount;
     else if (t.type === "fund_release") w.fundReleases += amount;
+    else if (t.type === "funds_returned") w.fundsReturned += amount;
     else if (t.type === "monthly_pay") w.monthlyPay += amount;
     else if (t.type === "adjustment") w.adjustments += amount;
   }
   for (const r of pending ?? []) out.get(r.user_id)!.held += Number(r.amount);
+  // Held for a confirmed sale: taken from the wallet when Krishi settles.
+  for (const r of saleHolds ?? []) {
+    const w = out.get(r.farmer_id!);
+    if (!w) continue;
+    w.saleHold += Number(r.funds_from_wallet);
+    w.withdrawable -= Number(r.funds_from_wallet);
+  }
   // Paid out = withdrawal holds that are not still waiting.
   for (const [id, w] of out) {
     const holds = txs.filter((t) => t.user_id === id && (t.type === "withdrawal" || t.type === "withdrawal_reversal"))
       .reduce((s, t) => s + Number(t.amount), 0);
     w.paidOut = Math.max(0, -holds - w.held);
-    for (const k of ["withdrawable", "held", "settlements", "fundReleases", "monthlyPay", "adjustments", "paidOut"] as const) {
+    for (const k of ["withdrawable", "held", "settlements", "fundReleases", "fundsReturned", "saleHold", "monthlyPay", "adjustments", "paidOut"] as const) {
       w[k] = Math.round(w[k] * 100) / 100;
     }
   }
@@ -271,6 +289,8 @@ function WalletCheckPanel({ wallet, amount }: { wallet: WalletCheck; amount: num
       <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 border-t border-black/5 pt-2 text-[11.5px] text-ink-secondary">
         <span>Settlements {formatBDT(wallet.settlements)}</span>
         {wallet.fundReleases !== 0 && <span>Fund releases {formatBDT(wallet.fundReleases)}</span>}
+        {wallet.fundsReturned !== 0 && <span>Unspent funds returned {formatBDT(-wallet.fundsReturned)}</span>}
+        {wallet.saleHold !== 0 && <span>Held for an unsettled sale {formatBDT(wallet.saleHold)}</span>}
         {wallet.monthlyPay !== 0 && <span>Monthly pay {formatBDT(wallet.monthlyPay)}</span>}
         {wallet.adjustments !== 0 && <span>Adjustments {formatBDT(wallet.adjustments)}</span>}
         <span>Paid out before {formatBDT(wallet.paidOut)}</span>

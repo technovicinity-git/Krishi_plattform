@@ -179,6 +179,7 @@ export async function POST(
     reviewed_at: null,
     // Clear anything left from a closing that was sent back.
     funds_returned: 0,
+    funds_from_wallet: 0,
     remitted_at: null,
     remit_rejection_reason: null,
   };

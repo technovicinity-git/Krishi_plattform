@@ -333,8 +333,10 @@ class _RemitFormState extends State<RemitForm> with _Submit {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(l.remitAmount, style: const TextStyle(color: KColors.inkSecondary)),
             Text(bdt(sale.toSend), style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: KColors.greenDeep)),
-            if (sale.fundsReturned > 0)
-              Text('${l.fundsReturned}: ${bdt(sale.fundsReturned)}', style: const TextStyle(fontSize: 12.5)),
+            if (sale.cashReturn > 0)
+              Text('${l.fundsReturned}: ${bdt(sale.cashReturn)}', style: const TextStyle(fontSize: 12.5)),
+            if (sale.fundsFromWallet > 0)
+              Text('${l.fundsFromWallet}: ${bdt(sale.fundsFromWallet)}', style: const TextStyle(fontSize: 12.5)),
           ]),
         ),
         SegmentedButton<String>(

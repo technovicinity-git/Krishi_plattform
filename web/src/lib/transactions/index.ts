@@ -1,5 +1,6 @@
 import { createAdminClient } from "@/lib/supabase/admin";
 import { describeDestination } from "@/lib/wallet";
+import { saleAmountToSend } from "@/lib/investments/detail";
 
 /**
  * Every money movement in one list, for the Transactions page of each panel.
@@ -243,7 +244,7 @@ export async function getLedger(scope: LedgerScope, filters: LedgerFilters = {})
   if ((platform || role === "farmer") && wants("remittance")) {
     let q = db
       .from("investment_sales")
-      .select("id, reference, investment_id, farmer_id, sale_amount, funds_returned, status, remit_method, remit_txn_id, remitted_at, received_at, remit_rejection_reason")
+      .select("id, reference, investment_id, farmer_id, sale_amount, funds_returned, funds_from_wallet, status, remit_method, remit_txn_id, remitted_at, received_at, remit_rejection_reason")
       .not("remitted_at", "is", null)
       .order("remitted_at", { ascending: false })
       .limit(PER_SOURCE_LIMIT);
@@ -262,13 +263,44 @@ export async function getLedger(scope: LedgerScope, filters: LedgerFilters = {})
         at: s.received_at ?? s.remitted_at,
         kind: "remittance",
         direction: platform ? "in" : "out",
-        amount: num(s.sale_amount) + num(s.funds_returned),
+        // What the farmer sent; unspent money taken from her wallet is listed below.
+        amount: saleAmountToSend(s),
         status,
         reference: s.reference,
         detail: [s.remit_method, s.remit_txn_id, status === "rejected" ? s.remit_rejection_reason : null].filter(Boolean).join(" · ") || null,
         investmentId: s.investment_id,
         party: s.farmer_id,
         adminHref: `/krishi-console/sales/${s.id}`,
+      });
+    }
+
+    // Unspent fund money taken from the farmer's wallet at settlement: for
+    // the farmer it's money back to Krishi; inside Krishi no cash moves.
+    let wq = db
+      .from("wallet_transactions")
+      .select("id, user_id, amount, description, investment_id, created_at")
+      .eq("type", "funds_returned")
+      .order("created_at", { ascending: false })
+      .limit(PER_SOURCE_LIMIT);
+    if (userId) wq = wq.eq("user_id", userId);
+    if (lo) wq = wq.gte("created_at", lo);
+    if (hi) wq = wq.lte("created_at", hi);
+    const { data: fromWallet } = await wq;
+    for (const t of fromWallet ?? []) {
+      userIds.add(t.user_id);
+      if (t.investment_id) investmentIds.add(t.investment_id);
+      entries.push({
+        ...base,
+        id: `wt-${t.id}`,
+        at: t.created_at,
+        kind: "remittance",
+        direction: platform ? "internal" : "out",
+        amount: Math.abs(num(t.amount)),
+        status: "completed",
+        reference: null,
+        detail: t.description,
+        investmentId: t.investment_id,
+        party: t.user_id,
       });
     }
   }

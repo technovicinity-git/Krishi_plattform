@@ -76,6 +76,7 @@ export async function PATCH(
     .update({
       status: approve ? "awaiting_remittance" : "rejected",
       funds_returned: fundsReturned,
+      funds_from_wallet: 0,
       rejection_reason: approve ? null : reason,
       reviewed_by: user.id,
       reviewed_at: new Date().toISOString(),
@@ -90,6 +91,15 @@ export async function PATCH(
   }
   if (!updated?.length) {
     return NextResponse.json({ error: "Sale already reviewed" }, { status: 409 });
+  }
+
+  // The part of the unspent money the farmer's wallet covers is held there and
+  // taken out at settlement; she only sends the rest with the sale money.
+  let fromWallet = 0;
+  if (approve && fundsReturned > 0) {
+    const { data: held, error: holdError } = await db.rpc("hold_unspent_from_wallet", { p_sale_id: sale.id });
+    if (holdError) console.error("[steward/sales] wallet hold failed:", holdError);
+    else fromWallet = Number(held ?? 0);
   }
 
   // Mark the sold animals, each with an equal share of the price.
@@ -132,11 +142,12 @@ export async function PATCH(
   if (parties) {
     const params = { reference: sale.reference, amount, plan: parties.plan, planBn: parties.planBn };
     if (approve) {
-      // The farmer sends the sale money plus any unspent fund money.
+      // The farmer sends the sale money plus the unspent fund money her
+      // wallet doesn't cover.
       await notify(
         "sale_confirmed",
         { userId: parties.farmerId, href: `/farmer/investments/${sale.investment_id}` },
-        { ...params, amount: amount + fundsReturned },
+        { ...params, amount: amount + fundsReturned - fromWallet },
       );
       await notify(
         "sale_confirmed_investor",

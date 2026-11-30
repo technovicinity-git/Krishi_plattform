@@ -104,6 +104,7 @@ export async function POST(
     photo_path: null,
     animal_ids: null,
     funds_returned: fundsReturned,
+    funds_from_wallet: 0,
     status: fundsReturned > 0 ? "awaiting_remittance" : "remittance_submitted",
     rejection_reason: null,
     reviewed_by: user.id,
@@ -126,6 +127,23 @@ export async function POST(
     return NextResponse.json({ error: "Could not close the batch" }, { status: 500 });
   }
 
+  // The part of the unspent money the farmer's wallet covers is held there and
+  // taken out at settlement; she only sends the rest. If her wallet covers it
+  // all, there is nothing to send and the batch goes straight to Krishi.
+  let toSend = fundsReturned;
+  if (fundsReturned > 0) {
+    const { data: held, error: holdError } = await db.rpc("hold_unspent_from_wallet", { p_sale_id: sale.id });
+    if (holdError) console.error("[steward/total-loss] wallet hold failed:", holdError);
+    else toSend = Math.max(0, Math.round((fundsReturned - Number(held ?? 0)) * 100) / 100);
+    if (toSend === 0) {
+      await db
+        .from("investment_sales")
+        .update({ status: "remittance_submitted", remitted_at: new Date().toISOString() })
+        .eq("id", sale.id)
+        .eq("status", "awaiting_remittance");
+    }
+  }
+
   const count = (animals ?? []).length;
   await db.from("investment_updates").insert({
     investment_id: id,
@@ -139,7 +157,7 @@ export async function POST(
   });
 
   const parties = await investmentParties(id);
-  if (fundsReturned === 0) await notifyAdmins("admin_total_loss", `/krishi-console/sales/${sale.id}`, {
+  if (toSend === 0) await notifyAdmins("admin_total_loss", `/krishi-console/sales/${sale.id}`, {
     reference: parties?.reference ?? sale.reference,
     plan: parties?.plan,
     name: user.fullName ?? "The steward",
@@ -148,13 +166,13 @@ export async function POST(
     const params = { reference: parties.reference, plan: parties.plan, planBn: parties.planBn };
     await notify("total_loss_requested", [
       { userId: parties.investorId, href: `/portal/investments/${id}` },
-      ...(fundsReturned > 0 ? [] : [{ userId: parties.farmerId, href: `/farmer/investments/${id}` }]),
+      ...(toSend > 0 ? [] : [{ userId: parties.farmerId, href: `/farmer/investments/${id}` }]),
     ], params);
-    if (fundsReturned > 0) {
+    if (toSend > 0) {
       await notify(
         "total_loss_return_funds",
         { userId: parties.farmerId, href: `/farmer/investments/${id}` },
-        { ...params, amount: fundsReturned },
+        { ...params, amount: toSend },
       );
     }
   }

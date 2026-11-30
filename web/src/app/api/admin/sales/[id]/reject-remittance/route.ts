@@ -5,6 +5,7 @@ import { getCurrentAdmin } from "@/lib/admin/current-admin";
 import { logAdminAction } from "@/lib/admin/audit";
 import { notify, investmentParties } from "@/lib/notifications/notify";
 import { timeline } from "@/lib/investments/timeline";
+import { saleAmountToSend } from "@/lib/investments/detail";
 
 export const runtime = "nodejs";
 
@@ -48,7 +49,7 @@ export async function POST(
     .update({ status: "awaiting_remittance", remit_rejection_reason: parsed.data.reason })
     .eq("id", id)
     .eq("status", "remittance_submitted")
-    .select("id, investment_id, reference, farmer_id, sale_amount, funds_returned");
+    .select("id, investment_id, reference, farmer_id, sale_amount, funds_returned, funds_from_wallet");
 
   if (error) {
     console.error("[admin/sales/reject-remittance] failed:", error);
@@ -72,7 +73,7 @@ export async function POST(
   await notify(
     "remittance_rejected",
     { userId: sale.farmer_id, href: `/farmer/investments/${sale.investment_id}` },
-    { reference: sale.reference, amount: Number(sale.sale_amount) + Number(sale.funds_returned ?? 0), reason: parsed.data.reason },
+    { reference: sale.reference, amount: saleAmountToSend(sale), reason: parsed.data.reason },
   );
 
   await logAdminAction({

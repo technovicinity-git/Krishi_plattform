@@ -770,6 +770,12 @@ abstract class AppLocalizations {
   /// **'Unspent fund money to return'**
   String get fundsReturned;
 
+  /// No description provided for @fundsFromWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken from your wallet at settlement'**
+  String get fundsFromWallet;
+
   /// No description provided for @salePendingReview.
   ///
   /// In en, this message translates to:
