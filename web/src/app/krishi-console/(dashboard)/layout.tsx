@@ -51,6 +51,7 @@ export default async function AdminDashboardLayout({
         { label: "View public site", href: "/" },
         { label: "KYC Queue", href: "/krishi-console/kyc" },
         { label: "Audit Log", href: "/krishi-console/audit" },
+        { label: "Settings", href: "/krishi-console/settings" },
       ]}
       headerActions={
         <NotificationBell initialUnread={unread} allHref="/krishi-console/notifications" localized={false} />
@@ -103,6 +104,7 @@ export default async function AdminDashboardLayout({
             { label: "Notifications", href: "/krishi-console/notifications", icon: "bell", badge: unread, exact: true },
             { label: "Send notification", href: "/krishi-console/notifications/send", icon: "inbox" },
             { label: "Audit Log", href: "/krishi-console/audit", icon: "history" },
+            { label: "Settings", href: "/krishi-console/settings", icon: "settings" },
           ],
         },
       ]}

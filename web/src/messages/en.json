@@ -3197,7 +3197,8 @@
       "confirm": "Confirm New Password",
       "updating": "Updating...",
       "submit": "Change Password",
-      "helper": "Use at least 8 characters with at least one letter and one number."
+      "helper": "Use at least 8 characters with at least one letter and one number.",
+      "helperAdmin": "Use at least 12 characters with at least one letter and one number."
     },
     "planDetail": {
       "animalAllocation": "Animal Allocation",
@@ -3438,5 +3439,11 @@
       "home": "Krishi — home",
       "brand": "Krishi"
     }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The page you are looking for doesn't exist, has moved, or the address was typed wrong.",
+    "home": "Go to homepage",
+    "plans": "See plans"
   }
 }
