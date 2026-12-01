@@ -51,7 +51,7 @@
   "homeSubtitleSteward": "Your batches and what needs a decision.",
   "statInvested": "Invested now",
   "statActiveBatches": "Active batches",
-  "unitsCount": "{count, plural, one{# unit} other{# units}}",
+  "unitsCount": "{count, plural, one{{count} unit} other{{count} units}}",
   "@unitsCount": {
     "placeholders": {
       "count": {
@@ -84,7 +84,7 @@
     }
   },
   "openWebsite": "Open website",
-  "interestsWaiting": "{count, plural, one{# interest is waiting for a steward} other{# interests are waiting for a steward}}",
+  "interestsWaiting": "{count, plural, one{{count} interest is waiting for a steward} other{{count} interests are waiting for a steward}}",
   "@interestsWaiting": {
     "placeholders": {
       "count": {
@@ -111,7 +111,7 @@
       "reference": {}
     }
   },
-  "approvalsWaitingTitle": "{count, plural, one{# item needs your decision} other{# items need your decision}}",
+  "approvalsWaitingTitle": "{count, plural, one{{count} item needs your decision} other{{count} items need your decision}}",
   "@approvalsWaitingTitle": {
     "placeholders": {
       "count": {
@@ -120,7 +120,7 @@
     }
   },
   "approvalsWaitingBody": "Fund requests, expenses, sales and death reports from your farmers.",
-  "awaitingFarmerTitle": "{count, plural, one{# batch needs a farmer} other{# batches need a farmer}}",
+  "awaitingFarmerTitle": "{count, plural, one{{count} batch needs a farmer} other{{count} batches need a farmer}}",
   "@awaitingFarmerTitle": {
     "placeholders": {
       "count": {
@@ -156,7 +156,7 @@
   "animalPurchase": "Animal purchase",
   "expensesApproved": "Expenses approved",
   "duration": "Duration",
-  "monthsCount": "{count, plural, one{# month} other{# months}}",
+  "monthsCount": "{count, plural, one{{count} month} other{{count} months}}",
   "@monthsCount": {
     "placeholders": {
       "count": {
@@ -544,7 +544,7 @@
   "planStatus_coming_soon": "Coming soon",
   "planStatus_fully_funded": "Fully funded",
   "planStatus_all": "All",
-  "unitsLeft": "{count, plural, =0{No units left} one{# unit left} other{# units left}}",
+  "unitsLeft": "{count, plural, =0{No units left} one{{count} unit left} other{{count} units left}}",
   "@unitsLeft": {
     "placeholders": {
       "count": {
@@ -562,7 +562,7 @@
   "risks": "Risks",
   "reviewsTitle": "Investor reviews",
   "noReviews": "No reviews yet.",
-  "ratingCount": "{count, plural, one{# review} other{# reviews}}",
+  "ratingCount": "{count, plural, one{{count} review} other{{count} reviews}}",
   "@ratingCount": {
     "placeholders": {
       "count": {
@@ -669,7 +669,7 @@
   "interestsToReview": "Interests",
   "guest": "Guest",
   "approveInterestTitle": "Approve this interest?",
-  "approveInterestBody": "{name} can then pay for {count, plural, one{# unit} other{# units}}.",
+  "approveInterestBody": "{name} can then pay for {count, plural, one{{count} unit} other{{count} units}}.",
   "@approveInterestBody": {
     "placeholders": {
       "name": {},
@@ -691,7 +691,7 @@
   "resendCode": "Resend code",
   "codeSent": "A new code was sent.",
   "pendingActivation": "Not activated yet",
-  "activeBatchesCount": "{count, plural, =0{No active batches} one{# active batch} other{# active batches}}",
+  "activeBatchesCount": "{count, plural, =0{No active batches} one{{count} active batch} other{{count} active batches}}",
   "@activeBatchesCount": {
     "placeholders": {
       "count": {
@@ -708,7 +708,7 @@
   "myPlansTitle": "My plans",
   "noStewardPlans": "No plans yet",
   "noStewardPlansHint": "Krishi adds you to plans; they appear here.",
-  "openInterestsCount": "{count, plural, =0{No interests to review} one{# interest to review} other{# interests to review}}",
+  "openInterestsCount": "{count, plural, =0{No interests to review} one{{count} interest to review} other{{count} interests to review}}",
   "@openInterestsCount": {
     "placeholders": {
       "count": {
@@ -790,7 +790,7 @@
   "viewAsInvestor": "See it as investors do",
   "reviewInterests": "Review",
   "planTerms": "Plan",
-  "farmersCount": "{count, plural, one{# farmer} other{# farmers}}",
+  "farmersCount": "{count, plural, one{{count} farmer} other{{count} farmers}}",
   "@farmersCount": {"placeholders": {"count": {"type": "int"}}},
   "yourSteward": "Your steward",
   "yourStewardHint": "Call them for help with your batches.",
@@ -815,5 +815,10 @@
   "expectedProfitRange": "{min} – {max}",
   "@expectedProfitRange": {"placeholders": {"min": {"type": "String"}, "max": {"type": "String"}}},
   "roiDisclaimer": "An estimate, not a guaranteed return. The actual result is known after the sale and settlement.",
-  "searchInterests": "Search by plan, reference or steward"
+  "searchInterests": "Search by plan, reference or steward",
+  "workArea": "Working area",
+  "noAddressYet": "No address added yet.",
+  "thanaLabel": "Thana / Upazila",
+  "addressLineLabel": "Village / Road / House",
+  "addressLineHint": "e.g. Village Rampur, Post Office Kalia"
 }

@@ -1833,4 +1833,19 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get searchInterests => 'প্ল্যান, রেফারেন্স বা স্টুয়ার্ড দিয়ে খুঁজুন';
+
+  @override
+  String get workArea => 'কাজের এলাকা';
+
+  @override
+  String get noAddressYet => 'এখনো কোনো ঠিকানা যোগ করা হয়নি।';
+
+  @override
+  String get thanaLabel => 'থানা / উপজেলা';
+
+  @override
+  String get addressLineLabel => 'গ্রাম / রাস্তা / বাড়ি';
+
+  @override
+  String get addressLineHint => 'যেমন গ্রাম রামপুর, ডাকঘর কালিয়া';
 }

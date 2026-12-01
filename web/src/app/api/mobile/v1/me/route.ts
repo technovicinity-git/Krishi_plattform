@@ -34,6 +34,22 @@ export async function GET() {
     getUnreadCount(user.id),
   ]);
 
+  // Address for the profile screen: from KYC (investors, farmers, and stewards
+  // who filled it in) and, for stewards, the area they work in.
+  const [{ data: kyc }, { data: area }] = await Promise.all([
+    db.from("kyc_profiles").select("present_address, permanent_address").eq("user_id", user.id).maybeSingle(),
+    steward
+      ? db
+          .from("steward_profiles")
+          .select("upazila, divisions ( name_en, name_bn ), districts ( name_en, name_bn )")
+          .eq("user_id", user.id)
+          .maybeSingle()
+      : Promise.resolve({ data: null }),
+  ]);
+  type Named = { name_en: string | null; name_bn: string | null } | null;
+  const a = area as unknown as { upazila: string | null; divisions: Named; districts: Named } | null;
+  const join = (...parts: (string | null | undefined)[]) => parts.filter((x) => x && x.trim()).join(", ") || null;
+
   return json({
     id: user.id,
     role: user.role,
@@ -51,5 +67,13 @@ export async function GET() {
         : null,
     stewardDetailsDone: steward ? Boolean(profile) : null,
     unreadNotifications: unread,
+    presentAddress: kyc?.present_address ?? null,
+    permanentAddress: kyc?.permanent_address ?? null,
+    workArea: a
+      ? {
+          en: join(a.upazila, a.districts?.name_en, a.divisions?.name_en),
+          bn: join(a.upazila, a.districts?.name_bn ?? a.districts?.name_en, a.divisions?.name_bn ?? a.divisions?.name_en),
+        }
+      : null,
   });
 }

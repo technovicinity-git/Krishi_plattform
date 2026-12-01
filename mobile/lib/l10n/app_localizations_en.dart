@@ -142,8 +142,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '# units',
-      one: '# unit',
+      other: '$count units',
+      one: '$count unit',
     );
     return '$_temp0';
   }
@@ -205,8 +205,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '# interests are waiting for a steward',
-      one: '# interest is waiting for a steward',
+      other: '$count interests are waiting for a steward',
+      one: '$count interest is waiting for a steward',
     );
     return '$_temp0';
   }
@@ -235,8 +235,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '# items need your decision',
-      one: '# item needs your decision',
+      other: '$count items need your decision',
+      one: '$count item needs your decision',
     );
     return '$_temp0';
   }
@@ -250,8 +250,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '# batches need a farmer',
-      one: '# batch needs a farmer',
+      other: '$count batches need a farmer',
+      one: '$count batch needs a farmer',
     );
     return '$_temp0';
   }
@@ -335,8 +335,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '# months',
-      one: '# month',
+      other: '$count months',
+      one: '$count month',
     );
     return '$_temp0';
   }
@@ -1216,8 +1216,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '# units left',
-      one: '# unit left',
+      other: '$count units left',
+      one: '$count unit left',
       zero: 'No units left',
     );
     return '$_temp0';
@@ -1258,8 +1258,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '# reviews',
-      one: '# review',
+      other: '$count reviews',
+      one: '$count review',
     );
     return '$_temp0';
   }
@@ -1456,8 +1456,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '# units',
-      one: '# unit',
+      other: '$count units',
+      one: '$count unit',
     );
     return '$name can then pay for $_temp0.';
   }
@@ -1494,8 +1494,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '# active batches',
-      one: '# active batch',
+      other: '$count active batches',
+      one: '$count active batch',
       zero: 'No active batches',
     );
     return '$_temp0';
@@ -1535,8 +1535,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '# interests to review',
-      one: '# interest to review',
+      other: '$count interests to review',
+      one: '$count interest to review',
       zero: 'No interests to review',
     );
     return '$_temp0';
@@ -1780,8 +1780,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '# farmers',
-      one: '# farmer',
+      other: '$count farmers',
+      one: '$count farmer',
     );
     return '$_temp0';
   }
@@ -1853,4 +1853,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchInterests => 'Search by plan, reference or steward';
+
+  @override
+  String get workArea => 'Working area';
+
+  @override
+  String get noAddressYet => 'No address added yet.';
+
+  @override
+  String get thanaLabel => 'Thana / Upazila';
+
+  @override
+  String get addressLineLabel => 'Village / Road / House';
+
+  @override
+  String get addressLineHint => 'e.g. Village Rampur, Post Office Kalia';
 }

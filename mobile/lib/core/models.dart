@@ -21,6 +21,10 @@ class Me {
     this.stewardApprovalStatus,
     this.stewardRejectionReason,
     this.stewardDetailsDone,
+    this.presentAddress,
+    this.permanentAddress,
+    this.workAreaEn,
+    this.workAreaBn,
   });
 
   factory Me.fromJson(Json j) => Me(
@@ -36,6 +40,10 @@ class Me {
         stewardApprovalStatus: _str(j['stewardApprovalStatus']),
         stewardRejectionReason: _str(j['stewardRejectionReason']),
         stewardDetailsDone: j['stewardDetailsDone'] as bool?,
+        presentAddress: _str(j['presentAddress']),
+        permanentAddress: _str(j['permanentAddress']),
+        workAreaEn: _str((j['workArea'] as Map?)?['en']),
+        workAreaBn: _str((j['workArea'] as Map?)?['bn']),
       );
 
   final String id;
@@ -50,6 +58,13 @@ class Me {
   final String? stewardApprovalStatus;
   final String? stewardRejectionReason;
   final bool? stewardDetailsDone;
+  final String? presentAddress;
+  final String? permanentAddress;
+
+  /// Steward only: the area they work in (upazila, district, division).
+  final String? workAreaEn;
+  final String? workAreaBn;
+  String? workArea(String locale) => locale == 'bn' ? (workAreaBn ?? workAreaEn) : workAreaEn;
 
   /// Investors verify their phone right after sign-up.
   bool get needsPhoneVerification => role == 'investor' && !phoneVerified;
@@ -76,6 +91,10 @@ class Me {
         stewardApprovalStatus: stewardApprovalStatus,
         stewardRejectionReason: stewardRejectionReason,
         stewardDetailsDone: stewardDetailsDone,
+        presentAddress: presentAddress,
+        permanentAddress: permanentAddress,
+        workAreaEn: workAreaEn,
+        workAreaBn: workAreaBn,
       );
 }
 
