@@ -815,5 +815,7 @@
   "expectedProfitRange": "{min} – {max}",
   "@expectedProfitRange": {"placeholders": {"min": {"type": "String"}, "max": {"type": "String"}}},
   "roiDisclaimer": "An estimate, not a guaranteed return. The actual result is known after the sale and settlement.",
-  "searchInterests": "Search by plan, reference or steward"
+  "searchInterests": "Search by plan, reference or steward",
+  "workArea": "Working area",
+  "noAddressYet": "No address added yet."
 }

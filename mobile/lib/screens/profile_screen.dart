@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../core/models.dart';
 import '../core/session.dart';
 import '../core/validate.dart';
 import '../ui/theme.dart';
@@ -95,6 +96,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ]),
               ),
               const SizedBox(height: 12),
+              _AddressCard(me: me),
+              const SizedBox(height: 12),
               SectionCard(
                 title: l.changePassword,
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -117,4 +120,55 @@ class _ProfileScreenState extends State<ProfileScreen> {
       ),
     );
   }
+}
+
+/// The address on file (from identity verification) and, for stewards, the
+/// area they work in. Read-only: it changes through verification.
+class _AddressCard extends StatelessWidget {
+  const _AddressCard({required this.me});
+  final Me? me;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final m = me;
+    final present = m?.presentAddress;
+    final permanent = m?.permanentAddress;
+    final area = m?.workArea(context.lang);
+    final rows = <Widget>[
+      if (area != null) _AddressRow(icon: Icons.map_outlined, label: l.workArea, value: area),
+      if (present != null) _AddressRow(icon: Icons.home_outlined, label: l.presentAddress, value: present),
+      // Shown only when it differs from the present address.
+      if (permanent != null && permanent.trim() != present?.trim())
+        _AddressRow(icon: Icons.location_city_outlined, label: l.permanentAddress, value: permanent),
+    ];
+    return SectionCard(
+      title: l.farmerAddress,
+      child: rows.isEmpty
+          ? Text(l.noAddressYet, style: const TextStyle(color: KColors.inkSecondary))
+          : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              for (final (i, r) in rows.indexed) ...[if (i > 0) const Divider(height: 20), r],
+            ]),
+    );
+  }
+}
+
+class _AddressRow extends StatelessWidget {
+  const _AddressRow({required this.icon, required this.label, required this.value});
+  final IconData icon;
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) => Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Icon(icon, size: 20, color: KColors.greenDeep),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(label, style: const TextStyle(fontSize: 12.5, color: KColors.inkSecondary)),
+            const SizedBox(height: 2),
+            Text(value, style: const TextStyle(fontWeight: FontWeight.w600, height: 1.35)),
+          ]),
+        ),
+      ]);
 }

@@ -1853,4 +1853,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchInterests => 'Search by plan, reference or steward';
+
+  @override
+  String get workArea => 'Working area';
+
+  @override
+  String get noAddressYet => 'No address added yet.';
 }

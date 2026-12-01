@@ -3265,6 +3265,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search by plan, reference or steward'**
   String get searchInterests;
+
+  /// No description provided for @workArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Working area'**
+  String get workArea;
+
+  /// No description provided for @noAddressYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No address added yet.'**
+  String get noAddressYet;
 }
 
 class _AppLocalizationsDelegate
