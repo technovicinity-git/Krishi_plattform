@@ -347,7 +347,7 @@ abstract class AppLocalizations {
   /// No description provided for @unitsCount.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{# unit} other{# units}}'**
+  /// **'{count, plural, one{{count} unit} other{{count} units}}'**
   String unitsCount(int count);
 
   /// No description provided for @statWallet.
@@ -443,7 +443,7 @@ abstract class AppLocalizations {
   /// No description provided for @interestsWaiting.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{# interest is waiting for a steward} other{# interests are waiting for a steward}}'**
+  /// **'{count, plural, one{{count} interest is waiting for a steward} other{{count} interests are waiting for a steward}}'**
   String interestsWaiting(int count);
 
   /// No description provided for @purchaseNeededTitle.
@@ -473,7 +473,7 @@ abstract class AppLocalizations {
   /// No description provided for @approvalsWaitingTitle.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{# item needs your decision} other{# items need your decision}}'**
+  /// **'{count, plural, one{{count} item needs your decision} other{{count} items need your decision}}'**
   String approvalsWaitingTitle(int count);
 
   /// No description provided for @approvalsWaitingBody.
@@ -485,7 +485,7 @@ abstract class AppLocalizations {
   /// No description provided for @awaitingFarmerTitle.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{# batch needs a farmer} other{# batches need a farmer}}'**
+  /// **'{count, plural, one{{count} batch needs a farmer} other{{count} batches need a farmer}}'**
   String awaitingFarmerTitle(int count);
 
   /// No description provided for @awaitingFarmerBody.
@@ -629,7 +629,7 @@ abstract class AppLocalizations {
   /// No description provided for @monthsCount.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{# month} other{# months}}'**
+  /// **'{count, plural, one{{count} month} other{{count} months}}'**
   String monthsCount(int count);
 
   /// No description provided for @estReturn.
@@ -2225,7 +2225,7 @@ abstract class AppLocalizations {
   /// No description provided for @unitsLeft.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =0{No units left} one{# unit left} other{# units left}}'**
+  /// **'{count, plural, =0{No units left} one{{count} unit left} other{{count} units left}}'**
   String unitsLeft(int count);
 
   /// No description provided for @unitPrice.
@@ -2291,7 +2291,7 @@ abstract class AppLocalizations {
   /// No description provided for @ratingCount.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{# review} other{# reviews}}'**
+  /// **'{count, plural, one{{count} review} other{{count} reviews}}'**
   String ratingCount(int count);
 
   /// No description provided for @investInPlan.
@@ -2633,7 +2633,7 @@ abstract class AppLocalizations {
   /// No description provided for @approveInterestBody.
   ///
   /// In en, this message translates to:
-  /// **'{name} can then pay for {count, plural, one{# unit} other{# units}}.'**
+  /// **'{name} can then pay for {count, plural, one{{count} unit} other{{count} units}}.'**
   String approveInterestBody(Object name, int count);
 
   /// No description provided for @farmersTitle.
@@ -2687,7 +2687,7 @@ abstract class AppLocalizations {
   /// No description provided for @activeBatchesCount.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =0{No active batches} one{# active batch} other{# active batches}}'**
+  /// **'{count, plural, =0{No active batches} one{{count} active batch} other{{count} active batches}}'**
   String activeBatchesCount(int count);
 
   /// No description provided for @noFarmers.
@@ -2747,7 +2747,7 @@ abstract class AppLocalizations {
   /// No description provided for @openInterestsCount.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =0{No interests to review} one{# interest to review} other{# interests to review}}'**
+  /// **'{count, plural, =0{No interests to review} one{{count} interest to review} other{{count} interests to review}}'**
   String openInterestsCount(int count);
 
   /// No description provided for @offeringStatus_approved.
@@ -3155,7 +3155,7 @@ abstract class AppLocalizations {
   /// No description provided for @farmersCount.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{# farmer} other{# farmers}}'**
+  /// **'{count, plural, one{{count} farmer} other{{count} farmers}}'**
   String farmersCount(int count);
 
   /// No description provided for @yourSteward.
