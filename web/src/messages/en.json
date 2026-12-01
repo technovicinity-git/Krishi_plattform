@@ -1866,7 +1866,8 @@
       },
       "fund_approved": {
         "title": "Funds approved: {purpose}",
-        "body": "Approved {amount} for {purpose}."
+        "body": "Approved {amount} for {purpose}.",
+        "bodyUnspent": "Approved {amount} for {purpose}. {fromUnspent} of it comes from unspent money the farmer already had; {newMoney} sent to the wallet."
       },
       "fund_rejected": {
         "title": "Fund request rejected",
@@ -3008,6 +3009,7 @@
       "submit": "Submit Request"
     },
     "fundRequests": {
+      "fromUnspent": "{unspent} from unspent money already held · {sent} sent to the wallet",
       "actionFailed": "Failed to process request",
       "heading": "Fund Requests",
       "empty": "No fund requests yet.",

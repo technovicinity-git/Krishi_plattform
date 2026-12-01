@@ -547,6 +547,7 @@ class _FundRequestsCard extends StatelessWidget {
                   subtitle: Text([
                     '${r.reference} · ${dateText(lang, r.createdAt)}',
                     if (r.rejectionReason != null) l.notAcceptedReason(r.rejectionReason!),
+                    if (r.fromUnspent > 0) l.fundFromUnspent(bdt(r.fromUnspent), bdt(r.amount - r.fromUnspent)),
                   ].join('\n')),
                   trailing: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.end, children: [
                     Text(bdt(r.amount), style: const TextStyle(fontWeight: FontWeight.w800)),

@@ -109,17 +109,24 @@ export function releasedFunds(requests: Array<{ status: string; amount: number }
  * - purchase: what the animals really cost, as recorded when the farmer
  *   confirmed the purchase. An "animal_purchase" fund request pays toward that
  *   same purchase (whenever it was made). If the request was larger than the
- *   recorded cost, the difference was not spent: it is part of `leftover` and
- *   goes back with the sale money. Until a purchase is recorded, the request
- *   counts as spent.
- * - otherRequests: approved fund requests for care (feed, medical, ...).
+ *   recorded cost, the difference was not spent: it is part of `leftover`.
+ *   Until a purchase is recorded, the request counts as spent.
+ * - A fund request is first covered by money the farmer already holds for the
+ *   batch and hasn't spent (`fromUnspent`, fixed when it is approved); only
+ *   the rest is new money paid out of the capital.
+ * - otherRequests: new money paid for care requests (feed, medical, ...).
  * - released: everything paid out of the capital (the larger of the purchase
- *   request and the recorded cost, plus care requests).
- *   `includePending` also counts requests still waiting for the steward
+ *   requests and the recorded cost, plus care requests).
+ *   `includePending` also counts requests still waiting for the steward,
+ *   each covered by the unspent money not yet claimed by an earlier one
  *   (used to cap new requests).
- * - careSpent: approved care expenses, up to the care money released.
- * - leftover: purchase or care money released but not spent; the farmer sends
- *   it back with the sale money.
+ * - careSpent: approved care expenses, up to the money released beyond the
+ *   purchase. Any unspent money pays for them, including what the purchase
+ *   didn't use.
+ * - leftover: money released but not spent yet (approved requests only); the
+ *   farmer sends it back with the sale money.
+ * - unclaimed: leftover not set aside for pending requests (with
+ *   `includePending`; otherwise the same as leftover).
  * - spent: purchase + careSpent, what counts against the investor.
  *
  * Without `expenses`, all released care money counts as spent.
@@ -130,49 +137,84 @@ export interface CapitalSpending {
   released: number;
   careSpent: number;
   leftover: number;
+  unclaimed: number;
   spent: number;
+}
+
+export interface SpendingRequest {
+  status: string;
+  amount: number;
+  purpose: string;
+  /** Part of an approved request covered by unspent money already held. */
+  fromUnspent?: number;
 }
 
 export function capitalSpent(input: {
   purchaseCost: number;
-  requests: Array<{ status: string; amount: number; purpose: string }>;
+  requests: SpendingRequest[];
   /** Expenses the farmer logged (only approved ones count). */
   expenses?: Array<{ status: string; amount: number; category: string }>;
   includePending?: boolean;
 }): CapitalSpending {
-  const counted = input.requests.filter(
-    (r) =>
-      r.status === "approved" ||
-      r.status === "disbursed" ||
-      (input.includePending && r.status === "pending"),
-  );
-  const animalRequests = counted
-    .filter((r) => r.purpose === "animal_purchase")
-    .reduce((s, r) => s + Number(r.amount), 0);
-  const otherRequests = counted
-    .filter((r) => r.purpose !== "animal_purchase")
-    .reduce((s, r) => s + Number(r.amount), 0);
   const recorded = Number(input.purchaseCost) || 0;
-  // Paid out for the purchase vs what the animals actually cost.
-  const purchaseReleased = Math.max(recorded, animalRequests);
-  const purchase = recorded > 0 ? recorded : animalRequests;
-  // Animal-purchase expenses belong to the purchase, which is counted above.
-  const careExpenses = input.expenses
-    ? input.expenses
-        .filter((e) => e.status === "approved" && e.category !== "animal_purchase")
-        .reduce((s, e) => s + Number(e.amount), 0)
-    : otherRequests;
-  const careSpent = Math.min(careExpenses, otherRequests);
+  const careExpenses = (other: number) =>
+    input.expenses
+      ? input.expenses
+          // Animal-purchase expenses belong to the purchase, counted already.
+          .filter((e) => e.status === "approved" && e.category !== "animal_purchase")
+          .reduce((s, e) => s + Number(e.amount), 0)
+      : other;
+
+  const tally = (animal: number, other: number) => {
+    // Paid out for the purchase vs what the animals actually cost.
+    const purchaseReleased = Math.max(recorded, animal);
+    const purchase = recorded > 0 ? recorded : animal;
+    const released = purchaseReleased + other;
+    const careSpent = Math.min(careExpenses(other), Math.max(0, released - purchase));
+    return { purchase, released, careSpent, leftover: released - purchase - careSpent };
+  };
+
+  let animal = 0;
+  let other = 0;
+  for (const r of input.requests) {
+    if (r.status !== "approved" && r.status !== "disbursed") continue;
+    const paid = Math.max(0, Number(r.amount) - Number(r.fromUnspent ?? 0));
+    if (r.purpose === "animal_purchase") animal += paid;
+    else other += paid;
+  }
+  const approved = tally(animal, other);
+
+  let unclaimed = approved.leftover;
+  if (input.includePending) {
+    for (const r of input.requests) {
+      if (r.status !== "pending") continue;
+      const cover = Math.min(unclaimed, Number(r.amount));
+      unclaimed -= cover;
+      const paid = Number(r.amount) - cover;
+      if (r.purpose === "animal_purchase") animal += paid;
+      else other += paid;
+    }
+  }
+  const withPending = input.includePending ? tally(animal, other) : approved;
+
   return {
-    purchase: round2(purchase),
-    otherRequests: round2(otherRequests),
-    released: round2(purchaseReleased + otherRequests),
-    careSpent: round2(careSpent),
-    leftover: round2(purchaseReleased - purchase + otherRequests - careSpent),
-    spent: round2(purchase + careSpent),
+    purchase: round2(approved.purchase),
+    otherRequests: round2(other),
+    released: round2(withPending.released),
+    careSpent: round2(approved.careSpent),
+    leftover: round2(approved.leftover),
+    unclaimed: round2(unclaimed),
+    spent: round2(approved.purchase + approved.careSpent),
   };
 }
 
+/**
+ * How much more a farmer can ask for: the capital not paid out yet plus the
+ * unspent money they already hold (which covers a request first).
+ */
+export function requestHeadroom(capital: number, s: CapitalSpending): number {
+  return round2(Math.max(0, capital - s.released) + s.unclaimed);
+}
 
 /**
  * Steward monthly pay against the steward's profit share, at settlement.

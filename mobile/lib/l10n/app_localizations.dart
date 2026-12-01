@@ -3295,6 +3295,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'e.g. Village Rampur, Post Office Kalia'**
   String get addressLineHint;
+
+  /// No description provided for @fundFromUnspent.
+  ///
+  /// In en, this message translates to:
+  /// **'{unspent} from unspent money already held · {sent} sent to the wallet'**
+  String fundFromUnspent(String unspent, String sent);
 }
 
 class _AppLocalizationsDelegate

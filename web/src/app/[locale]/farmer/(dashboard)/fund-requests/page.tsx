@@ -12,6 +12,7 @@ import {
 } from "@/components/dashboard/ui";
 import { NewFundRequestButton } from "@/components/investment/NewFundRequestButton";
 import { getCapitalSpent } from "@/lib/investments/spending";
+import { requestHeadroom } from "@/lib/investments/settlement";
 import { RowAction } from "@/components/dashboard/ui";
 
 export const dynamic = "force-dynamic";
@@ -70,10 +71,13 @@ export default async function FarmerFundRequestsPage() {
     .eq("farmer_id", user.id)
     .in("current_stage", ["awaiting_purchase", "growing_care"])
     .order("created_at", { ascending: false });
-  // Already committed per batch: animal purchase + pending/approved requests.
-  const committed = new Map<string, number>(
+  // What can still be requested per batch: capital not paid out yet plus
+  // unspent money the farmer holds (which covers a request first).
+  const headroom = new Map<string, number>(
     await Promise.all(
-      (batchRows ?? []).map(async (b) => [b.id, (await getCapitalSpent(b.id, { includePending: true })).released] as const),
+      (batchRows ?? []).map(
+        async (b) => [b.id, requestHeadroom(Number(b.amount), await getCapitalSpent(b.id, { includePending: true }))] as const,
+      ),
     ),
   );
   const batches = (batchRows ?? []).map((b) => {
@@ -83,7 +87,7 @@ export default async function FarmerFundRequestsPage() {
       id: b.id,
       reference: b.reference,
       plan: (bn ? plan?.name_bn : plan?.name_en) ?? plan?.name_en ?? "—",
-      remaining: Math.max(0, Number(b.amount) - (committed.get(b.id) ?? 0)),
+      remaining: headroom.get(b.id) ?? 0,
     };
   });
   const sum = (statuses: string[]) =>

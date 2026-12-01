@@ -91,6 +91,11 @@ export function FundRequestsList({
                 {r.status === "rejected" && r.rejectionReason && (
                   <span className="text-[12px] text-danger">{r.rejectionReason}</span>
                 )}
+                {r.fromUnspent > 0 && (
+                  <span className="text-[12px] text-ink-secondary">
+                    {t("fromUnspent", { unspent: formatBDT(r.fromUnspent), sent: formatBDT(r.amount - r.fromUnspent) })}
+                  </span>
+                )}
               </div>
 
               <div className="flex flex-wrap items-center gap-3 sm:justify-end">

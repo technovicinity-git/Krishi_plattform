@@ -1868,4 +1868,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get addressLineHint => 'e.g. Village Rampur, Post Office Kalia';
+
+  @override
+  String fundFromUnspent(String unspent, String sent) {
+    return '$unspent from unspent money already held · $sent sent to the wallet';
+  }
 }

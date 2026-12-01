@@ -820,5 +820,7 @@
   "noAddressYet": "No address added yet.",
   "thanaLabel": "Thana / Upazila",
   "addressLineLabel": "Village / Road / House",
-  "addressLineHint": "e.g. Village Rampur, Post Office Kalia"
+  "addressLineHint": "e.g. Village Rampur, Post Office Kalia",
+  "fundFromUnspent": "{unspent} from unspent money already held · {sent} sent to the wallet",
+  "@fundFromUnspent": {"placeholders": {"unspent": {"type": "String"}, "sent": {"type": "String"}}}
 }

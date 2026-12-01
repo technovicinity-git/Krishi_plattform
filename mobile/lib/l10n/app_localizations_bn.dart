@@ -1848,4 +1848,9 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get addressLineHint => 'যেমন গ্রাম রামপুর, ডাকঘর কালিয়া';
+
+  @override
+  String fundFromUnspent(String unspent, String sent) {
+    return '$unspent আগে থেকে থাকা অব্যয়িত টাকা থেকে · $sent ওয়ালেটে পাঠানো হয়েছে';
+  }
 }
