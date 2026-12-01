@@ -1,13 +1,25 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "@/i18n/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useDialog } from "@/components/ui/dialog-provider";
 import { FormInput } from "@/components/auth/FormInput";
+import { FormSelect } from "@/components/auth/FormSelect";
 
-export function CreateFarmerForm() {
+type Place = { id: string; name_en: string; name_bn: string | null };
+type Thana = { id: string; nameEn: string; nameBn: string };
+
+export function CreateFarmerForm({
+  divisions,
+  districts,
+}: {
+  divisions: Place[];
+  districts: (Place & { division_id: string })[];
+}) {
   const t = useTranslations("app.createFarmer");
+  const bn = useLocale() === "bn";
+  const name = (p: { name_en: string; name_bn: string | null }) => (bn ? p.name_bn || p.name_en : p.name_en);
   const tc = useTranslations("app.common");
   const router = useRouter();
   const { alert } = useDialog();
@@ -15,7 +27,45 @@ export function CreateFarmerForm() {
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
   const [nidNumber, setNidNumber] = useState("");
-  const [presentAddress, setPresentAddress] = useState("");
+  const [divisionId, setDivisionId] = useState("");
+  const [districtId, setDistrictId] = useState("");
+  const [thanaId, setThanaId] = useState("");
+  const [addressLine, setAddressLine] = useState("");
+  // Thanas of the chosen district, keyed by district so a late answer for an
+  // earlier choice is ignored.
+  const [thanas, setThanas] = useState<{ district: string; list: Thana[] } | null>(null);
+
+  const districtOptions = useMemo(
+    () => districts.filter((d) => d.division_id === divisionId),
+    [districts, divisionId],
+  );
+  const thanaList = thanas && thanas.district === districtId ? thanas.list : null;
+
+  useEffect(() => {
+    if (!districtId) return;
+    let cancelled = false;
+    fetch(`/api/locations/thanas?district=${districtId}`)
+      .then((r) => (r.ok ? r.json() : { thanas: [] }))
+      .then((d: { thanas: Thana[] }) => {
+        if (!cancelled) setThanas({ district: districtId, list: d.thanas ?? [] });
+      })
+      .catch(() => {
+        if (!cancelled) setThanas({ district: districtId, list: [] });
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [districtId]);
+
+  const changeDivision = (id: string) => {
+    setDivisionId(id);
+    setDistrictId("");
+    setThanaId("");
+  };
+  const changeDistrict = (id: string) => {
+    setDistrictId(id);
+    setThanaId("");
+  };
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -27,10 +77,10 @@ export function CreateFarmerForm() {
       setError(t("invalidNid"));
       return;
     }
-    if (presentAddress.trim().length < 5) {
-      setError(t("invalidAddress"));
-      return;
-    }
+    if (!divisionId) return setError(t("chooseDivision"));
+    if (!districtId) return setError(t("chooseDistrict"));
+    if (!thanaId) return setError(t("chooseThana"));
+    if (addressLine.trim().length < 2) return setError(t("invalidAddressLine"));
 
     setSubmitting(true);
 
@@ -42,7 +92,10 @@ export function CreateFarmerForm() {
           fullName,
           phone,
           nidNumber,
-          presentAddress,
+          divisionId,
+          districtId,
+          thanaId,
+          addressLine: addressLine.trim(),
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -112,16 +165,51 @@ export function CreateFarmerForm() {
           required
           autoComplete="off"
         />
-        <FormInput
-          label={t("address")}
-          name="presentAddress"
-          value={presentAddress}
-          onChange={setPresentAddress}
-          placeholder={t("addressPlaceholder")}
-          required
-          autoComplete="off"
-        />
       </div>
+
+      <fieldset className="flex flex-col gap-5">
+        <legend className="mb-4 text-[15px] font-semibold text-ink">{t("address")}</legend>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <FormSelect
+            label={t("division")}
+            name="division"
+            value={divisionId}
+            onChange={changeDivision}
+            placeholder={t("divisionPlaceholder")}
+            required
+            options={divisions.map((d) => ({ value: d.id, label: name(d) }))}
+          />
+          <FormSelect
+            label={t("district")}
+            name="district"
+            value={districtId}
+            onChange={changeDistrict}
+            placeholder={t("districtPlaceholder")}
+            required
+            disabled={!divisionId}
+            options={districtOptions.map((d) => ({ value: d.id, label: name(d) }))}
+          />
+          <FormSelect
+            label={t("thana")}
+            name="thana"
+            value={thanaId}
+            onChange={setThanaId}
+            placeholder={districtId && !thanaList ? t("loadingThanas") : t("thanaPlaceholder")}
+            required
+            disabled={!districtId || !thanaList}
+            options={(thanaList ?? []).map((th) => ({ value: th.id, label: bn ? th.nameBn : th.nameEn }))}
+          />
+          <FormInput
+            label={t("addressLine")}
+            name="addressLine"
+            value={addressLine}
+            onChange={setAddressLine}
+            placeholder={t("addressLinePlaceholder")}
+            required
+            autoComplete="off"
+          />
+        </div>
+      </fieldset>
 
       {error && (
         <div className="rounded-[8px] border border-[#F0C9C0] bg-[#FAF0ED] px-4 py-3 text-[13px] text-[#A13D2B]">
