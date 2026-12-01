@@ -1839,4 +1839,13 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get noAddressYet => 'এখনো কোনো ঠিকানা যোগ করা হয়নি।';
+
+  @override
+  String get thanaLabel => 'থানা / উপজেলা';
+
+  @override
+  String get addressLineLabel => 'গ্রাম / রাস্তা / বাড়ি';
+
+  @override
+  String get addressLineHint => 'যেমন গ্রাম রামপুর, ডাকঘর কালিয়া';
 }

@@ -3277,6 +3277,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No address added yet.'**
   String get noAddressYet;
+
+  /// No description provided for @thanaLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Thana / Upazila'**
+  String get thanaLabel;
+
+  /// No description provided for @addressLineLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Village / Road / House'**
+  String get addressLineLabel;
+
+  /// No description provided for @addressLineHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Village Rampur, Post Office Kalia'**
+  String get addressLineHint;
 }
 
 class _AppLocalizationsDelegate

@@ -1859,4 +1859,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noAddressYet => 'No address added yet.';
+
+  @override
+  String get thanaLabel => 'Thana / Upazila';
+
+  @override
+  String get addressLineLabel => 'Village / Road / House';
+
+  @override
+  String get addressLineHint => 'e.g. Village Rampur, Post Office Kalia';
 }

@@ -817,5 +817,8 @@
   "roiDisclaimer": "An estimate, not a guaranteed return. The actual result is known after the sale and settlement.",
   "searchInterests": "Search by plan, reference or steward",
   "workArea": "Working area",
-  "noAddressYet": "No address added yet."
+  "noAddressYet": "No address added yet.",
+  "thanaLabel": "Thana / Upazila",
+  "addressLineLabel": "Village / Road / House",
+  "addressLineHint": "e.g. Village Rampur, Post Office Kalia"
 }

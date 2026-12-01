@@ -279,15 +279,58 @@ class _AddFarmerFormState extends State<_AddFarmerForm> {
   final _name = TextEditingController();
   final _phone = TextEditingController();
   final _nid = TextEditingController();
-  final _address = TextEditingController();
+  final _addressLine = TextEditingController();
   bool _busy = false;
   String? _error;
+
+  // Address: division → district → thana, then the village/road line.
+  List<Json>? _divisions;
+  List<Json> _districts = const [];
+  List<Json>? _thanas; // null while loading for the chosen district
+  String? _divisionId;
+  String? _districtId;
+  String? _thanaId;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadPlaces();
+  }
+
+  Future<void> _loadPlaces() async {
+    try {
+      final data = await context.api.get('/api/mobile/v1/locations');
+      if (!mounted) return;
+      setState(() {
+        _divisions = (data['divisions'] as List).map((e) => Json.from(e as Map)).toList();
+        _districts = (data['districts'] as List).map((e) => Json.from(e as Map)).toList();
+      });
+    } catch (e) {
+      if (mounted) setState(() => _error = errorText(context, e));
+    }
+  }
+
+  Future<void> _loadThanas(String districtId) async {
+    try {
+      final data = await context.api.get('/api/locations/thanas', query: {'district': districtId});
+      // Ignore an answer for a district that is no longer chosen.
+      if (!mounted || _districtId != districtId) return;
+      setState(() => _thanas = (data['thanas'] as List).map((e) => Json.from(e as Map)).toList());
+    } catch (e) {
+      if (mounted) setState(() => _error = errorText(context, e));
+    }
+  }
+
+  String _place(Json p) => context.lang == 'bn' ? '${p['nameBn'] ?? p['nameEn']}' : '${p['nameEn']}';
 
   bool get _valid =>
       _name.text.trim().length >= 2 &&
       isValidBdPhone(_phone.text) &&
       RegExp(r'^\d{10,17}$').hasMatch(_nid.text.trim()) &&
-      _address.text.trim().length >= 5;
+      _divisionId != null &&
+      _districtId != null &&
+      _thanaId != null &&
+      _addressLine.text.trim().length >= 2;
 
   Future<void> _send() async {
     setState(() {
@@ -299,7 +342,10 @@ class _AddFarmerFormState extends State<_AddFarmerForm> {
         'fullName': _name.text.trim(),
         'phone': _phone.text.trim(),
         'nidNumber': _nid.text.trim(),
-        'presentAddress': _address.text.trim(),
+        'divisionId': _divisionId,
+        'districtId': _districtId,
+        'thanaId': _thanaId,
+        'addressLine': _addressLine.text.trim(),
       });
       if (mounted) Navigator.of(context).pop((data['devOtp'] as String?) ?? '');
     } catch (e) {
@@ -312,6 +358,9 @@ class _AddFarmerFormState extends State<_AddFarmerForm> {
   @override
   Widget build(BuildContext context) {
     final l = context.l;
+    final divisions = _divisions;
+    final districts = _districts.where((d) => d['divisionId'] == _divisionId).toList();
+    final thanas = _thanas;
     return FormSheet(
       title: l.addFarmer,
       submitLabel: l.addFarmer,
@@ -326,8 +375,50 @@ class _AddFarmerFormState extends State<_AddFarmerForm> {
             decoration: InputDecoration(labelText: l.phoneLabel, hintText: l.phoneHint)),
         TextField(controller: _nid, keyboardType: TextInputType.number, onChanged: (_) => setState(() {}),
             decoration: InputDecoration(labelText: l.nidNumber, helperText: l.nidHint)),
-        TextField(controller: _address, minLines: 2, maxLines: 3, onChanged: (_) => setState(() {}),
-            decoration: InputDecoration(labelText: l.farmerAddress)),
+        Text(l.farmerAddress, style: const TextStyle(fontWeight: FontWeight.w700)),
+        if (divisions == null)
+          const Center(child: Padding(padding: EdgeInsets.all(12), child: CircularProgressIndicator()))
+        else ...[
+          ChoiceField(
+            label: l.division,
+            value: _divisionId,
+            options: {for (final d in divisions) '${d['id']}': _place(d)},
+            onChanged: (v) => setState(() {
+              _divisionId = v;
+              _districtId = null;
+              _thanaId = null;
+              _thanas = null;
+            }),
+          ),
+          // Keys reset a dropdown when the level above it changes.
+          if (_divisionId != null)
+            ChoiceField(
+              key: ValueKey('district-$_divisionId'),
+              label: l.district,
+              value: _districtId,
+              options: {for (final d in districts) '${d['id']}': _place(d)},
+              onChanged: (v) {
+                setState(() {
+                  _districtId = v;
+                  _thanaId = null;
+                  _thanas = null;
+                });
+                if (v != null) _loadThanas(v);
+              },
+            ),
+          if (_districtId != null)
+            thanas == null
+                ? const Center(child: Padding(padding: EdgeInsets.all(8), child: CircularProgressIndicator()))
+                : ChoiceField(
+                    key: ValueKey('thana-$_districtId'),
+                    label: l.thanaLabel,
+                    value: _thanaId,
+                    options: {for (final t in thanas) '${t['id']}': _place(t)},
+                    onChanged: (v) => setState(() => _thanaId = v),
+                  ),
+          TextField(controller: _addressLine, minLines: 1, maxLines: 2, onChanged: (_) => setState(() {}),
+              decoration: InputDecoration(labelText: l.addressLineLabel, hintText: l.addressLineHint)),
+        ],
       ],
     );
   }
