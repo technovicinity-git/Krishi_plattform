@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { capitalSpent, computeSettlement, matchStewardPay, PROFIT_SPLIT, releasedFunds } from "@/lib/investments/settlement";
+import { capitalSpent, computeSettlement, matchStewardPay, PROFIT_SPLIT, releasedFunds, requestHeadroom } from "@/lib/investments/settlement";
 
 describe("computeSettlement", () => {
   it("splits a profit 60/30/5/5 and returns the investor's capital", () => {
@@ -201,7 +201,74 @@ describe("capitalSpent", () => {
       { status: "pending", amount: 30000, purpose: "feed" },
     ];
     expect(capitalSpent({ purchaseCost: 100000, requests }).spent).toBe(100000);
-    expect(capitalSpent({ purchaseCost: 100000, requests, includePending: true }).spent).toBe(130000);
+    // Pending requests count toward what is paid out (to cap new requests), not toward what was spent.
+    const withPending = capitalSpent({ purchaseCost: 100000, requests, includePending: true });
+    expect(withPending.released).toBe(130000);
+    expect(withPending.spent).toBe(100000);
+  });
+
+  it("lets an expense use money left over from the purchase", () => {
+    // 80,000 released for the animals, bought for 70,000; a 4,000 feed expense.
+    const spent = capitalSpent({
+      purchaseCost: 70000,
+      requests: [{ status: "approved", amount: 80000, purpose: "animal_purchase" }],
+      expenses: [{ status: "approved", amount: 4000, category: "feed" }],
+    });
+    expect(spent).toMatchObject({ released: 80000, careSpent: 4000, leftover: 6000, spent: 74000 });
+  });
+
+  it("covers a new request with unspent money first", () => {
+    const base = {
+      purchaseCost: 70000,
+      expenses: [{ status: "approved", amount: 4000, category: "feed" }],
+    };
+    // Pending 10,000 feed request: 6,000 is covered by unspent money, 4,000 is new.
+    const pending = capitalSpent({
+      ...base,
+      requests: [
+        { status: "approved", amount: 80000, purpose: "animal_purchase" },
+        { status: "pending", amount: 10000, purpose: "feed" },
+      ],
+      includePending: true,
+    });
+    expect(pending).toMatchObject({ released: 84000, unclaimed: 0, leftover: 6000 });
+    expect(requestHeadroom(100000, pending)).toBe(16000);
+
+    // Approved with 6,000 from unspent money: only 4,000 more is paid out, and
+    // the farmer holds 10,000 for the batch until expenses use it.
+    const approved = capitalSpent({
+      ...base,
+      requests: [
+        { status: "approved", amount: 80000, purpose: "animal_purchase" },
+        { status: "approved", amount: 10000, purpose: "feed", fromUnspent: 6000 },
+      ],
+    });
+    expect(approved).toMatchObject({ released: 84000, careSpent: 4000, leftover: 10000, spent: 74000 });
+
+    // A further 10,000 of feed expenses uses all of it.
+    const used = capitalSpent({
+      purchaseCost: 70000,
+      requests: [
+        { status: "approved", amount: 80000, purpose: "animal_purchase" },
+        { status: "approved", amount: 10000, purpose: "feed", fromUnspent: 6000 },
+      ],
+      expenses: [
+        { status: "approved", amount: 4000, category: "feed" },
+        { status: "approved", amount: 10000, category: "feed" },
+      ],
+    });
+    expect(used).toMatchObject({ released: 84000, careSpent: 14000, leftover: 0, spent: 84000 });
+  });
+
+  it("lets a farmer with unspent money ask for it even when the capital is all paid out", () => {
+    // Capital 80,000 all released for the animals, bought for 70,000.
+    const spent = capitalSpent({
+      purchaseCost: 70000,
+      requests: [{ status: "approved", amount: 80000, purpose: "animal_purchase" }],
+      expenses: [],
+      includePending: true,
+    });
+    expect(requestHeadroom(80000, spent)).toBe(10000);
   });
 });
 

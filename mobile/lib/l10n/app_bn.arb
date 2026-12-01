@@ -532,5 +532,6 @@
   "noAddressYet": "এখনো কোনো ঠিকানা যোগ করা হয়নি।",
   "thanaLabel": "থানা / উপজেলা",
   "addressLineLabel": "গ্রাম / রাস্তা / বাড়ি",
-  "addressLineHint": "যেমন গ্রাম রামপুর, ডাকঘর কালিয়া"
+  "addressLineHint": "যেমন গ্রাম রামপুর, ডাকঘর কালিয়া",
+  "fundFromUnspent": "{unspent} আগে থেকে থাকা অব্যয়িত টাকা থেকে · {sent} ওয়ালেটে পাঠানো হয়েছে"
 }

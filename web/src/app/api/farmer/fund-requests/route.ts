@@ -3,6 +3,7 @@ import { z } from "zod";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getCurrentUser } from "@/lib/auth/current-user";
 import { getCapitalSpent } from "@/lib/investments/spending";
+import { requestHeadroom } from "@/lib/investments/settlement";
 import { notify, investmentParties } from "@/lib/notifications/notify";
 import { timeline } from "@/lib/investments/timeline";
 
@@ -51,16 +52,17 @@ export async function POST(request: Request) {
     );
   }
 
-  // Spending (animal purchase + pending/approved requests) may not exceed the
-  // money the investor put in.
+  // New money paid out (animal purchase + pending/approved requests, each
+  // first covered by unspent money the farmer holds) may not exceed the money
+  // the investor put in.
   const capital = Number(inv.amount ?? 0);
-  const { released: committed } = await getCapitalSpent(inv.id, { includePending: true });
+  const current = await getCapitalSpent(inv.id, { includePending: true });
   const { released: withNew } = await getCapitalSpent(inv.id, {
     includePending: true,
     extra: { amount: parsed.data.amount, purpose: parsed.data.purpose },
   });
   if (withNew > capital) {
-    const left = Math.max(0, capital - committed);
+    const left = requestHeadroom(capital, current);
     return NextResponse.json(
       { error: `Only ৳${left.toLocaleString("en-IN")} of this batch's budget is left to request` },
       { status: 400 },

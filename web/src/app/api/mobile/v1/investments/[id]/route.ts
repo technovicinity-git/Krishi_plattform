@@ -6,6 +6,7 @@ import { totalLossBlocker } from "@/lib/investments/total-loss";
 import { getReviewForInvestment } from "@/lib/reviews";
 import { getBatchMonthlyPay } from "@/lib/investments/monthly-pay";
 import { getCapitalSpent } from "@/lib/investments/spending";
+import { requestHeadroom } from "@/lib/investments/settlement";
 
 export const runtime = "nodejs";
 
@@ -99,7 +100,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
       createAdminClient().from("users").select("phone").eq("id", inv.steward.id).maybeSingle(),
     ]);
     budget = {
-      requestLeft: Math.max(0, capital - spent.released),
+      requestLeft: requestHeadroom(capital, spent),
       purchaseMax: Math.max(0, capital - spent.otherRequests),
     };
     stewardPhone = steward?.phone ?? null;

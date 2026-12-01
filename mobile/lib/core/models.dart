@@ -288,6 +288,8 @@ class FundRequest {
   String get status => _str(j['status']) ?? '';
   String? get rejectionReason => _str(j['rejectionReason']);
   DateTime get createdAt => DateTime.parse(j['createdAt'] as String);
+  /// Part covered by unspent money the farmer already held; the rest was new money.
+  double get fromUnspent => _num(j['fromUnspent']);
 }
 
 class Expense {

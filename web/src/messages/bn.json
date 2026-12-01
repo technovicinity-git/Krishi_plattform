@@ -1865,7 +1865,8 @@
       },
       "fund_approved": {
         "title": "তহবিল অনুমোদিত: {purpose}",
-        "body": "{purpose}-এর জন্য {amount} অনুমোদন করা হয়েছে।"
+        "body": "{purpose}-এর জন্য {amount} অনুমোদন করা হয়েছে।",
+        "bodyUnspent": "{purpose}-এর জন্য {amount} অনুমোদিত। এর মধ্যে {fromUnspent} কৃষকের কাছে থাকা অব্যয়িত টাকা থেকে; {newMoney} ওয়ালেটে পাঠানো হয়েছে।"
       },
       "fund_rejected": {
         "title": "তহবিল অনুরোধ বাতিল",
@@ -3007,6 +3008,7 @@
       "submit": "অনুরোধ জমা দিন"
     },
     "fundRequests": {
+      "fromUnspent": "{unspent} আগে থেকে থাকা অব্যয়িত টাকা থেকে · {sent} ওয়ালেটে পাঠানো হয়েছে",
       "actionFailed": "অনুরোধটি প্রক্রিয়া করা যায়নি",
       "heading": "তহবিল অনুরোধ",
       "empty": "এখনো কোনো তহবিল অনুরোধ নেই।",

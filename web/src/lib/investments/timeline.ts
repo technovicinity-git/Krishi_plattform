@@ -48,7 +48,7 @@ export function timeline(key: TimelineKey, params: TimelineParams = {}, userNote
   return userNote ? { key, params, userNote: true } : { key, params };
 }
 
-export const MONEY_PARAMS = ["amount", "net", "purchase", "returned"] as const;
+export const MONEY_PARAMS = ["amount", "net", "purchase", "returned", "fromUnspent", "newMoney"] as const;
 
 type Translate = ((key: string, values?: Record<string, string | number>) => string) & {
   has: (key: string) => boolean;
@@ -76,6 +76,11 @@ export function localizeUpdate(
 
   const title = t(`${i.key}.title`, values);
   if (i.userNote) return { title, body: u.body };
-  const bodyKey = values.txn && t.has(`${i.key}.bodyTxn`) ? `${i.key}.bodyTxn` : `${i.key}.body`;
+  const bodyKey =
+    values.txn && t.has(`${i.key}.bodyTxn`)
+      ? `${i.key}.bodyTxn`
+      : values.fromUnspent && t.has(`${i.key}.bodyUnspent`)
+        ? `${i.key}.bodyUnspent`
+        : `${i.key}.body`;
   return { title, body: t.has(bodyKey) ? t(bodyKey, values) : u.body };
 }

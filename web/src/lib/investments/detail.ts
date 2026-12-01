@@ -40,6 +40,8 @@ export interface InvestmentDetail {
     status: string;
     createdAt: string;
     rejectionReason: string | null;
+    /** Part covered by unspent money the farmer already held; the rest was new money. */
+    fromUnspent: number;
   }>;
   expenses: Array<{
     id: string;
@@ -250,7 +252,7 @@ export async function getInvestmentDetail(
   // Fetch fund requests
   const { data: fundReqs } = await db
     .from("fund_requests")
-    .select("id, reference, amount, purpose, status, created_at, rejection_reason")
+    .select("id, reference, amount, purpose, status, created_at, rejection_reason, from_unspent")
     .eq("investment_id", investmentId)
     .order("created_at", { ascending: false });
 
@@ -352,6 +354,7 @@ export async function getInvestmentDetail(
       status: r.status,
       createdAt: r.created_at,
       rejectionReason: r.rejection_reason,
+      fromUnspent: Number(r.from_unspent ?? 0),
     })),
     expenses: (expenseRows ?? []).map((e) => ({
       id: e.id,
