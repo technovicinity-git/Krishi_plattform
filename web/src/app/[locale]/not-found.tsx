@@ -12,6 +12,7 @@ export default async function LocaleNotFound() {
       primary={{ href: prefix || "/", label: t("home") }}
       secondary={{ href: `${prefix}/plans`, label: t("plans") }}
       homeHref={prefix || "/"}
+      locale={locale}
     />
   );
 }

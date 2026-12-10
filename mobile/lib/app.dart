@@ -236,20 +236,21 @@ class _Splash extends StatelessWidget {
   const _Splash();
 
   @override
-  Widget build(BuildContext context) => const Scaffold(
-        backgroundColor: KColors.greenDeep,
-        body: Center(
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            CircleAvatar(
-              radius: 52,
-              backgroundColor: Colors.white,
-              child: Padding(padding: EdgeInsets.all(8), child: Image(image: AssetImage('assets/logo_mark.png'))),
-            ),
-            SizedBox(height: 12),
-            Text('Krishi', style: TextStyle(color: Colors.white, fontSize: 28, fontWeight: FontWeight.w800)),
-            SizedBox(height: 24),
-            SizedBox(width: 24, height: 24, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2.4)),
-          ]),
-        ),
-      );
+  Widget build(BuildContext context) {
+    final locale = context.select<Session, String>((s) => s.locale);
+    return Scaffold(
+      backgroundColor: KColors.greenDeep,
+      body: Center(
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(28)),
+            child: Image.asset(logoAsset(locale), height: 150, semanticLabel: 'Hadiana'),
+          ),
+          const SizedBox(height: 28),
+          const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2.4)),
+        ]),
+      ),
+    );
+  }
 }
