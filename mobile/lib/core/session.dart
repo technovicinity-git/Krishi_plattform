@@ -166,3 +166,6 @@ class Session extends ChangeNotifier implements ApiAuth {
     signOut();
   }
 }
+
+/// The app logo (emblem and name) in the given language: Bangla for "bn", English otherwise.
+String logoAsset(String locale) => locale == 'bn' ? 'assets/logo_bn.png' : 'assets/logo_en.png';

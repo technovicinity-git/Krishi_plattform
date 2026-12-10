@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { logoSrc } from "@/lib/brand";
 
 export interface NotFoundLink {
   href: string;
@@ -17,6 +18,7 @@ export function NotFoundView({
   extra,
   homeHref = "/",
   fullScreen = true,
+  locale,
 }: {
   title: React.ReactNode;
   body: React.ReactNode;
@@ -26,6 +28,8 @@ export function NotFoundView({
   extra?: React.ReactNode;
   homeHref?: string;
   fullScreen?: boolean;
+  /** Picks the logo language; the console leaves it out (English). */
+  locale?: string;
 }) {
   return (
     <main
@@ -39,7 +43,7 @@ export function NotFoundView({
         {fullScreen && (
           <Link href={homeHref} aria-label="Krishi" className="mb-2 block">
             {/* eslint-disable-next-line @next/next/no-img-element -- small static logo, no resizing needed */}
-            <img src="/logo.png" alt="Krishi" width={240} height={88} className="h-[88px] w-auto object-contain" />
+            <img src={logoSrc(locale)} alt="Hadiana" width={280} height={77} className="h-[72px] w-auto object-contain" />
           </Link>
         )}
         <p className="font-serif text-[88px] leading-none text-brand sm:text-[112px]">404</p>

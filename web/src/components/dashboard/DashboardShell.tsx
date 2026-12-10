@@ -1,5 +1,6 @@
 import Image from "next/image";
 import NextLink from "next/link";
+import { logoSrc } from "@/lib/brand";
 import { Link as LocaleLink } from "@/i18n/navigation";
 import { UserMenu } from "@/components/layout/UserMenu";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
@@ -65,14 +66,14 @@ export function DashboardShell({
             <HomeLink
               href={homeHref}
               aria-label={labels.home}
-              className="relative block h-9 w-[100px] shrink-0"
+              className="relative block h-9 w-[132px] shrink-0"
             >
               <Image
-                src="/logo.png"
+                src={logoSrc(locale)}
                 alt={labels.brand}
                 fill
                 priority
-                sizes="100px"
+                sizes="132px"
                 className="object-contain object-left"
               />
             </HomeLink>

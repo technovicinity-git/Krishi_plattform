@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { logoSrc } from "@/lib/brand";
 import { cn } from "@/lib/cn";
 
 interface LogoProps {
@@ -9,18 +10,19 @@ interface LogoProps {
 
 export function Logo({ className }: LogoProps) {
   const t = useTranslations("app.userMenu");
+  const locale = useLocale();
   return (
     <Link
       href="/"
       aria-label={t("home")}
-      className={cn("relative block h-[62px] w-[168px]", className)}
+      className={cn("relative block h-[56px] w-[200px]", className)}
     >
       <Image
-        src="/logo.png"
+        src={logoSrc(locale)}
         alt={t("brand")}
         fill
         priority
-        sizes="168px"
+        sizes="200px"
         className="object-contain object-left"
       />
     </Link>

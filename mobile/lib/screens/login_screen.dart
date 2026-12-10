@@ -73,8 +73,8 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ),
                   const SizedBox(height: 28),
-                  // The website logo (emblem and name).
-                  Image.asset('assets/logo.png', height: 76, alignment: Alignment.centerLeft, semanticLabel: 'Hadiana'),
+                  // The logo with the name in the chosen language.
+                  Image.asset(logoAsset(session.locale), height: 132, alignment: Alignment.centerLeft, semanticLabel: 'Hadiana'),
                   const SizedBox(height: 20),
                   Text(l.signInTitle, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800)),
                   const SizedBox(height: 6),
