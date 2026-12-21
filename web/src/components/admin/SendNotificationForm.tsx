@@ -28,7 +28,7 @@ const CHANNELS: { key: Channels; label: string; hint: string }[] = [
 const AUDIENCES: { key: Audience; label: string }[] = [
   { key: "all", label: "Everyone" },
   { key: "investor", label: "Investors" },
-  { key: "steward", label: "Stewards" },
+  { key: "steward", label: "Supervisors" },
   { key: "farmer", label: "Farmers" },
   { key: "user", label: "One person" },
 ];
@@ -97,7 +97,7 @@ export function SendNotificationForm({
     audience === "user"
       ? person?.name ?? person?.phone ?? "this person"
       : audience === "all"
-        ? "every investor, steward and farmer"
+        ? "every investor, supervisor and farmer"
         : `all ${AUDIENCES.find((a) => a.key === audience)!.label.toLowerCase()}`;
 
   async function send(e: React.FormEvent) {
@@ -215,7 +215,7 @@ export function SendNotificationForm({
                   </ul>
                 )}
                 {search.trim().length >= 2 && shown.length === 0 && (
-                  <p className="mt-1 text-[12px] text-ink-muted">No active investor, steward or farmer matches.</p>
+                  <p className="mt-1 text-[12px] text-ink-muted">No active investor, supervisor or farmer matches.</p>
                 )}
               </>
             )}

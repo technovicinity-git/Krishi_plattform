@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import { logoSrc } from "@/lib/brand";
+import { BrandLogo } from "@/components/brand/BrandLogo";
+import { copyrightYear } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { BackLink } from "@/components/ui/BackLink";
@@ -27,14 +27,7 @@ export function AuthShell({
       <header className="border-b border-border-light bg-cream">
         <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-6 py-4 sm:px-10 lg:px-20">
           <Link href="/" aria-label={tu("home")} className="relative block h-10 w-40">
-            <Image
-              src={logoSrc(locale)}
-              alt={tu("brand")}
-              fill
-              priority
-              sizes="160px"
-              className="object-contain object-left"
-            />
+            <BrandLogo locale={locale} alt={tu("brand")} sizes="160px" />
           </Link>
 
           <div className="flex items-center gap-6">
@@ -51,7 +44,7 @@ export function AuthShell({
 
       <footer className="border-t border-border-light bg-cream">
         <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-4 px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-20">
-          <span className="text-[13px] text-ink-muted">{t("footerCopyright")}</span>
+          <span className="text-[13px] text-ink-muted">{t("footerCopyright", { year: copyrightYear(locale) })}</span>
           <div className="flex items-center gap-6">
             <Link href="/privacy" className="text-[13px] text-ink-nav hover:text-ink">
               {t("privacy")}

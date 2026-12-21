@@ -17,8 +17,8 @@ users (role: investor | steward | farmer | admin)
  ├─ assigned_steward_id ─► users    (farmer → steward)
  └─ created_by ─► users
 
-investment_plans ─► livestock_categories, divisions, districts
- └─1─* steward_plan_offerings ─► users(steward), thanas
+investment_plans ─► livestock_categories
+ └─1─* steward_plan_offerings ─► users(steward), divisions, districts
           └─1─* investment_interests ─► users(investor) | guest_* fields
                     ├─1─* agreement_acceptances
                     ├─1─* deposits*          ─► users(investor)
@@ -27,7 +27,7 @@ investment_plans ─► livestock_categories, divisions, districts
                               ├─1─* expenses*           ─► users(farmer)
                               └─1─* investment_updates* ─► users(author)
 
-platform_accounts*          (Krishi's receiving bank/MFS accounts shown on the deposit step)
+platform_accounts*          (Hadiana's receiving bank/MFS accounts shown on the deposit step)
 otp_codes, dev_otps         (keyed by phone)
 admin_audit_log, admin_login_attempts
 _migrations, _smoke_test    (tooling)
@@ -76,7 +76,8 @@ _migrations, _smoke_test    (tooling)
 | Column | Notes |
 |--------|-------|
 | `slug` unique, `name_en/bn`, `description_en/bn` | |
-| `category_id`, `division_id`, `district_id` | FK, `on delete restrict` |
+| `category_id` | FK, `on delete restrict` |
+| `division_id`, `district_id` | Nullable since `20261221000003`; no longer used. Location is per offering |
 | `duration_months` | 1–60 |
 | `unit_price` = `animal_allocation` + `care_allocation` | CHECK constraint enforces the sum |
 | `estimated_roi_min` ≤ `estimated_roi_max` | Percent |
@@ -91,7 +92,8 @@ _migrations, _smoke_test    (tooling)
 | Column | Notes |
 |--------|-------|
 | `units_offered` > 0, `units_funded` ≤ `units_offered` | |
-| `thana_id` | Optional finer location |
+| `division_id`, `district_id` | Where this supervisor runs the plan (required, district must be in the division). Public filters and the offering slug use it |
+| `thana_id` | No longer used (kept for old rows) |
 | `status` | `pending_approval` \| `approved` \| `paused` \| `closed` \| `rejected` |
 | `approved_by`, `approved_at`, `rejection_reason` | |
 
@@ -107,7 +109,7 @@ _migrations, _smoke_test    (tooling)
 
 Partial unique indexes allow only one *active* interest (`submitted`, `under_review`, `approved`, `onboarding`) per investor or guest phone per offering.
 
-**`investment_sales`** (`20261118000001_sales_and_settlements.sql`): one per investment. The farmer records the sale (`animals_sold`, `sale_amount`, `sale_date`, buyer, photo); the steward confirms it; the farmer then reports sending the money to Krishi (`remit_method` bank/mfs/cash, `remit_txn_id`, `remit_proof_path`). `kind` (`20261119000002_total_loss.sql`) is `sale` or `total_loss`; a total loss has `animals_sold = 0` and `sale_amount = 0`, is created by the steward when every animal died, and is settled by the admin like a sale. `funds_returned` (`20261119000003_sale_funds_returned.sql`) is the unspent fund money (approved care requests minus approved care expenses) the farmer sends back with the sale money; the settlement's `funds_released` is the money actually spent (paid out minus `funds_returned`).
+**`investment_sales`** (`20261118000001_sales_and_settlements.sql`): one per investment. The farmer records the sale (`animals_sold`, `sale_amount`, `sale_date`, buyer, photo); the steward confirms it; the farmer then reports sending the money to Hadiana (`remit_method` bank/mfs/cash, `remit_txn_id`, `remit_proof_path`). `kind` (`20261119000002_total_loss.sql`) is `sale` or `total_loss`; a total loss has `animals_sold = 0` and `sale_amount = 0`, is created by the steward when every animal died, and is settled by the admin like a sale. `funds_returned` (`20261119000003_sale_funds_returned.sql`) is the unspent fund money (approved care requests minus approved care expenses) the farmer sends back with the sale money; the settlement's `funds_released` is the money actually spent (paid out minus `funds_returned`).
 
 | `status` | Meaning | Investment stage |
 |----------|---------|------------------|
@@ -117,7 +119,7 @@ Partial unique indexes allow only one *active* interest (`submitted`, `under_rev
 | `remittance_submitted` | Admin to check the payment | `sold` |
 | `settled` | Admin confirmed the money and settled | `settled` (investment `status` = `completed`) |
 
-**`investment_settlements`**: one per investment, written by `settle_investment_sale()` together with the sale and investment updates. Stores `capital`, `funds_released` (approved fund requests), `sale_amount`, `total_return` (= sale + unspent capital), `net_result`, `outcome` (profit/loss/break_even) and the payouts. On a profit the net is split 60% farmer / 30% investor / 5% steward / 5% Krishi and the investor also gets the capital back; on a loss nobody takes a share and the investor receives the whole total return. The rule lives in `web/src/lib/investments/settlement.ts`.
+**`investment_settlements`**: one per investment, written by `settle_investment_sale()` together with the sale and investment updates. Stores `capital`, `funds_released` (approved fund requests), `sale_amount`, `total_return` (= sale + unspent capital), `net_result`, `outcome` (profit/loss/break_even) and the payouts. On a profit the net is split 60% farmer / 30% investor / 5% steward / 5% Hadiana and the investor also gets the capital back; on a loss nobody takes a share and the investor receives the whole total return. The rule lives in `web/src/lib/investments/settlement.ts`.
 
 **`wallet_transactions`** (`20261118000002_wallets_and_withdrawals.sql`): every money movement for a user; positive = in, negative = out, balance = sum. Types: `settlement_payout` (investor), `settlement_share` (farmer/steward), `withdrawal` (held when requested), `withdrawal_reversal` (rejected/cancelled), `adjustment`. Unique indexes stop a settlement being credited twice or a withdrawal reversed twice. `settle_investment_sale()` calls `credit_settlement()` so wallets are credited in the same transaction.
 
@@ -142,7 +144,7 @@ Partial unique indexes allow only one *active* interest (`submitted`, `under_rev
 | `fund_requests` | `reference` (`KR-REQ-00001`), `investment_id`, `farmer_id`, `amount`, `purpose`, `rejection_reason`, `reviewed_by`, `reviewed_at` | purpose: `animal_purchase`, `feed`, `medical`, `transport`, `other`; status `pending` → `approved` \| `rejected` (`disbursed` allowed but unused) |
 | `expenses` | `investment_id`, `fund_request_id`, `farmer_id`, `amount`, `category`, `description`, `receipt_path`, `rejection_reason`, `reviewed_by` | `pending` → `approved` \| `rejected` (steward) |
 | `investment_updates` | `investment_id`, `author_id`, `author_role`, `update_type`, `title`, `body`, `amount`, `photo_path`, `metadata` | types: `stage_change`, `photo_update`, `health_check`, `expense`, `fund_request`, `fund_disbursed`, `purchase`, `note`, `sale`, `settlement` |
-| `platform_accounts` | `method` (`bank`/`mfs`), `provider`, `account_name`, `account_number`, `branch_name`, `routing_number`, `is_active` | Krishi's receiving accounts |
+| `platform_accounts` | `method` (`bank`/`mfs`), `provider`, `account_name`, `account_number`, `branch_name`, `routing_number`, `is_active` | Hadiana's receiving accounts |
 
 ### Auth and ops
 
@@ -162,3 +164,14 @@ Partial unique indexes allow only one *active* interest (`submitted`, `under_rev
 
 
 **Refunds** (`20261119000004_online_refunds.sql`): `online_payments.status` adds `refund_pending` and `refunded`, with `refund_method` (`gateway` | `manual`), `refund_amount`, `refund_reason`, `refund_reference` (manual transfer ID), `refund_ref_id` and `refund_response` (SSLCommerz), `refund_requested_at`, `refunded_at`, `refunded_by`. `deposits.status` adds `refunded`.
+
+## Website content (CMS) and sign-up consents
+
+Added by `20261221000001_site_settings_and_cms.sql` and `20261221000002_signup_consents.sql`.
+
+**`site_settings`**: key → JSON value. `branding` = `{ logo_en, logo_bn, favicon }`, storage paths in the public `site-assets` bucket. Missing values mean the built-in files in `web/public`.
+
+**`cms_sections`**: page content, primary key `(page, section)`. `content` = `{ en: {...}, bn: {...}, image? }`. Pages: `home`, `how-it-works`, `stewards`, `about` (section `hero`); `privacy`, `terms` (section `body`). Empty or missing fields fall back to the translation files (heroes) or `web/src/lib/cms/legal-defaults.ts` (legal pages).
+
+**`users`** consent columns: `terms_accepted_at`, `privacy_accepted_at` (set at sign-up, required for new accounts), `marketing_opt_in`, `marketing_opt_in_at`.
+

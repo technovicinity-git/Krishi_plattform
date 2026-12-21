@@ -140,7 +140,7 @@ export async function POST(request: Request) {
     const { data: who } = await admin.from("users").select("full_name, phone").eq("id", userId).maybeSingle();
     await notifyAdmins(
       "admin_kyc_submitted",
-      kycRow ? `/krishi-console/kyc/${kycRow.id}` : "/krishi-console/kyc",
+      kycRow ? `/hadiana-console/kyc/${kycRow.id}` : "/hadiana-console/kyc",
       { name: who?.full_name ?? who?.phone ?? "An investor" },
     );
 

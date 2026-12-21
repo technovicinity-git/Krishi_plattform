@@ -36,8 +36,8 @@ interface OfferingRow {
     estimated_roi_min: number | string;
     estimated_roi_max: number | string;
     livestock_categories: { name_en: string | null; name_bn: string | null } | null;
-    districts: { slug: string; name_en: string | null; name_bn: string | null } | null;
   } | null;
+  districts: { slug: string; name_en: string | null; name_bn: string | null } | null;
 }
 
 /** Every plan this steward has been added to, with units and activity. */
@@ -53,10 +53,10 @@ export default async function StewardPlansPage() {
     .from("steward_plan_offerings")
     .select(`
       id, units_offered, units_funded, status, rejection_reason, created_at,
+      districts ( slug, name_en, name_bn ),
       investment_plans (
         slug, name_en, name_bn, status, unit_price, duration_months, estimated_roi_min, estimated_roi_max,
-        livestock_categories ( name_en, name_bn ),
-        districts ( slug, name_en, name_bn )
+        livestock_categories ( name_en, name_bn )
       )
     `)
     .eq("steward_id", user.id)
@@ -106,12 +106,12 @@ export default async function StewardPlansPage() {
             const plan = o.investment_plans;
             const name = (bn ? plan?.name_bn : plan?.name_en) ?? plan?.name_en ?? "—";
             const category = (bn ? plan?.livestock_categories?.name_bn : plan?.livestock_categories?.name_en) ?? "—";
-            const district = (bn ? plan?.districts?.name_bn : plan?.districts?.name_en) ?? "—";
+            const district = (bn ? o.districts?.name_bn : o.districts?.name_en) ?? "—";
             const pct = o.units_offered > 0 ? Math.min(100, Math.round((o.units_funded / o.units_offered) * 100)) : 0;
             const left = Math.max(0, o.units_offered - o.units_funded);
             const publicSlug =
-              plan && o.status === "approved" && plan.districts?.slug
-                ? buildOfferingSlug(plan.slug, plan.districts.slug, user.fullName ?? "steward")
+              plan && o.status === "approved" && o.districts?.slug
+                ? buildOfferingSlug(plan.slug, o.districts.slug, user.fullName ?? "steward")
                 : null;
             const interests = openInterests.get(o.id) ?? 0;
             const batches = activeBatches.get(o.id) ?? 0;

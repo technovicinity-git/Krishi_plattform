@@ -2,7 +2,7 @@ import { PlansHero } from "@/components/plans/PlansHero";
 import { PlanListing } from "@/components/plans/PlanListing";
 import { TrustIndicators } from "@/components/plans/TrustIndicators";
 import { PlansRiskDisclosure } from "@/components/plans/PlansRiskDisclosure";
-import { listPublicOfferings, type PlanFilters } from "@/lib/public/plans";
+import { getLocationOptions, listPublicOfferings, type PlanFilters } from "@/lib/public/plans";
 import { RevealOnScroll } from "@/components/home/RevealOnScroll";
 
 export const dynamic = "force-dynamic";
@@ -23,12 +23,12 @@ export default async function PlansPage({ searchParams }: PageProps) {
 
   const page = Number(readStr(params.page)) || 1;
 
+  const locationsPromise = getLocationOptions();
   const { items, total, hasMore } = await listPublicOfferings({
     search: readStr(params.search),
     categorySlug: readStr(params.category),
     divisionSlug: readStr(params.division),
     districtSlug: readStr(params.district),
-    thanaSlug: readStr(params.thana),
     // Unknown values are ignored by listPublicOfferings.
     durationBucket: readStr(params.duration) as PlanFilters["durationBucket"],
     roiBucket: readStr(params.roi) as PlanFilters["roiBucket"],
@@ -46,6 +46,7 @@ export default async function PlansPage({ searchParams }: PageProps) {
         total={total}
         page={page}
         hasMore={hasMore}
+        locations={await locationsPromise}
       />
       <TrustIndicators />
       <PlansRiskDisclosure />

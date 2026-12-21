@@ -162,7 +162,7 @@ export async function getLedger(scope: LedgerScope, filters: LedgerFilters = {})
           investmentId: inv?.id ?? null,
           investmentRef: inv?.reference ?? null,
           party: d.investor_id,
-          adminHref: d.status === "pending" ? "/krishi-console/deposits" : "/krishi-console/deposits?view=history",
+          adminHref: d.status === "pending" ? "/hadiana-console/deposits" : "/hadiana-console/deposits?view=history",
         });
       }
       // Paid online but the deposit couldn't be recorded: still money in.
@@ -180,7 +180,7 @@ export async function getLedger(scope: LedgerScope, filters: LedgerFilters = {})
           reference: p.tran_id,
           detail: "online",
           party: p.investor_id,
-          adminHref: "/krishi-console/deposits?view=online",
+          adminHref: "/hadiana-console/deposits?view=online",
         });
       }
     }
@@ -199,7 +199,7 @@ export async function getLedger(scope: LedgerScope, filters: LedgerFilters = {})
           reference: p.tran_id,
           detail: p.refund_reason,
           party: p.investor_id,
-          adminHref: "/krishi-console/deposits?view=online",
+          adminHref: "/hadiana-console/deposits?view=online",
         });
       }
     }
@@ -270,7 +270,7 @@ export async function getLedger(scope: LedgerScope, filters: LedgerFilters = {})
         detail: [s.remit_method, s.remit_txn_id, status === "rejected" ? s.remit_rejection_reason : null].filter(Boolean).join(" · ") || null,
         investmentId: s.investment_id,
         party: s.farmer_id,
-        adminHref: `/krishi-console/sales/${s.id}`,
+        adminHref: `/hadiana-console/sales/${s.id}`,
       });
     }
 
@@ -367,7 +367,7 @@ export async function getLedger(scope: LedgerScope, filters: LedgerFilters = {})
         reference: w.reference,
         detail: [describeDestination(w), w.payout_txn_id, w.status === "rejected" ? w.rejection_reason : null].filter(Boolean).join(" · "),
         party: w.user_id,
-        adminHref: "/krishi-console/withdrawals",
+        adminHref: "/hadiana-console/withdrawals",
       });
     }
   }
@@ -396,7 +396,7 @@ export async function getLedger(scope: LedgerScope, filters: LedgerFilters = {})
         reference: null,
         detail: null,
         investmentId: s.investment_id,
-        adminHref: `/krishi-console/sales/${s.sale_id}`,
+        adminHref: `/hadiana-console/sales/${s.sale_id}`,
       });
     }
   }
@@ -426,7 +426,7 @@ export async function getLedger(scope: LedgerScope, filters: LedgerFilters = {})
         reference: null,
         detail: `Monthly pay ৳${num(s.steward_monthly_total).toLocaleString("en-IN")} vs 5% share ৳${num(s.steward_share).toLocaleString("en-IN")}`,
         investmentId: s.investment_id,
-        adminHref: "/krishi-console/steward-pay?view=losses",
+        adminHref: "/hadiana-console/steward-pay?view=losses",
       });
     }
   }

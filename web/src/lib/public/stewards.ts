@@ -73,7 +73,7 @@ export async function listPublicStewards(opts: {
     );
     return {
       id: row.id,
-      name: row.full_name ?? "Steward",
+      name: row.full_name ?? "Supervisor",
       type: profile?.steward_type ?? null,
       divisionName: profile?.divisions?.name_en ?? null,
       districtName: profile?.districts?.name_en ?? null,
@@ -117,13 +117,13 @@ export async function findPublicStewardBySlug(idOrSlug: string) {
       ),
       steward_plan_offerings!steward_id (
         id, status, units_offered, units_funded,
+        divisions ( slug, name_en ),
+        districts ( slug, name_en, name_bn ),
         investment_plans (
           id, slug, name_en, name_bn, image_path,
           duration_months, unit_price, animal_allocation, care_allocation,
           estimated_roi_min, estimated_roi_max, status,
-          livestock_categories ( slug, name_en ),
-          divisions ( slug, name_en ),
-          districts ( slug, name_en, name_bn )
+          livestock_categories ( slug, name_en )
         )
       )
       `,

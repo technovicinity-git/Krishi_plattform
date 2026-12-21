@@ -10,7 +10,7 @@ const SORTS = ["recommended", "roi_high", "roi_low", "newest", "funding"] as con
 
 /**
  * Public plan listing for the app (no sign-in needed), same data as /plans.
- * GET ?search=&category=<slug>&status=open|coming_soon|fully_funded|all&sort=&page=
+ * GET ?search=&category=<slug>&division=<slug>&district=<slug>&status=open|coming_soon|fully_funded|all&sort=&page=
  */
 export async function GET(request: Request) {
   const q = new URL(request.url).searchParams;
@@ -20,6 +20,8 @@ export async function GET(request: Request) {
   const filters: PlanFilters = {
     search: q.get("search")?.trim() || undefined,
     categorySlug: q.get("category") || undefined,
+    divisionSlug: q.get("division") || undefined,
+    districtSlug: q.get("district") || undefined,
     status: pick(q.get("status"), STATUSES) ?? "open",
     sort: pick(q.get("sort"), SORTS),
     page: Math.max(1, Number(q.get("page")) || 1),

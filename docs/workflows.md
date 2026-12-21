@@ -20,11 +20,11 @@ Phone numbers are normalized to E.164 (`+880…`) by `lib/auth/phone.ts`.
 1. `/steward/register` → `POST /api/auth/steward-register`: creates `role=steward`, `status=active`, `steward_approval_status=pending`, and logs the steward in.
 2. `/steward/register/details` → `POST /api/auth/steward-details`: writes `steward_profiles` (type, division/district/upazila, categories, experience).
 3. `/steward/submitted`: waiting screen.
-4. Admin reviews at `/krishi-console/stewards/[id]` → `POST /api/admin/stewards/[id]/approve` or `/reject` sets `steward_approval_status`.
+4. Admin reviews at `/hadiana-console/stewards/[id]` → `POST /api/admin/stewards/[id]/approve` or `/reject` sets `steward_approval_status`.
 
 ## 3. Plan and offering setup (admin)
 
-1. Admin creates a plan at `/krishi-console/plans/new` → `POST /api/admin/plans`. Includes category, location, duration, unit price split, ROI range, risk text and image (uploaded to `plan-images`).
+1. Admin creates a plan at `/hadiana-console/plans/new` → `POST /api/admin/plans`. Includes category, location, duration, unit price split, ROI range, risk text and image (uploaded to `plan-images`).
 2. On the plan page the admin attaches **steward offerings** → `POST /api/admin/plans/[id]/offerings` (`steward_id`, `units_offered`, default status `approved`).
 3. Offerings can be edited or removed via `PATCH/DELETE /api/admin/offerings/[id]`. `units_offered` cannot go below `units_funded`, and an offering with funded units cannot be deleted.
 4. The plan's `status` (`draft`/`open`/`coming_soon`/…) controls public visibility. Interest is only accepted when the plan is `open` or `coming_soon` **and** the offering is `approved`.
@@ -61,8 +61,8 @@ Bank deposits require `txn_id`. MFS deposits require `sender_number`.
 
 ## 7. Admin approvals
 
-- **KYC:** `/krishi-console/kyc/[id]` shows documents via signed URLs. `POST /api/admin/kyc/[id]/approve|reject` sets `verified` or `rejected` with a reason.
-- **Deposit:** `/krishi-console/deposits` → `POST /api/admin/deposits/[id]/approve`:
+- **KYC:** `/hadiana-console/kyc/[id]` shows documents via signed URLs. `POST /api/admin/kyc/[id]/approve|reject` sets `verified` or `rejected` with a reason.
+- **Deposit:** `/hadiana-console/deposits` → `POST /api/admin/deposits/[id]/approve`:
   1. deposit → `approved`
   2. interest → `converted`
   3. `investments` row created (`status=active`, `units`, `amount`)
@@ -86,7 +86,7 @@ All three roles see the same investment detail, assembled by `lib/investments/de
 
 ## 9. Sale, settlement and profit sharing
 
-**Sale.** While the batch is in `growing_care`, the farmer records the sale and ticks the live animals sold (dead or death-reported animals can't be chosen). Stage → `sale_pending`. The steward confirms it (→ `sold`, sale `awaiting_remittance`) or sends it back (→ `growing_care`). The steward can only confirm once every expense is reviewed; at that point the **unspent fund money** (approved care fund requests minus approved care expenses) is fixed on the sale as `funds_returned`. The farmer sends the sale money **plus** that leftover to Krishi and submits the transfer (`remittance_submitted`). The admin confirms the payment and settles; settlement credits each wallet (see `lib/investments/settlement.ts` for the 60/30/5/5 split and the loss rule).
+**Sale.** While the batch is in `growing_care`, the farmer records the sale and ticks the live animals sold (dead or death-reported animals can't be chosen). Stage → `sale_pending`. The steward confirms it (→ `sold`, sale `awaiting_remittance`) or sends it back (→ `growing_care`). The steward can only confirm once every expense is reviewed; at that point the **unspent fund money** (approved care fund requests minus approved care expenses) is fixed on the sale as `funds_returned`. The farmer sends the sale money **plus** that leftover to Hadiana and submits the transfer (`remittance_submitted`). The admin confirms the payment and settles; settlement credits each wallet (see `lib/investments/settlement.ts` for the 60/30/5/5 split and the loss rule).
 
 **Animal deaths.** A farmer reports a death with a photo, cause and optional vet certificate (animal → `death_reported`). The steward confirms (→ `dead`) or rejects with a reason (→ `active`). No sale can be recorded while a report is pending.
 
@@ -99,7 +99,7 @@ All three roles see the same investment detail, assembled by `lib/investments/de
 **Online payment refunds.** A paid SSLCommerz payment that can't become an investment (units sold out, held as risky, or the deposit couldn't be recorded) is refunded, never rejected: the reject API refuses online deposits. In the console, *Deposits → Online payments* lists them. **Refund via SSLCommerz** calls the gateway's refund API (payment `refund_pending` until *Check refund status* sees it refunded); **Refunded manually** records money returned another way with its transaction ID (`refunded` at once). Either way the deposit becomes `refunded`, the interest is cancelled (or reopened if the admin lets the investor pay again), the investor is notified and the action is audit-logged. Code: `lib/payments/refund.ts`, `/api/admin/payments/[id]/refund` and `/refund-status`.
 
 
-**Transaction history.** Every panel has a *Transactions* page (investor `/portal/transactions`, farmer `/farmer/transactions`, steward `/steward/transactions`, admin `/krishi-console/transactions`; app: Wallet → history icon, or More). `lib/transactions/index.ts` merges deposits and online payments, refunds, fund requests released to farmers, sale money sent by farmers, wallet credits (payouts, shares, adjustments), withdrawals and Krishi's 5% share into one list. For a person, "+" is money Krishi paid or credited to them and "−" is money they paid or took out of their wallet; for the admin, "+"/"−" is cash into/out of Krishi and wallet credits are shown as internal. Filters: type, date range (Bangladesh days), and search (admin). `GET /api/transactions/export` downloads the same list as CSV; `GET /api/mobile/v1/transactions` serves the app.
+**Transaction history.** Every panel has a *Transactions* page (investor `/portal/transactions`, farmer `/farmer/transactions`, steward `/steward/transactions`, admin `/hadiana-console/transactions`; app: Wallet → history icon, or More). `lib/transactions/index.ts` merges deposits and online payments, refunds, fund requests released to farmers, sale money sent by farmers, wallet credits (payouts, shares, adjustments), withdrawals and Hadiana's 5% share into one list. For a person, "+" is money Hadiana paid or credited to them and "−" is money they paid or took out of their wallet; for the admin, "+"/"−" is cash into/out of Hadiana and wallet credits are shown as internal. Filters: type, date range (Bangladesh days), and search (admin). `GET /api/transactions/export` downloads the same list as CSV; `GET /api/mobile/v1/transactions` serves the app.
 
 
-**Fund requests pay the farmer through their wallet.** When a steward approves a fund request, a database trigger (`credit_fund_release`, `20261123000001_fund_release_to_wallet.sql`) credits the farmer's wallet once (`wallet_transactions.type = 'fund_release'`, linked by `fund_request_id`). The farmer withdraws it like any wallet money and an admin pays the withdrawal. In the admin's transaction history the release is internal and the cash out is the paid withdrawal. Spending rules are unchanged: approved requests count as paid out of the batch's capital, and unspent fund money goes back to Krishi with the sale money.
+**Fund requests pay the farmer through their wallet.** When a steward approves a fund request, a database trigger (`credit_fund_release`, `20261123000001_fund_release_to_wallet.sql`) credits the farmer's wallet once (`wallet_transactions.type = 'fund_release'`, linked by `fund_request_id`). The farmer withdraws it like any wallet money and an admin pays the withdrawal. In the admin's transaction history the release is internal and the cash out is the paid withdrawal. Spending rules are unchanged: approved requests count as paid out of the batch's capital, and unspent fund money goes back to Hadiana with the sale money.

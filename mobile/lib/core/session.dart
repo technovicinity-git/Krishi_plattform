@@ -17,6 +17,7 @@ class Session extends ChangeNotifier implements ApiAuth {
 
   static const _tokenKey = 'krishi_token';
   static const _localeKey = 'krishi_locale';
+  static const _logoKey = 'hadiana_logo_';
   final _storage = const FlutterSecureStorage();
 
   late final Api api;
@@ -25,6 +26,10 @@ class Session extends ChangeNotifier implements ApiAuth {
   Me? me;
   String _locale = 'bn';
   bool ready = false;
+
+  /// Logos uploaded in the console (CMS → Branding), by language; a missing
+  /// entry means the logo built into the app.
+  final Map<String, String> logoUrls = {};
 
   /// Set when the server rejected the token (expired or signed out elsewhere).
   bool sessionExpired = false;
@@ -41,6 +46,11 @@ class Session extends ChangeNotifier implements ApiAuth {
     try {
       final prefs = await SharedPreferences.getInstance();
       _locale = prefs.getString(_localeKey) ?? 'bn';
+      for (final lang in const ['en', 'bn']) {
+        final url = prefs.getString('$_logoKey$lang');
+        if (url != null) logoUrls[lang] = url;
+      }
+      unawaited(refreshBranding());
       _token = await _storage.read(key: _tokenKey);
       if (_token != null) {
         await refreshMe();
@@ -53,6 +63,30 @@ class Session extends ChangeNotifier implements ApiAuth {
     }
     ready = true;
     notifyListeners();
+  }
+
+  /// Fetches the current logos and remembers them for the next start.
+  Future<void> refreshBranding() async {
+    try {
+      final data = await api.get('/api/mobile/v1/branding');
+      final prefs = await SharedPreferences.getInstance();
+      var changed = false;
+      for (final lang in const ['en', 'bn']) {
+        final url = data[lang == 'en' ? 'logoEn' : 'logoBn'] as String?;
+        if (url == logoUrls[lang]) continue;
+        changed = true;
+        if (url == null) {
+          logoUrls.remove(lang);
+          await prefs.remove('$_logoKey$lang');
+        } else {
+          logoUrls[lang] = url;
+          await prefs.setString('$_logoKey$lang', url);
+        }
+      }
+      if (changed) notifyListeners();
+    } catch (_) {
+      // Offline: keep the logos we have.
+    }
   }
 
   Future<void> refreshMe() async {
@@ -84,12 +118,22 @@ class Session extends ChangeNotifier implements ApiAuth {
 
   /// Investor sign-up. Signs in straight away; the phone is verified next.
   /// Returns the code when the server shows it (development / staging only).
-  Future<String?> registerInvestor({required String name, required String phone, String? email, required String password}) async {
+  Future<String?> registerInvestor({
+    required String name,
+    required String phone,
+    String? email,
+    required String password,
+    required bool marketingOptIn,
+  }) async {
     final data = await api.post('/api/auth/register', {
       'fullName': name.trim(),
       'phone': phone.trim(),
       if (email != null && email.trim().isNotEmpty) 'email': email.trim(),
       'password': password,
+      // The sign-up screen only sends after both boxes are ticked.
+      'acceptTerms': true,
+      'acceptPrivacy': true,
+      'marketingOptIn': marketingOptIn,
     });
     await _useToken(data);
     return data['devOtp'] as String?;
@@ -111,12 +155,21 @@ class Session extends ChangeNotifier implements ApiAuth {
   }
 
   /// Steward sign-up (step 1). Details and Krishi's approval come next.
-  Future<void> registerSteward({required String name, required String phone, String? email, required String password}) async {
+  Future<void> registerSteward({
+    required String name,
+    required String phone,
+    String? email,
+    required String password,
+    required bool marketingOptIn,
+  }) async {
     final data = await api.post('/api/auth/steward-register', {
       'fullName': name.trim(),
       'phone': phone.trim(),
       if (email != null && email.trim().isNotEmpty) 'email': email.trim(),
       'password': password,
+      'acceptTerms': true,
+      'acceptPrivacy': true,
+      'marketingOptIn': marketingOptIn,
     });
     await _useToken(data);
   }

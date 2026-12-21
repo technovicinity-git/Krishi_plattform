@@ -42,7 +42,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "You can review once the investment is settled" }, { status: 400 });
   }
   const stewardId = (inv.offering as unknown as { steward_id: string } | null)?.steward_id;
-  if (!stewardId) return NextResponse.json({ error: "No steward on this investment" }, { status: 400 });
+  if (!stewardId) return NextResponse.json({ error: "No supervisor on this investment" }, { status: 400 });
 
   const { data: existing } = await db
     .from("steward_reviews")

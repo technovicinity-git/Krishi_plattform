@@ -7,13 +7,16 @@ Localized routes live under `src/app/[locale]/`. With `localePrefix: "as-needed"
 | URL | Purpose |
 |-----|---------|
 | `/` | Home: hero, opportunities, lifecycle, transparency, trust, risk disclosure, FAQ |
-| `/plans` | Plan listing with filters |
+| `/plans` | Plan listing with filters (category, division, district, duration, ROI, status). Location is the supervisor offering's |
 | `/plans/[slug]` | Plan detail: allocation, ROI estimate, lifecycle, steward offerings, risk, documents |
 | `/stewards` | Steward directory |
 | `/stewards/[slug]` | Steward profile: about, opportunities, reviews |
 | `/how-it-works` | Step-by-step explainer (deposit → purchase → care → sale → settlement) |
-| `/about` | Mission, principles, roles, what Krishi is and isn't |
+| `/about` | Mission, principles, roles, what Hadiana is and isn't |
 | `/faq` | FAQ accordion |
+| `/privacy`, `/terms` | Privacy Policy and Terms and Conditions, edited in Console → CMS |
+
+The heroes of `/`, `/how-it-works`, `/stewards` and `/about` come from Console → CMS (falling back to the translation files). Supervisors are called stewards in URLs and code.
 
 ## Auth: `(auth)`
 
@@ -25,7 +28,7 @@ Localized routes live under `src/app/[locale]/`. With `localePrefix: "as-needed"
 | `/forgot-password`, `/reset-password` | Password reset |
 | `/steward/register`, `/steward/register/details`, `/steward/submitted` | Steward application |
 | `/farmer/activate` | Farmer account activation |
-| `/admin/login` | Localized admin login (the console also has its own `/krishi-console/login`) |
+| `/admin/login` | Localized admin login (the console also has its own `/hadiana-console/login`) |
 
 ## Interest: `(interest)`
 
@@ -52,19 +55,20 @@ Localized routes live under `src/app/[locale]/`. With `localePrefix: "as-needed"
 
 `/farmer` (assigned investments), `/farmer/investments/[id]`, `/farmer/fund-requests`, `/farmer/settings`
 
-## Admin console: `/krishi-console` (not localized, admin only)
+## Admin console: `/hadiana-console` (not localized, admin only)
 
 | URL | Purpose |
 |-----|---------|
-| `/krishi-console/login` | Admin login |
-| `/krishi-console` | Overview |
-| `/krishi-console/plans`, `/plans/new`, `/plans/[id]` | Plan management and steward offerings |
-| `/krishi-console/categories` | Livestock categories |
-| `/krishi-console/locations` | Divisions / districts / thanas |
-| `/krishi-console/stewards`, `/stewards/[id]` | Steward approvals |
-| `/krishi-console/kyc`, `/kyc/[id]` | KYC reviews |
-| `/krishi-console/deposits` | Deposit approvals |
-| `/krishi-console/investors`, `/investors/[id]` | Investor directory |
-| `/krishi-console/farmers`, `/farmers/[id]` | Farmer directory |
+| `/hadiana-console/login` | Admin login |
+| `/hadiana-console` | Overview |
+| `/hadiana-console/plans`, `/plans/new`, `/plans/[id]` | Plan management and steward offerings |
+| `/hadiana-console/categories` | Livestock categories |
+| `/hadiana-console/locations` | Divisions / districts / thanas |
+| `/hadiana-console/stewards`, `/stewards/[id]` | Steward approvals |
+| `/hadiana-console/kyc`, `/kyc/[id]` | KYC reviews |
+| `/hadiana-console/deposits` | Deposit approvals |
+| `/hadiana-console/investors`, `/investors/[id]` | Investor directory |
+| `/hadiana-console/farmers`, `/farmers/[id]` | Farmer directory |
+| `/hadiana-console/cms` | CMS: `/cms/branding` (logos, favicon), `/cms/[page]` for `home`, `how-it-works`, `stewards`, `about` (hero) and `privacy`, `terms` |
 
-The console is excluded from `proxy.ts`. Each dashboard page calls `requireAdmin()`.
+The console moved from `/krishi-console`; `proxy.ts` redirects old links (308). Apart from that redirect the console is excluded from `proxy.ts`. Each dashboard page calls `requireAdmin()`.

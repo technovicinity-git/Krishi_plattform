@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { logoSrc } from "@/lib/brand";
+import { BrandLogo } from "@/components/brand/BrandLogo";
 
 export interface NotFoundLink {
   href: string;
@@ -41,9 +41,8 @@ export function NotFoundView({
     >
       <div className="flex w-full max-w-[520px] flex-col items-center gap-6 text-center">
         {fullScreen && (
-          <Link href={homeHref} aria-label="Krishi" className="mb-2 block">
-            {/* eslint-disable-next-line @next/next/no-img-element -- small static logo, no resizing needed */}
-            <img src={logoSrc(locale)} alt="Hadiana" width={280} height={77} className="h-[72px] w-auto object-contain" />
+          <Link href={homeHref} aria-label="Hadiana" className="mb-2 block">
+            <BrandLogo locale={locale} alt="Hadiana" height={72} />
           </Link>
         )}
         <p className="font-serif text-[88px] leading-none text-brand sm:text-[112px]">404</p>

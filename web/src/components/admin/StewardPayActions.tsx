@@ -40,7 +40,7 @@ export function SendMonthlyPayButton({
   const send = async () => {
     const ok = await confirm({
       title: `Send ${formatBDT(total)}?`,
-      message: `Monthly pay for ${who} goes to the wallet now, and the steward can withdraw it. It is logged in the audit trail.`,
+      message: `Monthly pay for ${who} goes to the wallet now, and the supervisor can withdraw it. It is logged in the audit trail.`,
       confirmLabel: "Send to wallet",
       cancelLabel: "Cancel",
       variant: "success",

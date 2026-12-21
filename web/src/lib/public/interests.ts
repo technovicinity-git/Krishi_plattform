@@ -220,13 +220,13 @@ export async function getInterestByReference(
       created_at, reviewed_at, rejection_reason,
       offering:steward_plan_offerings!offering_id (
         id, units_offered, units_funded,
+        divisions ( name_en ),
+        districts ( name_en, slug ),
         investment_plans!inner (
           id, slug, name_en, name_bn, image_path,
           duration_months, estimated_roi_min, estimated_roi_max,
           unit_price, animal_allocation, care_allocation,
           status,
-          divisions ( name_en ),
-          districts ( name_en, slug ),
           livestock_categories ( name_en )
         ),
         users!steward_id!inner ( id, full_name )
@@ -243,6 +243,8 @@ export async function getInterestByReference(
     id: string;
     units_offered: number;
     units_funded: number;
+    divisions: { name_en: string | null } | null;
+    districts: { name_en: string | null; slug: string | null } | null;
     investment_plans: {
       id: string;
       slug: string;
@@ -256,8 +258,6 @@ export async function getInterestByReference(
       animal_allocation: number | string | null;
       care_allocation: number | string | null;
       status: string;
-      divisions: { name_en: string | null } | null;
-      districts: { name_en: string | null; slug: string | null } | null;
       livestock_categories: { name_en: string | null } | null;
     } | null;
     users: { id: string; full_name: string | null } | null;
@@ -270,7 +270,7 @@ export async function getInterestByReference(
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
   const offeringSlug = plan
-    ? `${plan.slug}-${plan.districts?.slug ?? "district"}-${stewardSlug}`
+    ? `${plan.slug}-${offering?.districts?.slug ?? "district"}-${stewardSlug}`
     : "";
 
   return {
@@ -292,8 +292,8 @@ export async function getInterestByReference(
     unitPrice: Number(plan?.unit_price ?? 0),
     animalAllocation: Number(plan?.animal_allocation ?? 0),
     careAllocation: Number(plan?.care_allocation ?? 0),
-    districtNameEn: plan?.districts?.name_en ?? "—",
-    divisionNameEn: plan?.divisions?.name_en ?? "—",
+    districtNameEn: offering?.districts?.name_en ?? "—",
+    divisionNameEn: offering?.divisions?.name_en ?? "—",
     categoryNameEn: plan?.livestock_categories?.name_en ?? "—",
     stewardName: steward?.full_name ?? "—",
     offeringSlug,

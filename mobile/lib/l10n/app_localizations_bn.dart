@@ -9,7 +9,7 @@ class AppLocalizationsBn extends AppLocalizations {
   AppLocalizationsBn([String locale = 'bn']) : super(locale);
 
   @override
-  String get appName => 'কৃষি';
+  String get appName => 'হাদিয়ানা';
 
   @override
   String get retry => 'আবার চেষ্টা করুন';
@@ -51,7 +51,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get errorNetwork =>
-      'কৃষির সাথে যোগাযোগ করা যাচ্ছে না। ইন্টারনেট সংযোগ দেখুন।';
+      'হাদিয়ানার সাথে যোগাযোগ করা যাচ্ছে না। ইন্টারনেট সংযোগ দেখুন।';
 
   @override
   String get errorGeneric => 'কিছু ভুল হয়েছে। আবার চেষ্টা করুন।';
@@ -66,7 +66,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get saved => 'সংরক্ষিত হয়েছে';
 
   @override
-  String get signInTitle => 'কৃষিতে স্বাগতম';
+  String get signInTitle => 'হাদিয়ানায় স্বাগতম';
 
   @override
   String get signInSubtitle =>
@@ -88,7 +88,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get sessionExpired => 'আপনার সেশন শেষ হয়েছে। আবার সাইন ইন করুন।';
 
   @override
-  String get newHere => 'কৃষিতে নতুন? ওয়েবসাইটে অ্যাকাউন্ট খুলুন।';
+  String get newHere => 'হাদিয়ানায় নতুন? ওয়েবসাইটে অ্যাকাউন্ট খুলুন।';
 
   @override
   String get forgotPassword => 'পাসওয়ার্ড ভুলে গেছেন?';
@@ -178,14 +178,14 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get kycFixBody =>
-      'কৃষি পরিবর্তন চেয়েছে। ওয়েবসাইটে কাগজপত্র হালনাগাদ করুন।';
+      'হাদিয়ানা পরিবর্তন চেয়েছে। ওয়েবসাইটে কাগজপত্র হালনাগাদ করুন।';
 
   @override
   String get kycWaitingTitle => 'KYC যাচাই চলছে';
 
   @override
   String get kycWaitingBody =>
-      'কৃষি আপনার কাগজপত্র যাচাই করছে। আপনি নোটিফিকেশন পাবেন।';
+      'হাদিয়ানা আপনার কাগজপত্র যাচাই করছে। আপনি নোটিফিকেশন পাবেন।';
 
   @override
   String payTitle(Object plan) {
@@ -205,7 +205,7 @@ class AppLocalizationsBn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countটি আগ্রহ স্টুয়ার্ডের অপেক্ষায়',
+      other: '$countটি আগ্রহ পরিদর্শকের অপেক্ষায়',
     );
     return '$_temp0';
   }
@@ -220,12 +220,12 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String moneyToSendTitle(Object amount) {
-    return 'কৃষিতে $amount পাঠান';
+    return 'হাদিয়ানায় $amount পাঠান';
   }
 
   @override
   String moneyToSendBody(Object reference) {
-    return '$reference: আপনার স্টুয়ার্ড নিশ্চিত করেছেন। টাকা পাঠিয়ে বিবরণ জমা দিন।';
+    return '$reference: আপনার পরিদর্শক নিশ্চিত করেছেন। টাকা পাঠিয়ে বিবরণ জমা দিন।';
   }
 
   @override
@@ -279,7 +279,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get noBatchesFarmer =>
-      'স্টুয়ার্ড আপনাকে নির্ধারণ করলে ব্যাচ এখানে দেখা যাবে।';
+      'পরিদর্শক আপনাকে নির্ধারণ করলে ব্যাচ এখানে দেখা যাবে।';
 
   @override
   String get noBatchesSteward =>
@@ -289,7 +289,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get invested => 'বিনিয়োগ';
 
   @override
-  String get steward => 'স্টুয়ার্ড';
+  String get steward => 'পরিদর্শক';
 
   @override
   String get farmer => 'কৃষক';
@@ -411,8 +411,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get fundsFromWallet => 'সেটেলমেন্টে আপনার ওয়ালেট থেকে কাটা হবে';
 
   @override
-  String get salePendingReview =>
-      'স্টুয়ার্ডের বিক্রয় নিশ্চিত করার অপেক্ষায়।';
+  String get salePendingReview => 'পরিদর্শকের বিক্রয় নিশ্চিত করার অপেক্ষায়।';
 
   @override
   String get salePendingReviewSteward =>
@@ -420,27 +419,27 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String saleRejected(Object reason) {
-    return 'স্টুয়ার্ড বিক্রয়টি ফেরত পাঠিয়েছেন: $reason';
+    return 'পরিদর্শক বিক্রয়টি ফেরত পাঠিয়েছেন: $reason';
   }
 
   @override
   String awaitingRemittanceFarmer(Object amount) {
-    return 'আপনার স্টুয়ার্ড বিক্রয় নিশ্চিত করেছেন। কৃষিতে $amount পাঠিয়ে বিবরণ জমা দিন।';
+    return 'আপনার পরিদর্শক বিক্রয় নিশ্চিত করেছেন। হাদিয়ানায় $amount পাঠিয়ে বিবরণ জমা দিন।';
   }
 
   @override
   String awaitingRemittance(Object amount) {
-    return 'কৃষকের কৃষিতে $amount পাঠানোর অপেক্ষায়।';
+    return 'কৃষকের হাদিয়ানায় $amount পাঠানোর অপেক্ষায়।';
   }
 
   @override
   String remitRejected(Object reason) {
-    return 'কৃষি পেমেন্ট নিশ্চিত করতে পারেনি: $reason';
+    return 'হাদিয়ানা পেমেন্ট নিশ্চিত করতে পারেনি: $reason';
   }
 
   @override
   String get remittanceSubmitted =>
-      'টাকা পাঠানো হয়েছে। নিষ্পত্তির আগে কৃষি পেমেন্ট যাচাই করছে।';
+      'টাকা পাঠানো হয়েছে। নিষ্পত্তির আগে হাদিয়ানা পেমেন্ট যাচাই করছে।';
 
   @override
   String get settledNotice =>
@@ -448,16 +447,16 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get totalLossPending =>
-      'সব পশু মারা গেছে। নিষ্পত্তির আগে কৃষি যাচাই করছে।';
+      'সব পশু মারা গেছে। নিষ্পত্তির আগে হাদিয়ানা যাচাই করছে।';
 
   @override
   String totalLossReturnFarmer(Object amount) {
-    return 'সব পশু মারা গেছে। খরচ না হওয়া $amount তহবিল কৃষিতে পাঠান।';
+    return 'সব পশু মারা গেছে। খরচ না হওয়া $amount তহবিল হাদিয়ানায় পাঠান।';
   }
 
   @override
   String totalLossRejected(Object reason) {
-    return 'কৃষি সম্পূর্ণ ক্ষতির আবেদন ফেরত পাঠিয়েছে: $reason';
+    return 'হাদিয়ানা সম্পূর্ণ ক্ষতির আবেদন ফেরত পাঠিয়েছে: $reason';
   }
 
   @override
@@ -493,10 +492,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get farmerShare => 'কৃষক (৬০%)';
 
   @override
-  String get stewardShare => 'স্টুয়ার্ড (৫%)';
+  String get stewardShare => 'পরিদর্শক (৫%)';
 
   @override
-  String get platformShare => 'কৃষি (৫%)';
+  String get platformShare => 'হাদিয়ানা (৫%)';
 
   @override
   String get actConfirmPurchase => 'কেনা নিশ্চিত করুন';
@@ -512,7 +511,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String actSendMoney(Object amount) {
-    return 'কৃষিতে $amount পাঠান';
+    return 'হাদিয়ানায় $amount পাঠান';
   }
 
   @override
@@ -526,19 +525,19 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get waitPendingExpenses =>
-      'বিক্রয় লেখার আগে আপনার অপেক্ষমাণ খরচগুলো স্টুয়ার্ডকে যাচাই করতে হবে।';
+      'বিক্রয় লেখার আগে আপনার অপেক্ষমাণ খরচগুলো পরিদর্শককে যাচাই করতে হবে।';
 
   @override
   String get waitPendingFunds =>
-      'বিক্রয় লেখার আগে আপনার অপেক্ষমাণ তহবিল অনুরোধের উত্তর স্টুয়ার্ডকে দিতে হবে।';
+      'বিক্রয় লেখার আগে আপনার অপেক্ষমাণ তহবিল অনুরোধের উত্তর পরিদর্শককে দিতে হবে।';
 
   @override
   String get waitDeathReview =>
-      'বিক্রয় লেখার আগে মৃত্যুর খবরটি স্টুয়ার্ডকে যাচাই করতে হবে।';
+      'বিক্রয় লেখার আগে মৃত্যুর খবরটি পরিদর্শককে যাচাই করতে হবে।';
 
   @override
   String get allAnimalsDied =>
-      'এই ব্যাচের সব পশু মারা গেছে। আপনার স্টুয়ার্ড এটি বন্ধ করবেন।';
+      'এই ব্যাচের সব পশু মারা গেছে। আপনার পরিদর্শক এটি বন্ধ করবেন।';
 
   @override
   String get assignFarmerOnWeb => 'ওয়েবসাইটে এই ব্যাচে কৃষক নির্ধারণ করুন।';
@@ -626,7 +625,7 @@ class AppLocalizationsBn extends AppLocalizations {
       'মৃত পশু বা যে পশুর মৃত্যুর খবর অপেক্ষমাণ, সেগুলো বিক্রি করা যাবে না।';
 
   @override
-  String get remitTitle => 'কৃষিতে টাকা পাঠান';
+  String get remitTitle => 'হাদিয়ানায় টাকা পাঠান';
 
   @override
   String get remitAmount => 'পাঠানোর পরিমাণ';
@@ -729,11 +728,11 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get deathGuide3 =>
-      'আপনার স্টুয়ার্ড বা পশু চিকিৎসককে ফোন করুন। চিকিৎসক দেখলে সনদের ছবি তুলুন।';
+      'আপনার পরিদর্শক বা পশু চিকিৎসককে ফোন করুন। চিকিৎসক দেখলে সনদের ছবি তুলুন।';
 
   @override
   String get deathGuide4 =>
-      'একই দিনে এখানে জানান। আপনার স্টুয়ার্ড যাচাই করে নিশ্চিত করবেন।';
+      'একই দিনে এখানে জানান। আপনার পরিদর্শক যাচাই করে নিশ্চিত করবেন।';
 
   @override
   String get deathGuide5 =>
@@ -741,7 +740,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get reportWarning =>
-      'আপনার স্টুয়ার্ড খবরটি যাচাই করবেন। ততক্ষণ ব্যাচ বিক্রি করা যাবে না।';
+      'আপনার পরিদর্শক খবরটি যাচাই করবেন। ততক্ষণ ব্যাচ বিক্রি করা যাবে না।';
 
   @override
   String get stewardDeathWarning =>
@@ -765,7 +764,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get noRecords => 'এখনো কোনো রেকর্ড নেই।';
 
   @override
-  String get waitingSteward => 'স্টুয়ার্ডের অপেক্ষায়';
+  String get waitingSteward => 'পরিদর্শকের অপেক্ষায়';
 
   @override
   String notAcceptedReason(Object reason) {
@@ -819,7 +818,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String confirmSaleBody(Object amount) {
-    return 'আপনি নিশ্চিত করছেন পশুগুলো $amount-এ বিক্রি হয়েছে। এরপর কৃষক টাকা কৃষিতে পাঠাবেন।';
+    return 'আপনি নিশ্চিত করছেন পশুগুলো $amount-এ বিক্রি হয়েছে। এরপর কৃষক টাকা হাদিয়ানায় পাঠাবেন।';
   }
 
   @override
@@ -834,7 +833,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get totalLossIntro =>
-      'এই ব্যাচের সব পশু মারা গেছে, তাই বিক্রির কিছু নেই। কৃষি নিষ্পত্তি করবে: বিনিয়োগকারী অব্যবহৃত টাকা ফেরত পাবেন, কেউ লাভের ভাগ পাবেন না।';
+      'এই ব্যাচের সব পশু মারা গেছে, তাই বিক্রির কিছু নেই। হাদিয়ানা নিষ্পত্তি করবে: বিনিয়োগকারী অব্যবহৃত টাকা ফেরত পাবেন, কেউ লাভের ভাগ পাবেন না।';
 
   @override
   String get whatHappened => 'কী ঘটেছে';
@@ -878,7 +877,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get withdrawRequested =>
-      'উত্তোলনের অনুরোধ করা হয়েছে। কৃষি শীঘ্রই পাঠাবে।';
+      'উত্তোলনের অনুরোধ করা হয়েছে। হাদিয়ানা শীঘ্রই পাঠাবে।';
 
   @override
   String get payoutAccount => 'পেআউট অ্যাকাউন্ট';
@@ -890,7 +889,8 @@ class AppLocalizationsBn extends AppLocalizations {
   String get editPayout => 'পরিবর্তন';
 
   @override
-  String get noPayout => 'উত্তোলনের আগে কৃষি কোথায় টাকা পাঠাবে তা যোগ করুন।';
+  String get noPayout =>
+      'উত্তোলনের আগে হাদিয়ানা কোথায় টাকা পাঠাবে তা যোগ করুন।';
 
   @override
   String get transactions => 'লেনদেন';
@@ -984,19 +984,19 @@ class AppLocalizationsBn extends AppLocalizations {
   String get noAnimalsYet => 'এখনো কোনো পশু নেই।';
 
   @override
-  String get website => 'কৃষি ওয়েবসাইট';
+  String get website => 'হাদিয়ানা ওয়েবসাইট';
 
   @override
   String get signOut => 'সাইন আউট';
 
   @override
-  String get signOutConfirm => 'এই ফোনে কৃষি থেকে সাইন আউট করবেন?';
+  String get signOutConfirm => 'এই ফোনে হাদিয়ানা থেকে সাইন আউট করবেন?';
 
   @override
   String get role_investor => 'বিনিয়োগকারী';
 
   @override
-  String get role_steward => 'স্টুয়ার্ড';
+  String get role_steward => 'পরিদর্শক';
 
   @override
   String get role_farmer => 'কৃষক';
@@ -1023,13 +1023,13 @@ class AppLocalizationsBn extends AppLocalizations {
   String get haveAccount => 'আগে থেকেই অ্যাকাউন্ট আছে? সাইন ইন করুন';
 
   @override
-  String get noAccountYet => 'কৃষিতে নতুন?';
+  String get noAccountYet => 'হাদিয়ানায় নতুন?';
 
   @override
   String get signUpInvestor => 'বিনিয়োগকারী অ্যাকাউন্ট খুলুন';
 
   @override
-  String get becomeSteward => 'স্টুয়ার্ড হোন';
+  String get becomeSteward => 'পরিদর্শক হোন';
 
   @override
   String get farmerActivateLink => 'আমি কৃষক, আমার কাছে অ্যাক্টিভেশন কোড আছে';
@@ -1098,17 +1098,17 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get activateBody =>
-      'আপনার স্টুয়ার্ডের দেওয়া কোড দিন এবং একটি পাসওয়ার্ড বেছে নিন।';
+      'আপনার পরিদর্শকের দেওয়া কোড দিন এবং একটি পাসওয়ার্ড বেছে নিন।';
 
   @override
   String get activate => 'চালু করুন';
 
   @override
-  String get stewardSignupTitle => 'কৃষি স্টুয়ার্ড হোন';
+  String get stewardSignupTitle => 'হাদিয়ানা পরিদর্শক হোন';
 
   @override
   String get stewardSignupBody =>
-      'পশু প্ল্যান এবং যে কৃষকরা পশু লালন-পালন করেন তাদের পরিচালনা করুন। কৃষি প্রতিটি আবেদন যাচাই করে।';
+      'পশু প্ল্যান এবং যে কৃষকরা পশু লালন-পালন করেন তাদের পরিচালনা করুন। হাদিয়ানা প্রতিটি আবেদন যাচাই করে।';
 
   @override
   String get continueLabel => 'এগিয়ে যান';
@@ -1148,11 +1148,11 @@ class AppLocalizationsBn extends AppLocalizations {
   String get submitForReview => 'যাচাইয়ের জন্য জমা দিন';
 
   @override
-  String get stewardPendingTitle => 'কৃষির অনুমোদনের অপেক্ষায়';
+  String get stewardPendingTitle => 'হাদিয়ানার অনুমোদনের অপেক্ষায়';
 
   @override
   String get stewardPendingBody =>
-      'আবেদনের জন্য ধন্যবাদ। কৃষি আপনার তথ্য যাচাই করছে এবং আপনাকে জানাবে। সাধারণত কয়েক কর্মদিবস লাগে।';
+      'আবেদনের জন্য ধন্যবাদ। হাদিয়ানা আপনার তথ্য যাচাই করছে এবং আপনাকে জানাবে। সাধারণত কয়েক কর্মদিবস লাগে।';
 
   @override
   String get stewardRejectedTitle => 'আপনার আবেদন অনুমোদিত হয়নি';
@@ -1273,7 +1273,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get interestSent =>
-      'আগ্রহ পাঠানো হয়েছে। স্টুয়ার্ড যাচাই করবেন এবং আপনি নোটিফিকেশন পাবেন।';
+      'আগ্রহ পাঠানো হয়েছে। পরিদর্শক যাচাই করবেন এবং আপনি নোটিফিকেশন পাবেন।';
 
   @override
   String haveInterest(Object reference, Object status) {
@@ -1332,14 +1332,15 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String kycRejectedNote(Object reason) {
-    return 'কৃষি পরিবর্তন চেয়েছে: $reason';
+    return 'হাদিয়ানা পরিবর্তন চেয়েছে: $reason';
   }
 
   @override
   String get verifyNow => 'এখন যাচাই করুন';
 
   @override
-  String get payoutNeeded => 'কৃষি আপনার রিটার্ন কোথায় পাঠাবে তা যোগ করুন।';
+  String get payoutNeeded =>
+      'হাদিয়ানা আপনার রিটার্ন কোথায় পাঠাবে তা যোগ করুন।';
 
   @override
   String get amountToPay => 'পরিশোধের পরিমাণ';
@@ -1353,14 +1354,14 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get orTransfer =>
-      'অথবা কৃষিতে ব্যাংক বা মোবাইল ট্রান্সফার পাঠিয়ে জানান।';
+      'অথবা হাদিয়ানায় ব্যাংক বা মোবাইল ট্রান্সফার পাঠিয়ে জানান।';
 
   @override
   String get reportTransfer => 'আমি টাকা পাঠিয়েছি';
 
   @override
   String depositReview(Object reference) {
-    return 'কৃষি আপনার পেমেন্ট $reference যাচাই করছে। আপনি নোটিফিকেশন পাবেন।';
+    return 'হাদিয়ানা আপনার পেমেন্ট $reference যাচাই করছে। আপনি নোটিফিকেশন পাবেন।';
   }
 
   @override
@@ -1399,7 +1400,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get kycIntro =>
-      'বিনিয়োগ নিরাপদ রাখতে কৃষির আপনার জাতীয় পরিচয়পত্র দরকার। ছবি পরিষ্কার ও পড়ার মতো হতে হবে।';
+      'বিনিয়োগ নিরাপদ রাখতে হাদিয়ানার আপনার জাতীয় পরিচয়পত্র দরকার। ছবি পরিষ্কার ও পড়ার মতো হতে হবে।';
 
   @override
   String get nidNumber => 'এনআইডি নম্বর';
@@ -1430,7 +1431,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get kycSubmitted =>
-      'জমা দেওয়া হয়েছে। কৃষি আপনার কাগজপত্র যাচাই করবে।';
+      'জমা দেওয়া হয়েছে। হাদিয়ানা আপনার কাগজপত্র যাচাই করবে।';
 
   @override
   String get interestsToReview => 'আগ্রহ';
@@ -1457,7 +1458,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get farmerAdded =>
-      'কৃষক যোগ হয়েছে। কৃষি তাকে একটি অ্যাক্টিভেশন কোড পাঠিয়েছে।';
+      'কৃষক যোগ হয়েছে। হাদিয়ানা তাকে একটি অ্যাক্টিভেশন কোড পাঠিয়েছে।';
 
   @override
   String activationCode(Object code) {
@@ -1512,7 +1513,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get noStewardPlansHint =>
-      'কৃষি আপনাকে প্ল্যানে যোগ করলে এখানে দেখা যাবে।';
+      'হাদিয়ানা আপনাকে প্ল্যানে যোগ করলে এখানে দেখা যাবে।';
 
   @override
   String openInterestsCount(int count) {
@@ -1556,7 +1557,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get downloadStatement => 'স্টেটমেন্ট ডাউনলোড (PDF)';
 
   @override
-  String get rateSteward => 'আপনার স্টুয়ার্ডকে রেটিং দিন';
+  String get rateSteward => 'আপনার পরিদর্শককে রেটিং দিন';
 
   @override
   String get yourReview => 'আপনার মতামত';
@@ -1624,7 +1625,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get payoutNeededBody =>
-      'কৃষি কোথায় আপনার টাকা পাঠাবে তা জানান (বিকাশ, নগদ, রকেট বা ব্যাংক অ্যাকাউন্ট)। তারপর টাকা তুলতে পারবেন।';
+      'হাদিয়ানা কোথায় আপনার টাকা পাঠাবে তা জানান (বিকাশ, নগদ, রকেট বা ব্যাংক অ্যাকাউন্ট)। তারপর টাকা তুলতে পারবেন।';
 
   @override
   String get minimumNotReachedTitle => 'এখনো তোলার মতো যথেষ্ট টাকা নেই';
@@ -1639,7 +1640,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get mpHint =>
-      'এই ব্যাচের জন্য কৃষক নিযুক্ত হওয়া থেকে নিষ্পত্তি পর্যন্ত কৃষি আপনাকে প্রতি মাসে পারিশ্রমিক দেয়। নিষ্পত্তির সময় এটি আপনার ৫% লাভের ভাগ থেকে সমন্বয় করা হয়; ভাগ কম হলেও মাসিক পারিশ্রমিক আপনারই থাকে।';
+      'এই ব্যাচের জন্য কৃষক নিযুক্ত হওয়া থেকে নিষ্পত্তি পর্যন্ত হাদিয়ানা আপনাকে প্রতি মাসে পারিশ্রমিক দেয়। নিষ্পত্তির সময় এটি আপনার ৫% লাভের ভাগ থেকে সমন্বয় করা হয়; ভাগ কম হলেও মাসিক পারিশ্রমিক আপনারই থাকে।';
 
   @override
   String get mpRate => 'মাসিক পারিশ্রমিক';
@@ -1767,7 +1768,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get yourSteward => 'আপনার স্টুয়ার্ড';
+  String get yourSteward => 'আপনার পরিদর্শক';
 
   @override
   String get yourStewardHint => 'ব্যাচ নিয়ে সাহায্য লাগলে কল করুন।';
@@ -1779,7 +1780,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get noBudgetLeft =>
-      'এই ব্যাচের সব টাকা চাওয়া হয়ে গেছে। আপনার স্টুয়ার্ডের সাথে কথা বলুন।';
+      'এই ব্যাচের সব টাকা চাওয়া হয়ে গেছে। আপনার পরিদর্শকের সাথে কথা বলুন।';
 
   @override
   String moreThanLeft(String amount) {
@@ -1832,7 +1833,7 @@ class AppLocalizationsBn extends AppLocalizations {
       'এটি আনুমানিক হিসাব, নিশ্চিত রিটার্ন নয়। আসল ফলাফল বিক্রয় ও সেটেলমেন্টের পরে জানা যাবে।';
 
   @override
-  String get searchInterests => 'প্ল্যান, রেফারেন্স বা স্টুয়ার্ড দিয়ে খুঁজুন';
+  String get searchInterests => 'প্ল্যান, রেফারেন্স বা পরিদর্শক দিয়ে খুঁজুন';
 
   @override
   String get workArea => 'কাজের এলাকা';
@@ -1853,4 +1854,28 @@ class AppLocalizationsBn extends AppLocalizations {
   String fundFromUnspent(String unspent, String sent) {
     return '$unspent আগে থেকে থাকা অব্যয়িত টাকা থেকে · $sent ওয়ালেটে পাঠানো হয়েছে';
   }
+
+  @override
+  String get consentNotice =>
+      'চালিয়ে যাওয়ার আগে অনুগ্রহ করে আমাদের শর্তাবলী ও গোপনীয়তা নীতি পড়ুন এবং গ্রহণ করুন।';
+
+  @override
+  String get consentTerms => 'আমি হাদিয়ানার শর্তাবলী পড়েছি এবং এতে সম্মত।';
+
+  @override
+  String get consentPrivacy => 'আমি হাদিয়ানার গোপনীয়তা নীতি পড়েছি।';
+
+  @override
+  String get consentMarketing =>
+      'প্রচারমূলক বার্তা এবং নতুন বিনিয়োগ পরিকল্পনার ঘোষণা পাঠানোর অনুমতি দিচ্ছি (ঐচ্ছিক)।';
+
+  @override
+  String get consentRequired =>
+      'অনুগ্রহ করে শর্তাবলী গ্রহণ করুন এবং গোপনীয়তা নীতি পড়েছেন তা নিশ্চিত করুন।';
+
+  @override
+  String get readTerms => 'শর্তাবলী';
+
+  @override
+  String get readPrivacy => 'গোপনীয়তা নীতি';
 }

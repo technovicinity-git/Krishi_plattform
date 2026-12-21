@@ -69,7 +69,7 @@ jobs:
 
       - name: Check the live site
         run: |
-          for path in / /en /krishi-console/login /api/mobile/v1/plans; do
+          for path in / /en /hadiana-console/login /api/mobile/v1/plans; do
             code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 "https://hadiana.com$path")
             echo "$code  https://hadiana.com$path"
             [ "$code" = "200" ] || { echo "::error::https://hadiana.com$path returned $code"; exit 1; }

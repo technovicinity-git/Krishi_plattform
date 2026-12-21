@@ -54,7 +54,7 @@ export const STEWARDS: Steward[] = [
     ],
     operatingArea: "Mymensingh, Bangladesh",
     livestockFocus: "Cattle · Goats",
-    stewardTypeLabel: "Individual Steward",
+    stewardTypeLabel: "Individual Supervisor",
     currentOpportunitiesCount: 2,
     reviews: [
       {
@@ -77,7 +77,7 @@ export const STEWARDS: Steward[] = [
   {
     id: "2",
     slug: "rahman-agro-stewardship",
-    name: "Rahman Agro Stewardship",
+    name: "Rahman Agro",
     type: "organization",
     location: "Mymensingh, Bangladesh",
     division: "Mymensingh",

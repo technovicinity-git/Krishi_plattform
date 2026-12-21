@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// No description provided for @appName.
   ///
   /// In en, this message translates to:
-  /// **'Krishi'**
+  /// **'Hadiana'**
   String get appName;
 
   /// No description provided for @retry.
@@ -179,7 +179,7 @@ abstract class AppLocalizations {
   /// No description provided for @errorNetwork.
   ///
   /// In en, this message translates to:
-  /// **'Can\'t reach Krishi. Check your internet connection.'**
+  /// **'Can\'t reach Hadiana. Check your internet connection.'**
   String get errorNetwork;
 
   /// No description provided for @errorGeneric.
@@ -209,7 +209,7 @@ abstract class AppLocalizations {
   /// No description provided for @signInTitle.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to Krishi'**
+  /// **'Welcome to Hadiana'**
   String get signInTitle;
 
   /// No description provided for @signInSubtitle.
@@ -251,7 +251,7 @@ abstract class AppLocalizations {
   /// No description provided for @newHere.
   ///
   /// In en, this message translates to:
-  /// **'New to Krishi? Create an account on the website.'**
+  /// **'New to Hadiana? Create an account on the website.'**
   String get newHere;
 
   /// No description provided for @forgotPassword.
@@ -407,7 +407,7 @@ abstract class AppLocalizations {
   /// No description provided for @kycFixBody.
   ///
   /// In en, this message translates to:
-  /// **'Krishi asked for a change. Update your documents on the website.'**
+  /// **'Hadiana asked for a change. Update your documents on the website.'**
   String get kycFixBody;
 
   /// No description provided for @kycWaitingTitle.
@@ -419,7 +419,7 @@ abstract class AppLocalizations {
   /// No description provided for @kycWaitingBody.
   ///
   /// In en, this message translates to:
-  /// **'Krishi is checking your documents. You\'ll get a notification.'**
+  /// **'Hadiana is checking your documents. You\'ll get a notification.'**
   String get kycWaitingBody;
 
   /// No description provided for @payTitle.
@@ -461,13 +461,13 @@ abstract class AppLocalizations {
   /// No description provided for @moneyToSendTitle.
   ///
   /// In en, this message translates to:
-  /// **'Send {amount} to Krishi'**
+  /// **'Send {amount} to Hadiana'**
   String moneyToSendTitle(Object amount);
 
   /// No description provided for @moneyToSendBody.
   ///
   /// In en, this message translates to:
-  /// **'{reference}: your steward confirmed it. Send the money and submit the details.'**
+  /// **'{reference}: your supervisor confirmed it. Send the money and submit the details.'**
   String moneyToSendBody(Object reference);
 
   /// No description provided for @approvalsWaitingTitle.
@@ -539,7 +539,7 @@ abstract class AppLocalizations {
   /// No description provided for @noBatchesFarmer.
   ///
   /// In en, this message translates to:
-  /// **'Batches appear here when a steward assigns you.'**
+  /// **'Batches appear here when a supervisor assigns you.'**
   String get noBatchesFarmer;
 
   /// No description provided for @noBatchesSteward.
@@ -557,7 +557,7 @@ abstract class AppLocalizations {
   /// No description provided for @steward.
   ///
   /// In en, this message translates to:
-  /// **'Steward'**
+  /// **'Supervisor'**
   String get steward;
 
   /// No description provided for @farmer.
@@ -779,7 +779,7 @@ abstract class AppLocalizations {
   /// No description provided for @salePendingReview.
   ///
   /// In en, this message translates to:
-  /// **'Waiting for the steward to confirm the sale.'**
+  /// **'Waiting for the supervisor to confirm the sale.'**
   String get salePendingReview;
 
   /// No description provided for @salePendingReviewSteward.
@@ -791,31 +791,31 @@ abstract class AppLocalizations {
   /// No description provided for @saleRejected.
   ///
   /// In en, this message translates to:
-  /// **'The steward sent this sale back: {reason}'**
+  /// **'The supervisor sent this sale back: {reason}'**
   String saleRejected(Object reason);
 
   /// No description provided for @awaitingRemittanceFarmer.
   ///
   /// In en, this message translates to:
-  /// **'Your steward confirmed the sale. Send {amount} to Krishi and submit the transfer details.'**
+  /// **'Your supervisor confirmed the sale. Send {amount} to Hadiana and submit the transfer details.'**
   String awaitingRemittanceFarmer(Object amount);
 
   /// No description provided for @awaitingRemittance.
   ///
   /// In en, this message translates to:
-  /// **'Waiting for the farmer to send {amount} to Krishi.'**
+  /// **'Waiting for the farmer to send {amount} to Hadiana.'**
   String awaitingRemittance(Object amount);
 
   /// No description provided for @remitRejected.
   ///
   /// In en, this message translates to:
-  /// **'Krishi could not confirm the payment: {reason}'**
+  /// **'Hadiana could not confirm the payment: {reason}'**
   String remitRejected(Object reason);
 
   /// No description provided for @remittanceSubmitted.
   ///
   /// In en, this message translates to:
-  /// **'The money was sent. Krishi is checking the payment before settling.'**
+  /// **'The money was sent. Hadiana is checking the payment before settling.'**
   String get remittanceSubmitted;
 
   /// No description provided for @settledNotice.
@@ -827,19 +827,19 @@ abstract class AppLocalizations {
   /// No description provided for @totalLossPending.
   ///
   /// In en, this message translates to:
-  /// **'Every animal died. Krishi is checking before settling.'**
+  /// **'Every animal died. Hadiana is checking before settling.'**
   String get totalLossPending;
 
   /// No description provided for @totalLossReturnFarmer.
   ///
   /// In en, this message translates to:
-  /// **'Every animal died. Send the {amount} of fund money you didn\'t spend to Krishi.'**
+  /// **'Every animal died. Send the {amount} of fund money you didn\'t spend to Hadiana.'**
   String totalLossReturnFarmer(Object amount);
 
   /// No description provided for @totalLossRejected.
   ///
   /// In en, this message translates to:
-  /// **'Krishi sent the total-loss closing back: {reason}'**
+  /// **'Hadiana sent the total-loss closing back: {reason}'**
   String totalLossRejected(Object reason);
 
   /// No description provided for @totalLossSettled.
@@ -899,13 +899,13 @@ abstract class AppLocalizations {
   /// No description provided for @stewardShare.
   ///
   /// In en, this message translates to:
-  /// **'Steward (5%)'**
+  /// **'Supervisor (5%)'**
   String get stewardShare;
 
   /// No description provided for @platformShare.
   ///
   /// In en, this message translates to:
-  /// **'Krishi (5%)'**
+  /// **'Hadiana (5%)'**
   String get platformShare;
 
   /// No description provided for @actConfirmPurchase.
@@ -935,7 +935,7 @@ abstract class AppLocalizations {
   /// No description provided for @actSendMoney.
   ///
   /// In en, this message translates to:
-  /// **'Send {amount} to Krishi'**
+  /// **'Send {amount} to Hadiana'**
   String actSendMoney(Object amount);
 
   /// No description provided for @actPostUpdate.
@@ -959,25 +959,25 @@ abstract class AppLocalizations {
   /// No description provided for @waitPendingExpenses.
   ///
   /// In en, this message translates to:
-  /// **'Your steward must review your pending expenses before you can record the sale.'**
+  /// **'Your supervisor must review your pending expenses before you can record the sale.'**
   String get waitPendingExpenses;
 
   /// No description provided for @waitPendingFunds.
   ///
   /// In en, this message translates to:
-  /// **'Your steward must answer your pending fund requests before you can record the sale.'**
+  /// **'Your supervisor must answer your pending fund requests before you can record the sale.'**
   String get waitPendingFunds;
 
   /// No description provided for @waitDeathReview.
   ///
   /// In en, this message translates to:
-  /// **'Your steward must review the reported death before you can record the sale.'**
+  /// **'Your supervisor must review the reported death before you can record the sale.'**
   String get waitDeathReview;
 
   /// No description provided for @allAnimalsDied.
   ///
   /// In en, this message translates to:
-  /// **'All animals in this batch died. Your steward will close it.'**
+  /// **'All animals in this batch died. Your supervisor will close it.'**
   String get allAnimalsDied;
 
   /// No description provided for @assignFarmerOnWeb.
@@ -1145,7 +1145,7 @@ abstract class AppLocalizations {
   /// No description provided for @remitTitle.
   ///
   /// In en, this message translates to:
-  /// **'Send money to Krishi'**
+  /// **'Send money to Hadiana'**
   String get remitTitle;
 
   /// No description provided for @remitAmount.
@@ -1343,13 +1343,13 @@ abstract class AppLocalizations {
   /// No description provided for @deathGuide3.
   ///
   /// In en, this message translates to:
-  /// **'Call your steward or a vet. If a vet examines it, photograph the certificate.'**
+  /// **'Call your supervisor or a vet. If a vet examines it, photograph the certificate.'**
   String get deathGuide3;
 
   /// No description provided for @deathGuide4.
   ///
   /// In en, this message translates to:
-  /// **'Report it here the same day. Your steward checks it and confirms.'**
+  /// **'Report it here the same day. Your supervisor checks it and confirms.'**
   String get deathGuide4;
 
   /// No description provided for @deathGuide5.
@@ -1361,7 +1361,7 @@ abstract class AppLocalizations {
   /// No description provided for @reportWarning.
   ///
   /// In en, this message translates to:
-  /// **'Your steward reviews the report. Until then the batch can\'t be sold.'**
+  /// **'Your supervisor reviews the report. Until then the batch can\'t be sold.'**
   String get reportWarning;
 
   /// No description provided for @stewardDeathWarning.
@@ -1403,7 +1403,7 @@ abstract class AppLocalizations {
   /// No description provided for @waitingSteward.
   ///
   /// In en, this message translates to:
-  /// **'Waiting for steward'**
+  /// **'Waiting for supervisor'**
   String get waitingSteward;
 
   /// No description provided for @notAcceptedReason.
@@ -1499,7 +1499,7 @@ abstract class AppLocalizations {
   /// No description provided for @confirmSaleBody.
   ///
   /// In en, this message translates to:
-  /// **'You confirm the animals were sold for {amount}. The farmer will then send the money to Krishi.'**
+  /// **'You confirm the animals were sold for {amount}. The farmer will then send the money to Hadiana.'**
   String confirmSaleBody(Object amount);
 
   /// No description provided for @confirmDeathTitle.
@@ -1523,7 +1523,7 @@ abstract class AppLocalizations {
   /// No description provided for @totalLossIntro.
   ///
   /// In en, this message translates to:
-  /// **'Every animal in this batch died, so there is nothing to sell. Krishi settles it: the investor gets back the money that wasn\'t spent and nobody gets a profit share.'**
+  /// **'Every animal in this batch died, so there is nothing to sell. Hadiana settles it: the investor gets back the money that wasn\'t spent and nobody gets a profit share.'**
   String get totalLossIntro;
 
   /// No description provided for @whatHappened.
@@ -1601,7 +1601,7 @@ abstract class AppLocalizations {
   /// No description provided for @withdrawRequested.
   ///
   /// In en, this message translates to:
-  /// **'Withdrawal requested. Krishi will pay it out soon.'**
+  /// **'Withdrawal requested. Hadiana will pay it out soon.'**
   String get withdrawRequested;
 
   /// No description provided for @payoutAccount.
@@ -1625,7 +1625,7 @@ abstract class AppLocalizations {
   /// No description provided for @noPayout.
   ///
   /// In en, this message translates to:
-  /// **'Add where Krishi should send your money before withdrawing.'**
+  /// **'Add where Hadiana should send your money before withdrawing.'**
   String get noPayout;
 
   /// No description provided for @transactions.
@@ -1811,7 +1811,7 @@ abstract class AppLocalizations {
   /// No description provided for @website.
   ///
   /// In en, this message translates to:
-  /// **'Krishi website'**
+  /// **'Hadiana website'**
   String get website;
 
   /// No description provided for @signOut.
@@ -1823,7 +1823,7 @@ abstract class AppLocalizations {
   /// No description provided for @signOutConfirm.
   ///
   /// In en, this message translates to:
-  /// **'Sign out of Krishi on this phone?'**
+  /// **'Sign out of Hadiana on this phone?'**
   String get signOutConfirm;
 
   /// No description provided for @role_investor.
@@ -1835,7 +1835,7 @@ abstract class AppLocalizations {
   /// No description provided for @role_steward.
   ///
   /// In en, this message translates to:
-  /// **'Steward'**
+  /// **'Supervisor'**
   String get role_steward;
 
   /// No description provided for @role_farmer.
@@ -1889,7 +1889,7 @@ abstract class AppLocalizations {
   /// No description provided for @noAccountYet.
   ///
   /// In en, this message translates to:
-  /// **'New to Krishi?'**
+  /// **'New to Hadiana?'**
   String get noAccountYet;
 
   /// No description provided for @signUpInvestor.
@@ -1901,7 +1901,7 @@ abstract class AppLocalizations {
   /// No description provided for @becomeSteward.
   ///
   /// In en, this message translates to:
-  /// **'Become a steward'**
+  /// **'Become a supervisor'**
   String get becomeSteward;
 
   /// No description provided for @farmerActivateLink.
@@ -2021,7 +2021,7 @@ abstract class AppLocalizations {
   /// No description provided for @activateBody.
   ///
   /// In en, this message translates to:
-  /// **'Enter the code your steward gave you and choose a password.'**
+  /// **'Enter the code your supervisor gave you and choose a password.'**
   String get activateBody;
 
   /// No description provided for @activate.
@@ -2033,13 +2033,13 @@ abstract class AppLocalizations {
   /// No description provided for @stewardSignupTitle.
   ///
   /// In en, this message translates to:
-  /// **'Become a Krishi steward'**
+  /// **'Become a Hadiana supervisor'**
   String get stewardSignupTitle;
 
   /// No description provided for @stewardSignupBody.
   ///
   /// In en, this message translates to:
-  /// **'Manage livestock plans and the farmers who raise them. Krishi reviews every application.'**
+  /// **'Manage livestock plans and the farmers who raise them. Hadiana reviews every application.'**
   String get stewardSignupBody;
 
   /// No description provided for @continueLabel.
@@ -2117,13 +2117,13 @@ abstract class AppLocalizations {
   /// No description provided for @stewardPendingTitle.
   ///
   /// In en, this message translates to:
-  /// **'Waiting for Krishi\'s approval'**
+  /// **'Waiting for Hadiana\'s approval'**
   String get stewardPendingTitle;
 
   /// No description provided for @stewardPendingBody.
   ///
   /// In en, this message translates to:
-  /// **'Thanks for applying. Krishi is reviewing your details and will notify you. This usually takes a few working days.'**
+  /// **'Thanks for applying. Hadiana is reviewing your details and will notify you. This usually takes a few working days.'**
   String get stewardPendingBody;
 
   /// No description provided for @stewardRejectedTitle.
@@ -2333,7 +2333,7 @@ abstract class AppLocalizations {
   /// No description provided for @interestSent.
   ///
   /// In en, this message translates to:
-  /// **'Interest sent. The steward will review it and you\'ll get a notification.'**
+  /// **'Interest sent. The supervisor will review it and you\'ll get a notification.'**
   String get interestSent;
 
   /// No description provided for @haveInterest.
@@ -2435,7 +2435,7 @@ abstract class AppLocalizations {
   /// No description provided for @kycRejectedNote.
   ///
   /// In en, this message translates to:
-  /// **'Krishi asked for a change: {reason}'**
+  /// **'Hadiana asked for a change: {reason}'**
   String kycRejectedNote(Object reason);
 
   /// No description provided for @verifyNow.
@@ -2447,7 +2447,7 @@ abstract class AppLocalizations {
   /// No description provided for @payoutNeeded.
   ///
   /// In en, this message translates to:
-  /// **'Add where Krishi should send your returns.'**
+  /// **'Add where Hadiana should send your returns.'**
   String get payoutNeeded;
 
   /// No description provided for @amountToPay.
@@ -2471,7 +2471,7 @@ abstract class AppLocalizations {
   /// No description provided for @orTransfer.
   ///
   /// In en, this message translates to:
-  /// **'Or send a bank or mobile transfer to Krishi, then report it.'**
+  /// **'Or send a bank or mobile transfer to Hadiana, then report it.'**
   String get orTransfer;
 
   /// No description provided for @reportTransfer.
@@ -2483,7 +2483,7 @@ abstract class AppLocalizations {
   /// No description provided for @depositReview.
   ///
   /// In en, this message translates to:
-  /// **'Krishi is checking your payment {reference}. You\'ll get a notification.'**
+  /// **'Hadiana is checking your payment {reference}. You\'ll get a notification.'**
   String depositReview(Object reference);
 
   /// No description provided for @depositNotAccepted.
@@ -2549,7 +2549,7 @@ abstract class AppLocalizations {
   /// No description provided for @kycIntro.
   ///
   /// In en, this message translates to:
-  /// **'Krishi needs your National ID to keep investments safe. Photos must be clear and readable.'**
+  /// **'Hadiana needs your National ID to keep investments safe. Photos must be clear and readable.'**
   String get kycIntro;
 
   /// No description provided for @nidNumber.
@@ -2609,7 +2609,7 @@ abstract class AppLocalizations {
   /// No description provided for @kycSubmitted.
   ///
   /// In en, this message translates to:
-  /// **'Submitted. Krishi will review your documents.'**
+  /// **'Submitted. Hadiana will review your documents.'**
   String get kycSubmitted;
 
   /// No description provided for @interestsToReview.
@@ -2657,7 +2657,7 @@ abstract class AppLocalizations {
   /// No description provided for @farmerAdded.
   ///
   /// In en, this message translates to:
-  /// **'Farmer added. Krishi sent them an activation code.'**
+  /// **'Farmer added. Hadiana sent them an activation code.'**
   String get farmerAdded;
 
   /// No description provided for @activationCode.
@@ -2741,7 +2741,7 @@ abstract class AppLocalizations {
   /// No description provided for @noStewardPlansHint.
   ///
   /// In en, this message translates to:
-  /// **'Krishi adds you to plans; they appear here.'**
+  /// **'Hadiana adds you to plans; they appear here.'**
   String get noStewardPlansHint;
 
   /// No description provided for @openInterestsCount.
@@ -2813,7 +2813,7 @@ abstract class AppLocalizations {
   /// No description provided for @rateSteward.
   ///
   /// In en, this message translates to:
-  /// **'Rate your steward'**
+  /// **'Rate your supervisor'**
   String get rateSteward;
 
   /// No description provided for @yourReview.
@@ -2933,7 +2933,7 @@ abstract class AppLocalizations {
   /// No description provided for @payoutNeededBody.
   ///
   /// In en, this message translates to:
-  /// **'Tell Krishi where to send your money (bKash, Nagad, Rocket or a bank account). Then you can withdraw.'**
+  /// **'Tell Hadiana where to send your money (bKash, Nagad, Rocket or a bank account). Then you can withdraw.'**
   String get payoutNeededBody;
 
   /// No description provided for @minimumNotReachedTitle.
@@ -2957,7 +2957,7 @@ abstract class AppLocalizations {
   /// No description provided for @mpHint.
   ///
   /// In en, this message translates to:
-  /// **'Krishi pays you every month for this batch, from the farmer being assigned until it is settled. At settlement it is taken from your 5% profit share; if the share is smaller, you keep the monthly pay.'**
+  /// **'Hadiana pays you every month for this batch, from the farmer being assigned until it is settled. At settlement it is taken from your 5% profit share; if the share is smaller, you keep the monthly pay.'**
   String get mpHint;
 
   /// No description provided for @mpRate.
@@ -3161,7 +3161,7 @@ abstract class AppLocalizations {
   /// No description provided for @yourSteward.
   ///
   /// In en, this message translates to:
-  /// **'Your steward'**
+  /// **'Your supervisor'**
   String get yourSteward;
 
   /// No description provided for @yourStewardHint.
@@ -3179,7 +3179,7 @@ abstract class AppLocalizations {
   /// No description provided for @noBudgetLeft.
   ///
   /// In en, this message translates to:
-  /// **'All of this batch\'s money has already been requested. Talk to your steward.'**
+  /// **'All of this batch\'s money has already been requested. Talk to your supervisor.'**
   String get noBudgetLeft;
 
   /// No description provided for @moreThanLeft.
@@ -3263,7 +3263,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchInterests.
   ///
   /// In en, this message translates to:
-  /// **'Search by plan, reference or steward'**
+  /// **'Search by plan, reference or supervisor'**
   String get searchInterests;
 
   /// No description provided for @workArea.
@@ -3301,6 +3301,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{unspent} from unspent money already held · {sent} sent to the wallet'**
   String fundFromUnspent(String unspent, String sent);
+
+  /// No description provided for @consentNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Please read and accept our Terms and Conditions and Privacy Policy before continuing.'**
+  String get consentNotice;
+
+  /// No description provided for @consentTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'I have read and agree to the Hadiana Terms and Conditions.'**
+  String get consentTerms;
+
+  /// No description provided for @consentPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'I have read the Hadiana Privacy Policy.'**
+  String get consentPrivacy;
+
+  /// No description provided for @consentMarketing.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission for promotional messages and new investment-plan announcements (optional).'**
+  String get consentMarketing;
+
+  /// No description provided for @consentRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please accept the Terms and Conditions and confirm you have read the Privacy Policy.'**
+  String get consentRequired;
+
+  /// No description provided for @readTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms and Conditions'**
+  String get readTerms;
+
+  /// No description provided for @readPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get readPrivacy;
 }
 
 class _AppLocalizationsDelegate

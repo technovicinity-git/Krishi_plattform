@@ -1,6 +1,6 @@
-# Krishi — Livestock Investment Platform
+# Hadiana — Livestock Investment Platform
 
-Krishi connects **investors** with on-the-ground **stewards** and **farmers** in Bangladesh to fund livestock rearing and fattening projects (cattle, goats, sheep, buffalo). Investors buy units in a plan, a steward runs the project, a farmer raises the animals, and every disbursement, expense and update is logged so the investor can follow their money.
+Hadiana connects **investors** with on-the-ground **stewards** and **farmers** in Bangladesh to fund livestock rearing and fattening projects (cattle, goats, sheep, buffalo). Investors buy units in a plan, a steward runs the project, a farmer raises the animals, and every disbursement, expense and update is logged so the investor can follow their money.
 
 The UI is bilingual: Bangla is the default, English is available under `/en`.
 
@@ -21,7 +21,7 @@ krishi-platform-main/
 ├── mobile/                  # Flutter app (Android + iOS) for investors, stewards, farmers — see mobile/README.md
 └── web/                     # Next.js application
     ├── src/
-    │   ├── app/             # Pages ([locale]/, krishi-console/) and API routes (api/)
+    │   ├── app/             # Pages ([locale]/, hadiana-console/) and API routes (api/)
     │   ├── components/
     │   ├── i18n/            # next-intl config
     │   ├── lib/             # Auth, Supabase clients, helpers
@@ -57,7 +57,7 @@ cd web
 yarn install                 # the project uses yarn (yarn.lock)
 cp .env.example .env         # then fill in the values
 yarn db:migrate
-yarn seed:admin admin@example.com "a-long-password" "Krishi Admin"
+yarn seed:admin admin@example.com "a-long-password" "Hadiana Admin"
 yarn dev
 ```
 
@@ -79,7 +79,7 @@ Generate a session secret with:
 node -e "console.log(require('crypto').randomBytes(48).toString('base64'))"
 ```
 
-Open http://localhost:3000 (Bangla) or http://localhost:3000/en (English). The admin console is at http://localhost:3000/krishi-console.
+Open http://localhost:3000 (Bangla) or http://localhost:3000/en (English). The admin console is at http://localhost:3000/hadiana-console.
 
 ## Commands
 

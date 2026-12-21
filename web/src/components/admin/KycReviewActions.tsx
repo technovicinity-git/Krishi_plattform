@@ -7,7 +7,7 @@ import { useDialog } from "@/components/ui/dialog-provider";
 export function KycReviewActions({
   kycId,
   applicantName,
-  redirectTo = "/krishi-console/kyc",
+  redirectTo = "/hadiana-console/kyc",
 }: {
   kycId: string;
   applicantName: string;

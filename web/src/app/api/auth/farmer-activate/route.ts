@@ -74,14 +74,14 @@ export async function POST(request: Request) {
 
     if (!otpRow) {
       return NextResponse.json(
-        { error: "Code expired or not found. Contact your steward to resend." },
+        { error: "Code expired or not found. Contact your supervisor to resend." },
         { status: 400 },
       );
     }
 
     if (otpRow.attempts >= MAX_ATTEMPTS) {
       return NextResponse.json(
-        { error: "Too many attempts. Contact your steward for a new code." },
+        { error: "Too many attempts. Contact your supervisor for a new code." },
         { status: 429 },
       );
     }
@@ -99,7 +99,7 @@ export async function POST(request: Request) {
           error:
             remaining > 0
               ? `Invalid code. ${remaining} attempt${remaining === 1 ? "" : "s"} remaining.`
-              : "Too many attempts. Contact your steward for a new code.",
+              : "Too many attempts. Contact your supervisor for a new code.",
         },
         { status: 400 },
       );

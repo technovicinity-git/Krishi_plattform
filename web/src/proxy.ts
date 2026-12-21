@@ -10,8 +10,16 @@ const intlMiddleware = createMiddleware(routing);
  * (lib/auth/session.ts); Supabase Auth is not used.
  */
 export default function proxy(request: NextRequest) {
-  // The admin console is not localized: /en/krishi-console/... -> /krishi-console/...
-  const consolePath = request.nextUrl.pathname.match(/^\/(?:en|bn)(\/krishi-console(?:\/.*)?)$/);
+  // The console moved from /krishi-console to /hadiana-console: keep old links working.
+  const oldConsole = request.nextUrl.pathname.match(/^(?:\/(?:en|bn))?\/krishi-console(\/.*)?$/);
+  if (oldConsole) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/hadiana-console${oldConsole[1] ?? ""}`;
+    return NextResponse.redirect(url, 308);
+  }
+
+  // The admin console is not localized: /en/hadiana-console/... -> /hadiana-console/...
+  const consolePath = request.nextUrl.pathname.match(/^\/(?:en|bn)(\/hadiana-console(?:\/.*)?)$/);
   if (consolePath) {
     const url = request.nextUrl.clone();
     url.pathname = consolePath[1];
@@ -23,5 +31,5 @@ export default function proxy(request: NextRequest) {
 
 export const config = {
   // Exclude: API, Next internals, admin console, and static files.
-  matcher: ["/((?!api|_next|_vercel|krishi-console|.*\\..*).*)"],
+  matcher: ["/((?!api|_next|_vercel|hadiana-console|.*\\..*).*)"],
 };

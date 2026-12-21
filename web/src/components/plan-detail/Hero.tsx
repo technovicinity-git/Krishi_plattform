@@ -21,9 +21,9 @@ export function Hero({ offering, title }: HeroProps) {
     ? `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/plan-images/${offering.imagePath}`
     : "/images/plan-detail-hero.png";
 
-  const thana = bn ? offering.thanaNameBn ?? offering.thanaNameEn : offering.thanaNameEn;
   const district = bn ? offering.districtNameBn : offering.districtNameEn;
-  const locationLabel = thana ? `${thana}, ${district}` : district;
+  const division = bn ? offering.divisionNameBn : offering.divisionNameEn;
+  const locationLabel = division ? `${district}, ${division}` : district;
 
   const statusLabel =
     offering.status === "open"

@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appName": "Krishi",
+  "appName": "Hadiana",
   "retry": "Try again",
   "cancel": "Cancel",
   "save": "Save",
@@ -18,19 +18,19 @@
     }
   },
   "required": "Required",
-  "errorNetwork": "Can't reach Krishi. Check your internet connection.",
+  "errorNetwork": "Can't reach Hadiana. Check your internet connection.",
   "errorGeneric": "Something went wrong. Please try again.",
   "reasonLabel": "Reason",
   "reasonHint": "Explain why (at least 5 characters)",
   "saved": "Saved",
-  "signInTitle": "Welcome to Krishi",
+  "signInTitle": "Welcome to Hadiana",
   "signInSubtitle": "Sign in to follow your livestock, money and work.",
   "phoneLabel": "Phone number",
   "phoneHint": "01XXXXXXXXX",
   "passwordLabel": "Password",
   "signIn": "Sign in",
   "sessionExpired": "Your session ended. Please sign in again.",
-  "newHere": "New to Krishi? Create an account on the website.",
+  "newHere": "New to Hadiana? Create an account on the website.",
   "forgotPassword": "Forgot password?",
   "invalidPhone": "Enter an 11-digit mobile number",
   "navHome": "Home",
@@ -68,9 +68,9 @@
   "kycStartTitle": "Verify your identity",
   "kycStartBody": "Submit your NID once on the website so you can invest and withdraw.",
   "kycFixTitle": "Your KYC needs an update",
-  "kycFixBody": "Krishi asked for a change. Update your documents on the website.",
+  "kycFixBody": "Hadiana asked for a change. Update your documents on the website.",
   "kycWaitingTitle": "KYC under review",
-  "kycWaitingBody": "Krishi is checking your documents. You'll get a notification.",
+  "kycWaitingBody": "Hadiana is checking your documents. You'll get a notification.",
   "payTitle": "Ready to invest: {plan}",
   "@payTitle": {
     "placeholders": {
@@ -99,13 +99,13 @@
     }
   },
   "purchaseNeededBody": "Record what you paid for the animals once you've bought them.",
-  "moneyToSendTitle": "Send {amount} to Krishi",
+  "moneyToSendTitle": "Send {amount} to Hadiana",
   "@moneyToSendTitle": {
     "placeholders": {
       "amount": {}
     }
   },
-  "moneyToSendBody": "{reference}: your steward confirmed it. Send the money and submit the details.",
+  "moneyToSendBody": "{reference}: your supervisor confirmed it. Send the money and submit the details.",
   "@moneyToSendBody": {
     "placeholders": {
       "reference": {}
@@ -136,10 +136,10 @@
   "settledBatches": "Settled",
   "noBatches": "No batches yet",
   "noBatchesInvestor": "Browse plans on the website and send an interest to start investing.",
-  "noBatchesFarmer": "Batches appear here when a steward assigns you.",
+  "noBatchesFarmer": "Batches appear here when a supervisor assigns you.",
   "noBatchesSteward": "Batches appear here when investors fund your plans.",
   "invested": "Invested",
-  "steward": "Steward",
+  "steward": "Supervisor",
   "farmer": "Farmer",
   "investor": "Investor",
   "notAssigned": "Not assigned yet",
@@ -201,42 +201,42 @@
   "toSendLabel": "Money to send",
   "fundsReturned": "Unspent fund money to return",
   "fundsFromWallet": "Taken from your wallet at settlement",
-  "salePendingReview": "Waiting for the steward to confirm the sale.",
+  "salePendingReview": "Waiting for the supervisor to confirm the sale.",
   "salePendingReviewSteward": "Check the price with the farmer, then confirm the sale or send it back.",
-  "saleRejected": "The steward sent this sale back: {reason}",
+  "saleRejected": "The supervisor sent this sale back: {reason}",
   "@saleRejected": {
     "placeholders": {
       "reason": {}
     }
   },
-  "awaitingRemittanceFarmer": "Your steward confirmed the sale. Send {amount} to Krishi and submit the transfer details.",
+  "awaitingRemittanceFarmer": "Your supervisor confirmed the sale. Send {amount} to Hadiana and submit the transfer details.",
   "@awaitingRemittanceFarmer": {
     "placeholders": {
       "amount": {}
     }
   },
-  "awaitingRemittance": "Waiting for the farmer to send {amount} to Krishi.",
+  "awaitingRemittance": "Waiting for the farmer to send {amount} to Hadiana.",
   "@awaitingRemittance": {
     "placeholders": {
       "amount": {}
     }
   },
-  "remitRejected": "Krishi could not confirm the payment: {reason}",
+  "remitRejected": "Hadiana could not confirm the payment: {reason}",
   "@remitRejected": {
     "placeholders": {
       "reason": {}
     }
   },
-  "remittanceSubmitted": "The money was sent. Krishi is checking the payment before settling.",
+  "remittanceSubmitted": "The money was sent. Hadiana is checking the payment before settling.",
   "settledNotice": "Settled. Each share was added to the person's wallet.",
-  "totalLossPending": "Every animal died. Krishi is checking before settling.",
-  "totalLossReturnFarmer": "Every animal died. Send the {amount} of fund money you didn't spend to Krishi.",
+  "totalLossPending": "Every animal died. Hadiana is checking before settling.",
+  "totalLossReturnFarmer": "Every animal died. Send the {amount} of fund money you didn't spend to Hadiana.",
   "@totalLossReturnFarmer": {
     "placeholders": {
       "amount": {}
     }
   },
-  "totalLossRejected": "Krishi sent the total-loss closing back: {reason}",
+  "totalLossRejected": "Hadiana sent the total-loss closing back: {reason}",
   "@totalLossRejected": {
     "placeholders": {
       "reason": {}
@@ -261,13 +261,13 @@
   "totalReturn": "Total returned",
   "investorPayout": "Investor gets",
   "farmerShare": "Farmer (60%)",
-  "stewardShare": "Steward (5%)",
-  "platformShare": "Krishi (5%)",
+  "stewardShare": "Supervisor (5%)",
+  "platformShare": "Hadiana (5%)",
   "actConfirmPurchase": "Confirm purchase",
   "actFundRequest": "Request funds",
   "actLogExpense": "Log expense",
   "actRecordSale": "Record sale",
-  "actSendMoney": "Send {amount} to Krishi",
+  "actSendMoney": "Send {amount} to Hadiana",
   "@actSendMoney": {
     "placeholders": {
       "amount": {}
@@ -276,10 +276,10 @@
   "actPostUpdate": "Post update",
   "actConfirmSale": "Confirm sale",
   "actCloseTotalLoss": "Close as total loss",
-  "waitPendingExpenses": "Your steward must review your pending expenses before you can record the sale.",
-  "waitPendingFunds": "Your steward must answer your pending fund requests before you can record the sale.",
-  "waitDeathReview": "Your steward must review the reported death before you can record the sale.",
-  "allAnimalsDied": "All animals in this batch died. Your steward will close it.",
+  "waitPendingExpenses": "Your supervisor must review your pending expenses before you can record the sale.",
+  "waitPendingFunds": "Your supervisor must answer your pending fund requests before you can record the sale.",
+  "waitDeathReview": "Your supervisor must review the reported death before you can record the sale.",
+  "allAnimalsDied": "All animals in this batch died. Your supervisor will close it.",
   "assignFarmerOnWeb": "Assign a farmer to this batch on the website.",
   "purchaseTitle": "Confirm the purchase",
   "animalsBought": "Number of animals",
@@ -314,7 +314,7 @@
   "buyerPhone": "Buyer phone",
   "saleNoteHint": "e.g. Sold at the local haat, about 320 kg each",
   "deadNotSellable": "Dead animals and animals with a death report can't be sold.",
-  "remitTitle": "Send money to Krishi",
+  "remitTitle": "Send money to Hadiana",
   "remitAmount": "Amount to send",
   "method": "Method",
   "methodBank": "Bank transfer",
@@ -352,10 +352,10 @@
   "deathGuideTitle": "If an animal dies",
   "deathGuide1": "Don't move, sell or bury the body before taking photos.",
   "deathGuide2": "Take a clear photo of the body that shows the ear tag.",
-  "deathGuide3": "Call your steward or a vet. If a vet examines it, photograph the certificate.",
-  "deathGuide4": "Report it here the same day. Your steward checks it and confirms.",
+  "deathGuide3": "Call your supervisor or a vet. If a vet examines it, photograph the certificate.",
+  "deathGuide4": "Report it here the same day. Your supervisor checks it and confirms.",
   "deathGuide5": "If it may be a disease, keep the other animals away and follow the vet's advice.",
-  "reportWarning": "Your steward reviews the report. Until then the batch can't be sold.",
+  "reportWarning": "Your supervisor reviews the report. Until then the batch can't be sold.",
   "stewardDeathWarning": "This marks the animal as dead straight away and tells the investor and farmer. It can't be undone.",
   "noWeight": "No weight yet",
   "earTag": "Ear tag {tag}",
@@ -367,7 +367,7 @@
   "earTagLabel": "Ear tag",
   "history": "History",
   "noRecords": "No records yet.",
-  "waitingSteward": "Waiting for steward",
+  "waitingSteward": "Waiting for supervisor",
   "notAcceptedReason": "Not accepted: {reason}",
   "@notAcceptedReason": {
     "placeholders": {
@@ -393,7 +393,7 @@
   },
   "rejectTitle": "Why isn't it accepted?",
   "confirmSaleTitle": "Confirm this sale?",
-  "confirmSaleBody": "You confirm the animals were sold for {amount}. The farmer will then send the money to Krishi.",
+  "confirmSaleBody": "You confirm the animals were sold for {amount}. The farmer will then send the money to Hadiana.",
   "@confirmSaleBody": {
     "placeholders": {
       "amount": {}
@@ -402,7 +402,7 @@
   "confirmDeathTitle": "Confirm this death?",
   "confirmDeathBody": "The animal is marked dead and the investor is told. This can't be undone.",
   "totalLossFormTitle": "Close as a total loss",
-  "totalLossIntro": "Every animal in this batch died, so there is nothing to sell. Krishi settles it: the investor gets back the money that wasn't spent and nobody gets a profit share.",
+  "totalLossIntro": "Every animal in this batch died, so there is nothing to sell. Hadiana settles it: the investor gets back the money that wasn't spent and nobody gets a profit share.",
   "whatHappened": "What happened",
   "blocker_death_pending": "Review the reported deaths first.",
   "blocker_fund_requests": "Answer the pending fund requests first.",
@@ -425,11 +425,11 @@
       "destination": {}
     }
   },
-  "withdrawRequested": "Withdrawal requested. Krishi will pay it out soon.",
+  "withdrawRequested": "Withdrawal requested. Hadiana will pay it out soon.",
   "payoutAccount": "Payout account",
   "addPayout": "Add payout account",
   "editPayout": "Change",
-  "noPayout": "Add where Krishi should send your money before withdrawing.",
+  "noPayout": "Add where Hadiana should send your money before withdrawing.",
   "transactions": "Transactions",
   "withdrawals": "Withdrawals",
   "noTransactions": "No transactions yet.",
@@ -460,11 +460,11 @@
   "filterDead": "Died",
   "filterAll": "All",
   "noAnimalsYet": "No animals yet.",
-  "website": "Krishi website",
+  "website": "Hadiana website",
   "signOut": "Sign out",
-  "signOutConfirm": "Sign out of Krishi on this phone?",
+  "signOutConfirm": "Sign out of Hadiana on this phone?",
   "role_investor": "Investor",
-  "role_steward": "Steward",
+  "role_steward": "Supervisor",
   "role_farmer": "Farmer",
   "email": "Email",
   "fullName": "Full name",
@@ -473,9 +473,9 @@
   "confirmPassword": "Confirm password",
   "passwordsDontMatch": "The passwords don't match",
   "haveAccount": "Already have an account? Sign in",
-  "noAccountYet": "New to Krishi?",
+  "noAccountYet": "New to Hadiana?",
   "signUpInvestor": "Create an investor account",
-  "becomeSteward": "Become a steward",
+  "becomeSteward": "Become a supervisor",
   "farmerActivateLink": "I'm a farmer with an activation code",
   "browsePlans": "Browse plans",
   "registerTitle": "Create your account",
@@ -510,10 +510,10 @@
   "resetPassword": "Reset password",
   "passwordResetDone": "Password changed. Sign in with your new password.",
   "activateTitle": "Activate your farmer account",
-  "activateBody": "Enter the code your steward gave you and choose a password.",
+  "activateBody": "Enter the code your supervisor gave you and choose a password.",
   "activate": "Activate",
-  "stewardSignupTitle": "Become a Krishi steward",
-  "stewardSignupBody": "Manage livestock plans and the farmers who raise them. Krishi reviews every application.",
+  "stewardSignupTitle": "Become a Hadiana supervisor",
+  "stewardSignupBody": "Manage livestock plans and the farmers who raise them. Hadiana reviews every application.",
   "continueLabel": "Continue",
   "stewardDetailsTitle": "About your work",
   "stewardType": "You are",
@@ -526,8 +526,8 @@
   "experience": "Your experience",
   "experienceHint": "Years with livestock, training, farmers you work with (at least 10 characters)",
   "submitForReview": "Submit for review",
-  "stewardPendingTitle": "Waiting for Krishi's approval",
-  "stewardPendingBody": "Thanks for applying. Krishi is reviewing your details and will notify you. This usually takes a few working days.",
+  "stewardPendingTitle": "Waiting for Hadiana's approval",
+  "stewardPendingBody": "Thanks for applying. Hadiana is reviewing your details and will notify you. This usually takes a few working days.",
   "stewardRejectedTitle": "Your application wasn't approved",
   "checkAgain": "Check again",
   "cat_cattle": "Cattle",
@@ -576,7 +576,7 @@
   "unitsLabel": "Units",
   "totalAmount": "Total",
   "sendInterest": "Send interest",
-  "interestSent": "Interest sent. The steward will review it and you'll get a notification.",
+  "interestSent": "Interest sent. The supervisor will review it and you'll get a notification.",
   "haveInterest": "You have an interest on this plan: {reference} ({status}).",
   "@haveInterest": {
     "placeholders": {
@@ -614,20 +614,20 @@
   "stepReview": "Check",
   "kycNeeded": "Verify your identity with your NID before paying.",
   "kycPendingNote": "Your documents are being checked. You'll get a notification when you can continue.",
-  "kycRejectedNote": "Krishi asked for a change: {reason}",
+  "kycRejectedNote": "Hadiana asked for a change: {reason}",
   "@kycRejectedNote": {
     "placeholders": {
       "reason": {}
     }
   },
   "verifyNow": "Verify now",
-  "payoutNeeded": "Add where Krishi should send your returns.",
+  "payoutNeeded": "Add where Hadiana should send your returns.",
   "amountToPay": "Amount to pay",
   "payOnline": "Pay online",
   "payOnlineHint": "Card, bKash, Nagad or Rocket through SSLCommerz. Come back to the app when you're done.",
-  "orTransfer": "Or send a bank or mobile transfer to Krishi, then report it.",
+  "orTransfer": "Or send a bank or mobile transfer to Hadiana, then report it.",
   "reportTransfer": "I've sent the money",
-  "depositReview": "Krishi is checking your payment {reference}. You'll get a notification.",
+  "depositReview": "Hadiana is checking your payment {reference}. You'll get a notification.",
   "@depositReview": {
     "placeholders": {
       "reference": {}
@@ -655,7 +655,7 @@
   "senderNumber": "Sent from (mobile number)",
   "transferProof": "Screenshot or photo of the transfer",
   "kycTitle": "Verify your identity",
-  "kycIntro": "Krishi needs your National ID to keep investments safe. Photos must be clear and readable.",
+  "kycIntro": "Hadiana needs your National ID to keep investments safe. Photos must be clear and readable.",
   "nidNumber": "NID number",
   "nidHint": "10 to 17 digits",
   "presentAddress": "Present address",
@@ -665,7 +665,7 @@
   "nidBack": "NID back",
   "yourPhoto": "Your photo",
   "submit": "Submit",
-  "kycSubmitted": "Submitted. Krishi will review your documents.",
+  "kycSubmitted": "Submitted. Hadiana will review your documents.",
   "interestsToReview": "Interests",
   "guest": "Guest",
   "approveInterestTitle": "Approve this interest?",
@@ -681,7 +681,7 @@
   "farmersTitle": "Farmers",
   "addFarmer": "Add farmer",
   "farmerAddress": "Address",
-  "farmerAdded": "Farmer added. Krishi sent them an activation code.",
+  "farmerAdded": "Farmer added. Hadiana sent them an activation code.",
   "activationCode": "Activation code: {code}",
   "@activationCode": {
     "placeholders": {
@@ -707,7 +707,7 @@
   "noActiveFarmers": "No activated farmers yet. Add a farmer and ask them to activate their account.",
   "myPlansTitle": "My plans",
   "noStewardPlans": "No plans yet",
-  "noStewardPlansHint": "Krishi adds you to plans; they appear here.",
+  "noStewardPlansHint": "Hadiana adds you to plans; they appear here.",
   "openInterestsCount": "{count, plural, =0{No interests to review} one{{count} interest to review} other{{count} interests to review}}",
   "@openInterestsCount": {
     "placeholders": {
@@ -726,7 +726,7 @@
   "currentPassword": "Current password",
   "passwordChanged": "Password changed.",
   "downloadStatement": "Download statement (PDF)",
-  "rateSteward": "Rate your steward",
+  "rateSteward": "Rate your supervisor",
   "yourReview": "Your review",
   "reviewComment": "Comment",
   "submitReview": "Submit review",
@@ -748,12 +748,12 @@
   "signOutAllHint": "Every phone and browser, including this one",
   "signOutAllBody": "You will be signed out everywhere, including this phone. Use this if a phone was lost or you signed in somewhere you shouldn't have.",
   "payoutNeededTitle": "Add a payout account first",
-  "payoutNeededBody": "Tell Krishi where to send your money (bKash, Nagad, Rocket or a bank account). Then you can withdraw.",
+  "payoutNeededBody": "Tell Hadiana where to send your money (bKash, Nagad, Rocket or a bank account). Then you can withdraw.",
   "minimumNotReachedTitle": "Not enough to withdraw yet",
   "minimumNotReachedBody": "The minimum withdrawal is {min}. Your balance is {balance}.",
   "@minimumNotReachedBody": {"placeholders": {"min": {"type": "String"}, "balance": {"type": "String"}}},
   "mpTitle": "Your monthly pay",
-  "mpHint": "Krishi pays you every month for this batch, from the farmer being assigned until it is settled. At settlement it is taken from your 5% profit share; if the share is smaller, you keep the monthly pay.",
+  "mpHint": "Hadiana pays you every month for this batch, from the farmer being assigned until it is settled. At settlement it is taken from your 5% profit share; if the share is smaller, you keep the monthly pay.",
   "mpRate": "Monthly pay",
   "mpPerMonth": "{amount} / month",
   "@mpPerMonth": {"placeholders": {"amount": {"type": "String"}}},
@@ -792,11 +792,11 @@
   "planTerms": "Plan",
   "farmersCount": "{count, plural, one{{count} farmer} other{{count} farmers}}",
   "@farmersCount": {"placeholders": {"count": {"type": "int"}}},
-  "yourSteward": "Your steward",
+  "yourSteward": "Your supervisor",
   "yourStewardHint": "Call them for help with your batches.",
   "requestLeftHint": "{amount} of this batch's money is left to request.",
   "@requestLeftHint": {"placeholders": {"amount": {"type": "String"}}},
-  "noBudgetLeft": "All of this batch's money has already been requested. Talk to your steward.",
+  "noBudgetLeft": "All of this batch's money has already been requested. Talk to your supervisor.",
   "moreThanLeft": "More than what is left ({amount})",
   "@moreThanLeft": {"placeholders": {"amount": {"type": "String"}}},
   "purchaseMaxHint": "The animals can cost at most {amount}.",
@@ -815,12 +815,19 @@
   "expectedProfitRange": "{min} – {max}",
   "@expectedProfitRange": {"placeholders": {"min": {"type": "String"}, "max": {"type": "String"}}},
   "roiDisclaimer": "An estimate, not a guaranteed return. The actual result is known after the sale and settlement.",
-  "searchInterests": "Search by plan, reference or steward",
+  "searchInterests": "Search by plan, reference or supervisor",
   "workArea": "Working area",
   "noAddressYet": "No address added yet.",
   "thanaLabel": "Thana / Upazila",
   "addressLineLabel": "Village / Road / House",
   "addressLineHint": "e.g. Village Rampur, Post Office Kalia",
   "fundFromUnspent": "{unspent} from unspent money already held · {sent} sent to the wallet",
-  "@fundFromUnspent": {"placeholders": {"unspent": {"type": "String"}, "sent": {"type": "String"}}}
+  "@fundFromUnspent": {"placeholders": {"unspent": {"type": "String"}, "sent": {"type": "String"}}},
+  "consentNotice": "Please read and accept our Terms and Conditions and Privacy Policy before continuing.",
+  "consentTerms": "I have read and agree to the Hadiana Terms and Conditions.",
+  "consentPrivacy": "I have read the Hadiana Privacy Policy.",
+  "consentMarketing": "Permission for promotional messages and new investment-plan announcements (optional).",
+  "consentRequired": "Please accept the Terms and Conditions and confirm you have read the Privacy Policy.",
+  "readTerms": "Terms and Conditions",
+  "readPrivacy": "Privacy Policy"
 }

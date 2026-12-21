@@ -79,9 +79,9 @@ export async function seedBasics(db: PGlite): Promise<Seed> {
     [ref.category_id, ref.division_id, ref.district_id],
   );
   const offering = await one<{ id: string }>(
-    `insert into steward_plan_offerings (plan_id, steward_id, units_offered, status)
-     values ($1, $2, 10, 'approved') returning id`,
-    [plan.id, stewardId],
+    `insert into steward_plan_offerings (plan_id, steward_id, division_id, district_id, units_offered, status)
+     values ($1, $2, $3, $4, 10, 'approved') returning id`,
+    [plan.id, stewardId, ref.division_id, ref.district_id],
   );
   return { investorId, farmerId, stewardId, adminId, offeringId: offering.id };
 }

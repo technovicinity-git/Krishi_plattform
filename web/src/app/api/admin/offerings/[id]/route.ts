@@ -9,7 +9,6 @@ export const runtime = "nodejs";
 
 const patchSchema = z.object({
   units_offered: z.coerce.number().int().min(1).max(1000).optional(),
-  thana_id: z.string().uuid().nullable().optional(),
   status: z
     .enum(["pending_approval", "approved", "paused", "closed", "rejected"])
     .optional(),
@@ -61,10 +60,6 @@ export async function PATCH(
       );
     }
     updates.units_offered = parsed.data.units_offered;
-  }
-
-  if (parsed.data.thana_id !== undefined) {
-    updates.thana_id = parsed.data.thana_id;
   }
 
   if (parsed.data.status !== undefined) {

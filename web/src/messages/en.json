@@ -1,12 +1,15 @@
 {
+  "legal": {
+    "updated": "Last updated {date}"
+  },
   "metadata": {
-    "title": "Krishi — Livestock Investment Platform",
-    "description": "Krishi connects verified digital investors with professional stewards and certified partner farmers across Bangladesh."
+    "title": "Hadiana — Livestock Investment Platform",
+    "description": "Hadiana connects verified digital investors with professional supervisors and certified partner farmers across Bangladesh."
   },
   "nav": {
     "investmentPlans": "Investment Plans",
     "howItWorks": "How It Works",
-    "stewards": "Stewards",
+    "stewards": "Supervisors",
     "about": "About",
     "faq": "FAQ",
     "login": "Login",
@@ -22,13 +25,13 @@
       "headlineLine1": "Invest in livestock.",
       "headlineLine2": "Follow every step.",
       "headlineLine3": "Share the outcome.",
-      "paragraph": "Krishi connects verified digital investors with professional stewards and certified partner farmers across Bangladesh.",
+      "paragraph": "Hadiana connects verified digital investors with professional supervisors and certified partner farmers across Bangladesh.",
       "ctaPrimary": "Explore Investment Plans",
       "ctaSecondary": "How It Works",
       "imageAlt": "Healthy cattle grazing on a green field in Bangladesh",
       "metricInvestedLabel": "Of the profit to you, plus your capital back",
       "metricAssetsLabel": "Photo, weight & health updates from the farm",
-      "metricHealthLabel": "Investors, stewards & farmers verified",
+      "metricHealthLabel": "Investors, supervisors & farmers verified",
       "metricLive": "Live",
       "metricVerified": "NID",
       "stagesTitle": "Every batch, five steps",
@@ -39,10 +42,10 @@
       "heading": "Connecting capital to local soil",
       "steps": {
         "investor": { "title": "Investor", "description": "Chooses a plan, sends an interest and pays for their units, all online. Follows the batch in the portal." },
-        "platform": { "title": "Krishi Platform", "description": "Holds the capital, releases money only for approved purchases and requests, and settles every batch." },
-        "steward": { "title": "Verified Steward", "description": "Assigns the farmer, approves every fund request and expense, and confirms the sale." },
+        "platform": { "title": "Hadiana Platform", "description": "Holds the capital, releases money only for approved purchases and requests, and settles every batch." },
+        "steward": { "title": "Verified Supervisor", "description": "Assigns the farmer, approves every fund request and expense, and confirms the sale." },
         "farmer": { "title": "Partner Farmer", "description": "Buys and raises the animals, logs weights, health and expenses with photos, and sells at market." },
-        "distribution": { "title": "Profit Distribution", "description": "After the sale, the profit is split 60% farmer, 30% investor, 5% steward, 5% Krishi, straight to wallets." }
+        "distribution": { "title": "Profit Distribution", "description": "After the sale, the profit is split 60% farmer, 30% investor, 5% supervisor, 5% Hadiana, straight to wallets." }
       }
     },
     "opportunities": {
@@ -63,11 +66,11 @@
     "transparency": {
       "eyebrow": "Where does your money go?",
       "heading": "Every taka has a job",
-      "paragraph": "Each unit has a fixed split, set per plan: one part buys the animals, the rest is the care fund for feed, medicine and transport. Care money is only released when the farmer asks for it and the steward approves.",
+      "paragraph": "Each unit has a fixed split, set per plan: one part buys the animals, the rest is the care fund for feed, medicine and transport. Care money is only released when the farmer asks for it and the supervisor approves.",
       "checklist": {
         "item1": "Care money released only against steward-approved requests",
-        "item2": "Every expense logged with a receipt photo and checked by the steward",
-        "item3": "Unspent care money goes back to Krishi with the sale money"
+        "item2": "Every expense logged with a receipt photo and checked by the supervisor",
+        "item3": "Unspent care money goes back to Hadiana with the sale money"
       },
       "breakdown": {
         "label": "How one unit is split",
@@ -77,8 +80,8 @@
         "saleNote": "Profit after costs is shared. Investors also get their capital back. On a loss, nobody takes a share.",
         "shareFarmer": "Farmer",
         "shareInvestor": "Investor",
-        "shareSteward": "Steward",
-        "sharePlatform": "Krishi",
+        "shareSteward": "Supervisor",
+        "sharePlatform": "Hadiana",
         "rows": {
           "animal": { "title": "Buying the animals", "amount": "৳50,000 · 50%", "note": "Paid when the farmer confirms the purchase" },
           "care": { "title": "Care fund", "amount": "৳40,000 · 40%", "note": "Feed, medicine and transport, released per approved request" }
@@ -92,26 +95,26 @@
         "capital": { "title": "Capital Allocated", "description": "Your payment is checked and your batch is created: your own animals, not a pool." },
         "onboarded": { "title": "Livestock Onboarded", "description": "The farmer buys the animals; each one gets its own record with weight and tag." },
         "updates": { "title": "Monthly Updates", "description": "Photos, weights, health checks and every expense appear in your portal." },
-        "sale": { "title": "Optimal Sale Timing", "description": "Sold at market when ready; the steward confirms the price and buyer." },
-        "settlement": { "title": "Settlement & Returns", "description": "Your capital and your share of the profit land in your Krishi wallet." }
+        "sale": { "title": "Optimal Sale Timing", "description": "Sold at market when ready; the supervisor confirms the price and buyer." },
+        "settlement": { "title": "Settlement & Returns", "description": "Your capital and your share of the profit land in your Hadiana wallet." }
       }
     },
     "dashboard": {
       "eyebrow": "Investor Portal",
       "heading": "Monitor real lives from your phone",
-      "paragraph": "Access your secure investor portal. View veterinary reports, check feed schedules, and see actual photos uploaded directly by your assigned Steward — at any time.",
-      "imageAlt": "Krishi investor portal dashboard preview"
+      "paragraph": "Access your secure investor portal. View veterinary reports, check feed schedules, and see actual photos uploaded directly by your assigned Supervisor — at any time.",
+      "imageAlt": "Hadiana investor portal dashboard preview"
     },
     "trust": {
       "eyebrow": "Verification Protocol",
       "heading": "Built on trust and verification",
       "subtitle": "Every person is verified and every taka is approved before it moves.",
       "items": {
-        "kyc": { "title": "Mandatory KYC Protocols", "description": "Investors verify their NID before investing. Farmers are registered with their NID by their steward." },
-        "participants": { "title": "Verified Participants", "description": "Krishi reviews and approves every steward before they can manage a plan or farmers." },
-        "escrow": { "title": "Capital Held by Krishi", "description": "Your money stays with Krishi and is released only for confirmed purchases and approved requests." },
+        "kyc": { "title": "Mandatory KYC Protocols", "description": "Investors verify their NID before investing. Farmers are registered with their NID by their supervisor." },
+        "participants": { "title": "Verified Participants", "description": "Hadiana reviews and approves every supervisor before they can manage a plan or farmers." },
+        "escrow": { "title": "Capital Held by Hadiana", "description": "Your money stays with Hadiana and is released only for confirmed purchases and approved requests." },
         "photoUpdates": { "title": "Regular Photo Updates", "description": "Farmers post dated photos, weights and health records for each animal you own." },
-        "expenseApprovals": { "title": "Controlled Expense Approvals", "description": "The steward approves every fund request and checks every expense before it counts." },
+        "expenseApprovals": { "title": "Controlled Expense Approvals", "description": "The supervisor approves every fund request and checks every expense before it counts." },
         "settlements": { "title": "Transparent Settlements", "description": "Sale, costs and every share are shown line by line, with a PDF statement you can download." }
       }
     },
@@ -121,13 +124,13 @@
       "body": "Livestock investment involves physical biological assets. Animals may face illness, mortality, or natural stress due to climate shifts. Expected returns represent educated estimations based on historical seasonal cycles and local market trends, and are not legally guaranteed. Final profit outcomes are calculated and finalized at point of settlement."
     },
     "whyKrishi": {
-      "eyebrow": "Why invest with Krishi",
+      "eyebrow": "Why invest with Hadiana",
       "heading": "Bridging digital trust and soil",
       "imageAlt": "Bangladeshi farmer holding fresh hay in a modern dairy farm",
       "items": {
         "tracking": { "title": "Know Where Your Money Goes", "description": "Exact ledger tracking. Every diagnostic test, vaccination, and feed batch purchase is logged the moment it occurs." },
         "journey": { "title": "Follow the Actual Journey", "description": "No abstract financial derivatives. Watch a live animal grow from early seasonal stages to market maturation." },
-        "sharing": { "title": "Structured Profit Sharing", "description": "Standard commercial margin models ensure farmers, stewards, and digital investors are compensated transparently." }
+        "sharing": { "title": "Structured Profit Sharing", "description": "Standard commercial margin models ensure farmers, supervisors, and digital investors are compensated transparently." }
       }
     },
     "faq": {
@@ -135,11 +138,11 @@
       "heading": "Frequently Asked Questions",
       "paragraph": "Everything you need to know before committing capital to a livestock plan.",
       "items": {
-        "q1": { "question": "How does livestock investment work?", "answer": "You purchase livestock unit plans. Krishi allocates physical biological assets tag-linked under strict veterinary supervision and partner farmers who share final trade revenues." },
+        "q1": { "question": "How does livestock investment work?", "answer": "You purchase livestock unit plans. Hadiana allocates physical biological assets tag-linked under strict veterinary supervision and partner farmers who share final trade revenues." },
         "q2": { "question": "Is the estimated return guaranteed?", "answer": "No. Livestock investments involve physical biological risk. Expected returns are seasonal market projections; actual returns are distributed upon optimized sale." },
-        "q3": { "question": "What happens if an animal becomes sick?", "answer": "Each unit carries custom insurance. Our reserve fund covers treatment costs and certified veterinarians intervene immediately under Steward monitoring." },
-        "q4": { "question": "How are care expenses approved?", "answer": "Farmers must upload diagnostic verification or photo logs of feed requirements, vetted by digital stewards before escrow release." },
-        "q5": { "question": "When do I receive my returns?", "answer": "At the end of the predefined plan maturation cycle (e.g. 6 months for cow fattening), the asset is traded and capital + profits settle directly to your Krishi wallet." }
+        "q3": { "question": "What happens if an animal becomes sick?", "answer": "Each unit carries custom insurance. Our reserve fund covers treatment costs and certified veterinarians intervene immediately under Supervisor monitoring." },
+        "q4": { "question": "How are care expenses approved?", "answer": "Farmers must upload diagnostic verification or photo logs of feed requirements, vetted by digital supervisors before escrow release." },
+        "q5": { "question": "When do I receive my returns?", "answer": "At the end of the predefined plan maturation cycle (e.g. 6 months for cow fattening), the asset is traded and capital + profits settle directly to your Hadiana wallet." }
       }
     },
     "finalCta": {
@@ -147,23 +150,23 @@
       "heading": "Ready to invest in real assets?",
       "paragraph": "Join thousands of modern digital investors backing local agriculture in Bangladesh. Start with a single verified livestock unit.",
       "ctaPrimary": "Explore Investment Plans",
-      "ctaSecondary": "Learn How Krishi Works",
+      "ctaSecondary": "Learn How Hadiana Works",
       "footnote": "Minimum investment starts from ৳40,000. All funds held in regulated accounts."
     }
   },
   "howItWorks": {
     "hero": {
-      "tag": "How Krishi Works",
+      "tag": "How Hadiana Works",
       "headingLine1": "From Your Investment",
       "headingLine2": "to Real Livestock.",
       "subline": "Understand every step of the journey — from choosing an opportunity to the final sale and settlement.",
-      "paragraph": "Krishi connects investors with professional livestock managers, bringing financial transparency and visibility to certified partner farmers across Bangladesh.",
+      "paragraph": "Hadiana connects investors with professional livestock managers, bringing financial transparency and visibility to certified partner farmers across Bangladesh.",
       "ctaPrimary": "Explore Investment Plans",
-      "ctaSecondary": "Meet Our Stewards",
+      "ctaSecondary": "Meet Our Supervisors",
       "imageAlt": "Bangladeshi farmer with Sahiwal cattle grazing at sunset"
     },
     "journey": {
-      "tag": "The Krishi Journey",
+      "tag": "The Hadiana Journey",
       "heading": "One Investment. A Journey You Can Follow.",
       "steps": {
         "explore": { "title": "Explore", "description": "Browse open livestock plans" },
@@ -205,7 +208,7 @@
     "stepInterest": {
       "tag": "02 — Express Interest",
       "heading": "Tell Us Which Opportunity Interests You.",
-      "paragraph": "Expressing interest is the first interactive step. It allows our dedicated customer experience stewards to pre-allocate availability and contact you directly.",
+      "paragraph": "Expressing interest is the first interactive step. It allows our dedicated customer experience supervisors to pre-allocate availability and contact you directly.",
       "form": {
         "title": "Express Interest",
         "fullName": "Full Name",
@@ -222,7 +225,7 @@
       },
       "notice": {
         "title": "Onboarding Notice",
-        "body": "Your submitted interest is manually reviewed by a steward before formal investment onboarding begins. This ensures strict limits on cattle clusters are never oversubscribed."
+        "body": "Your submitted interest is manually reviewed by a supervisor before formal investment onboarding begins. This ensures strict limits on cattle clusters are never oversubscribed."
       }
     },
     "stepOnboarding": {
@@ -277,13 +280,13 @@
         "description": "This digital capital is structured and divided. The platform immediately matches your transaction to procure physical animals on active grasslands."
       },
       "animals": {
-        "sahiwal": { "name": "Sahiwal (Male)", "tag": "KR-COW-001", "farmerLabel": "Assigned Farmer", "farmer": "Abul Kashem", "stewardLabel": "Assigned Steward", "steward": "Dr. Rashid (Vet Graduate)", "weightLabel": "Current Weight", "weight": "380kg" },
-        "redChittagong": { "name": "Red Chittagong (Male)", "tag": "KR-COW-002", "farmerLabel": "Assigned Farmer", "farmer": "Rahima Khatun", "stewardLabel": "Assigned Steward", "steward": "Dr. Rashid (Vet Graduate)", "weightLabel": "Current Weight", "weight": "340kg" }
+        "sahiwal": { "name": "Sahiwal (Male)", "tag": "KR-COW-001", "farmerLabel": "Assigned Farmer", "farmer": "Abul Kashem", "stewardLabel": "Assigned Supervisor", "steward": "Dr. Rashid (Vet Graduate)", "weightLabel": "Current Weight", "weight": "380kg" },
+        "redChittagong": { "name": "Red Chittagong (Male)", "tag": "KR-COW-002", "farmerLabel": "Assigned Farmer", "farmer": "Rahima Khatun", "stewardLabel": "Assigned Supervisor", "steward": "Dr. Rashid (Vet Graduate)", "weightLabel": "Current Weight", "weight": "340kg" }
       }
     },
     "stepPeople": {
       "tag": "06 — People Behind the Investment",
-      "heading": "Farmers Care for the Livestock. Stewards Coordinate the Journey.",
+      "heading": "Farmers Care for the Livestock. Supervisors Coordinate the Journey.",
       "paragraph": "A clear separation of daily caretaking and rigorous financial oversight creates a secure framework for growth.",
       "farmer": {
         "role": "Professional Partner Farmer",
@@ -296,7 +299,7 @@
         }
       },
       "steward": {
-        "role": "Verified Agricultural Steward",
+        "role": "Verified Agricultural Supervisor",
         "subrole": "Operational Oversight",
         "description": "Assigned veterinarians and agronomists who oversee livestock parameters, approve escrow fund drawdowns, and verify farmer update records. They represent the investor's interests locally.",
         "items": {
@@ -308,8 +311,8 @@
       "flowLabel": "Structured Ecosystem Controls · Transparent Flow",
       "flow": {
         "investor": { "title": "Digital Investor", "subtitle": "Commits Capital" },
-        "escrow": { "title": "Krishi Escrow", "subtitle": "Secures Funds" },
-        "steward": { "title": "Expert Steward", "subtitle": "Audits Operations" },
+        "escrow": { "title": "Hadiana Escrow", "subtitle": "Secures Funds" },
+        "steward": { "title": "Expert Supervisor", "subtitle": "Audits Operations" },
         "farmer": { "title": "Partner Farmer", "subtitle": "Daily Animal Care" },
         "livestock": { "title": "Real Livestock", "subtitle": "Physical Assets" }
       }
@@ -344,7 +347,7 @@
       },
       "notice": {
         "title": "Escrow Cost Protection",
-        "body": "Actual livestock purchase costs may differ from the planned allocation depending on regional auction indices. Krishi securely records actual costs down to the single decimal and keeps the real-time financial history transparently visible in your portfolio."
+        "body": "Actual livestock purchase costs may differ from the planned allocation depending on regional auction indices. Hadiana securely records actual costs down to the single decimal and keeps the real-time financial history transparently visible in your portfolio."
       }
     },
     "stepUpdates": {
@@ -359,7 +362,7 @@
       },
       "events": {
         "purchased": { "date": "12 Sep 2026", "title": "Animal Purchased", "description": "Sourced from native Pabna stocks, quarantine cleared, bio-tag secured." },
-        "health":    { "date": "28 Sep 2026", "title": "Steward Health Check", "description": "Verified healthy and adapting well to Gazipur grassland feed schedules." },
+        "health":    { "date": "28 Sep 2026", "title": "Supervisor Health Check", "description": "Verified healthy and adapting well to Gazipur grassland feed schedules." },
         "weight":    { "date": "15 Oct 2026", "title": "Weight Update", "description": "Biometric scale reading recorded at 420 kg (+35 kg gain since inception)." },
         "care":      { "date": "02 Nov 2026", "title": "Escrow Care Update", "description": "Routine veterinary vaccination for FMD administered under vet supervision." }
       },
@@ -368,10 +371,10 @@
     "stepExpenses": {
       "tag": "09 — Expenses",
       "heading": "Every Care Expense Has a Trail.",
-      "paragraph": "Farmers request funds, local stewards verify receipts, and transactions populate directly on your dashboard. No hidden administration overheads.",
+      "paragraph": "Farmers request funds, local supervisors verify receipts, and transactions populate directly on your dashboard. No hidden administration overheads.",
       "process": {
-        "request":  { "title": "Farmer Requests Fodder or Medicine", "description": "Farmer logs a request inside the Krishi app specifying the item and local store quote." },
-        "review":   { "title": "Steward Reviews & Vets Quotation", "description": "Veterinarian Steward audits the price validity and issues direct micro-approval." },
+        "request":  { "title": "Farmer Requests Fodder or Medicine", "description": "Farmer logs a request inside the Hadiana app specifying the item and local store quote." },
+        "review":   { "title": "Supervisor Reviews & Vets Quotation", "description": "Veterinarian Supervisor audits the price validity and issues direct micro-approval." },
         "payout":   { "title": "Authorized Payout Released", "description": "Specific care escrow funds disburse directly to regional vendor accounts." },
         "recorded": { "title": "Transaction Permanently Recorded", "description": "The ledger logs the purchase receipt, invoice, and photo evidence." }
       },
@@ -424,7 +427,7 @@
           "farmer": "60% of actual profits go directly to the Partner Farmer",
           "investor": "30% of actual profits settle directly to the Investor",
           "platform": "5% of actual profits to the Operational Platform",
-          "steward": "5% of actual profits go to the Veterinarian Steward"
+          "steward": "5% of actual profits go to the Veterinarian Supervisor"
         },
         "footnote": "Note: Pre-completion estimates are seasonal market projections, not legally guaranteed returns."
       },
@@ -433,8 +436,8 @@
         "rows": {
           "farmer": { "label": "Partner Farmer Share", "value": "60%" },
           "investor": { "label": "Digital Investor Share", "value": "30%" },
-          "platform": { "label": "Krishi Platform Operational fee", "value": "5%" },
-          "steward": { "label": "Veterinary Steward fee", "value": "5%" }
+          "platform": { "label": "Hadiana Platform Operational fee", "value": "5%" },
+          "steward": { "label": "Veterinary Supervisor fee", "value": "5%" }
         },
         "disclaimer": "*Percentages apply strictly to NET ACTUAL PROFIT, not the original seed investment."
       }
@@ -445,8 +448,8 @@
       "paragraph": "At cycle maturation, your primary capital plus your designated share of actual profit settles securely back into your wallet.",
       "explanation": {
         "title": "Maturation Settlement Calculation",
-        "paragraph": "Upon optimized seasonal wholesale auction, Krishi releases all remaining care escrow balances and profit percentages natively into your digital portal for seamless regional banking checkout.",
-        "footnote": "*Illustrative example only. Krishi never utilizes terms like 'guaranteed returns', 'earn', or 'fixed interest'."
+        "paragraph": "Upon optimized seasonal wholesale auction, Hadiana releases all remaining care escrow balances and profit percentages natively into your digital portal for seamless regional banking checkout.",
+        "footnote": "*Illustrative example only. Hadiana never utilizes terms like 'guaranteed returns', 'earn', or 'fixed interest'."
       },
       "math": {
         "principalLabel": "Original Unit Principal",
@@ -465,7 +468,7 @@
         "investment":   { "title": "Investment Details", "description": "Principal allocation, lock-in duration, and regional cluster tracking logs." },
         "livestock":    { "title": "Livestock Information", "description": "Physical biometric tagging metadata, breed origin, and quarantine clearance." },
         "purchase":     { "title": "Purchase Records", "description": "Verifiable procurement price index, age certificates, and health parameters." },
-        "photos":       { "title": "Photos & Updates", "description": "Time-stamped pasture images uploaded directly by your expert regional Steward." },
+        "photos":       { "title": "Photos & Updates", "description": "Time-stamped pasture images uploaded directly by your expert regional Supervisor." },
         "expenses":     { "title": "Expense History", "description": "Itemized feed invoices, medicinal supplement records, and vet checkups." },
         "sale":         { "title": "Sale Information", "description": "Final wholesale marketplace trade receipts and maturation weight statistics." },
         "transactions": { "title": "Transactions", "description": "Secure escrow fund payouts and real-time ledger accounting history." },
@@ -480,11 +483,11 @@
       "items": {
         "q1": { "question": "What is an investment unit?", "answer": "An investment unit represents a single share in a specific, physical biological livestock animal. Your unit is securely back-allocated on our digital ledger to ensure strict 1-to-1 asset tracking." },
         "q2": { "question": "Are estimated returns guaranteed?", "answer": "No. Livestock investments carry biological risk, meaning that disease, climate, or trade index shifts can impact yields. Estimates are based strictly on historical regional performance." },
-        "q3": { "question": "How is my livestock tracked?", "answer": "Each animal carries a custom biosecure RFID ear tag. Stewards use these tags to physically match, record weights, log vet checks, and authorize monthly escrow payouts." },
-        "q4": { "question": "Who takes care of the livestock?", "answer": "Daily custody and care are handled by vetted partner farmers with certified grassland facilities, overseen by professional veterinary Stewards." },
-        "q5": { "question": "How are expenses approved?", "answer": "Farmers upload digital invoices and weight certificates inside our portal. Veterinarian Stewards manually inspect these claims before any escrow care capital is authorized." },
+        "q3": { "question": "How is my livestock tracked?", "answer": "Each animal carries a custom biosecure RFID ear tag. Supervisors use these tags to physically match, record weights, log vet checks, and authorize monthly escrow payouts." },
+        "q4": { "question": "Who takes care of the livestock?", "answer": "Daily custody and care are handled by vetted partner farmers with certified grassland facilities, overseen by professional veterinary Supervisors." },
+        "q5": { "question": "How are expenses approved?", "answer": "Farmers upload digital invoices and weight certificates inside our portal. Veterinarian Supervisors manually inspect these claims before any escrow care capital is authorized." },
         "q6": { "question": "When is profit calculated?", "answer": "Net profits are finalized only at the maturation sale point, calculated directly as final marketplace sale revenue minus total purchase and care ledger costs." },
-        "q7": { "question": "How can I withdraw funds?", "answer": "At maturation settlement, your principal capital and profit shares settle directly into your Krishi wallet, allowing checkout to verified Bangladeshi banks or mobile wallets." }
+        "q7": { "question": "How can I withdraw funds?", "answer": "At maturation settlement, your principal capital and profit shares settle directly into your Hadiana wallet, allowing checkout to verified Bangladeshi banks or mobile wallets." }
       },
       "moreHelp": "Need more help?",
       "viewAll": "View All FAQs"
@@ -494,7 +497,7 @@
       "heading": "Understand the Journey. Then Explore the Opportunities.",
       "paragraph": "Take a closer look at available livestock investment plans and see how each opportunity works. Connect your digital capital to verified Bangladeshi soil today.",
       "ctaPrimary": "Explore Investment Plans",
-      "ctaSecondary": "Meet Our Stewards",
+      "ctaSecondary": "Meet Our Supervisors",
       "footnote": "Minimum investment starts from ৳40,000. All platform-level escrow funds are regulated."
     }
   },
@@ -502,7 +505,7 @@
     "hero": {
       "tag": "Investment Opportunities",
       "heading": "Find an investment that fits your goals",
-      "paragraph": "Explore livestock opportunities managed by verified stewards and professional partners. Each opportunity has a defined investment unit, duration, and estimated return.",
+      "paragraph": "Explore livestock opportunities managed by verified supervisors and professional partners. Each opportunity has a defined investment unit, duration, and estimated return.",
       "trust1": "Verified Opportunities",
       "trust2": "Transparent Structure",
       "trust3": "Regular Updates"
@@ -517,6 +520,8 @@
       "categorySheep": "Sheep",
       "divisionLabel": "Division",
       "divisionAll": "All Divisions",
+      "districtLabel": "District",
+      "districtAll": "All Districts",
       "durationLabel": "Duration",
       "durationAny": "Any Duration",
       "durationShort": "Under 4 months",
@@ -615,7 +620,7 @@
         },
         "care": {
           "title": "Verified care approvals",
-          "description": "Capital earmarked for food and treatment sits securely in trust, disbursed only upon digital verification by regional Stewards."
+          "description": "Capital earmarked for food and treatment sits securely in trust, disbursed only upon digital verification by regional Supervisors."
         },
         "settlement": {
           "title": "Transparent settlement",
@@ -636,7 +641,7 @@
     "hero": {
       "statusBadge": "Accepting Investors",
       "eyebrow": "Cattle · Cox's Bazar Regional Cluster",
-      "paragraph": "A structured 6-month livestock fattening programme managed by verified stewards and certified partner farmers. Each investment unit funds the acquisition and professional care of one head of cattle through to market-ready sale.",
+      "paragraph": "A structured 6-month livestock fattening programme managed by verified supervisors and certified partner farmers. Each investment unit funds the acquisition and professional care of one head of cattle through to market-ready sale.",
       "metrics": {
         "durationLabel": "Duration",
         "returnLabel": "Est. Return",
@@ -647,7 +652,7 @@
     "allocation": {
       "eyebrow": "Where does your money go?",
       "heading": "Where your investment goes",
-      "paragraph": "Krishi operates with structured separation of funds. Out of every ৳1,00,000 unit, the animal cost is locked immediately at purchase, and care funds are managed through protected escrows.",
+      "paragraph": "Hadiana operates with structured separation of funds. Out of every ৳1,00,000 unit, the animal cost is locked immediately at purchase, and care funds are managed through protected escrows.",
       "animal": {
         "title": "Animal Acquisition Fund",
         "amount": "৳50,000 · 50%",
@@ -695,21 +700,21 @@
         "farmer": { "label": "Farmer Share", "value": "60%" },
         "investor": { "label": "Investor Share", "value": "30%" },
         "platform": { "label": "Platform Fee", "value": "5%" },
-        "steward": { "label": "Steward Fee", "value": "5%" }
+        "steward": { "label": "Supervisor Fee", "value": "5%" }
       },
       "footnote": "Note: These percentages apply to the calculated profit after the initial investment is returned. They are not percentages of the final sale price."
     },
     "realConnection": {
       "eyebrow": "On-Ground Visibility",
       "heading": "Connected to real livestock",
-      "paragraph": "Each investment unit represents one physical animal tracked through the Krishi platform. After your investment is processed and a farmer is assigned, you can follow your livestock through regular updates, photos, and progress reports.",
+      "paragraph": "Each investment unit represents one physical animal tracked through the Hadiana platform. After your investment is processed and a farmer is assigned, you can follow your livestock through regular updates, photos, and progress reports.",
       "imageAlt": "Cattle eating high-protein green fodder inside a certified modern farm in Bangladesh",
       "checklistLabel": "Full transparency throughout",
       "items": {
         "photos": "Livestock photos & real-time updates",
         "receipt": "Original purchase receipt details",
         "ledgers": "Fodder, care & medical expense ledgers",
-        "checkApproval": "Steward monthly check approval history",
+        "checkApproval": "Supervisor monthly check approval history",
         "biosecurity": "Biosecurity tag verification logs",
         "sale": "Maturation trade & sale price details",
         "settlement": "Automatic final settlement updates"
@@ -719,10 +724,10 @@
       "eyebrow": "Interactive Journey Preview",
       "heading": "Follow the journey",
       "events": {
-        "purchased": { "date": "12 Sep", "title": "Livestock purchased", "description": "Animal bio-tagged and registered securely under portfolio ID", "loggedBy": "Logged by: Steward Rashid" },
+        "purchased": { "date": "12 Sep", "title": "Livestock purchased", "description": "Animal bio-tagged and registered securely under portfolio ID", "loggedBy": "Logged by: Supervisor Rashid" },
         "health": { "date": "18 Sep", "title": "Health update", "description": "Initial veterinarian diagnostics and vaccination schedule completed", "loggedBy": "Logged by: Dr. Rashid (Gazipur Hub)" },
-        "feeding": { "date": "02 Oct", "title": "Feeding update", "description": "Feed schedule established, organic grass feed supplements introduced", "loggedBy": "Logged by: Steward Rashid" },
-        "progress": { "date": "20 Oct", "title": "Progress check-in", "description": "Weight gain tracking accurately at +1.2kg per day. Photos uploaded.", "loggedBy": "Logged by: Steward Rashid" }
+        "feeding": { "date": "02 Oct", "title": "Feeding update", "description": "Feed schedule established, organic grass feed supplements introduced", "loggedBy": "Logged by: Supervisor Rashid" },
+        "progress": { "date": "20 Oct", "title": "Progress check-in", "description": "Weight gain tracking accurately at +1.2kg per day. Photos uploaded.", "loggedBy": "Logged by: Supervisor Rashid" }
       }
     },
     "expenses": {
@@ -741,10 +746,10 @@
       "eyebrow": "On-Ground Personnel",
       "heading": "Managed by verified professionals",
       "steward": {
-        "role": "Steward",
+        "role": "Supervisor",
         "name": "Rashidul Islam",
-        "badge": "Verified Steward",
-        "bio": "Agricultural graduate with 5+ years livestock management experience. Vetted and monitored regularly by Krishi central husbandry scientists."
+        "badge": "Verified Supervisor",
+        "bio": "Agricultural graduate with 5+ years livestock management experience. Vetted and monitored regularly by Hadiana central husbandry scientists."
       },
       "farmer": {
         "role": "Farmer",
@@ -793,31 +798,31 @@
   },
     "stewardsPage": {
     "hero": {
-      "tag": "Our Stewards",
+      "tag": "Our Supervisors",
       "headingLine1": "Meet the People Behind",
       "headingLine2": "the Journey.",
-      "paragraph": "Stewards help coordinate farmers, livestock care and investment operations throughout the journey.",
+      "paragraph": "Supervisors help coordinate farmers, livestock care and investment operations throughout the journey.",
       "ctaPrimary": "Explore Investment Plans",
-      "ctaSecondary": "How Krishi Works",
+      "ctaSecondary": "How Hadiana Works",
       "imageAlt": "Bangladeshi farmer with Sahiwal cattle grazing at sunset"
     },
     "intro": {
       "tag": "Rooted in Local Knowledge",
       "headingLine1": "Local Knowledge.",
       "headingLine2": "Responsible Coordination.",
-      "paragraph1": "Krishi works with stewards who coordinate local farming operations and help keep each livestock investment moving through its journey.",
-      "paragraph2": "Farmers provide daily livestock care. Stewards coordinate the relationship between farmers, livestock care and investment operations through Krishi — rather than personally carrying out all farming activities."
+      "paragraph1": "Hadiana works with supervisors who coordinate local farming operations and help keep each livestock investment moving through its journey.",
+      "paragraph2": "Farmers provide daily livestock care. Supervisors coordinate the relationship between farmers, livestock care and investment operations through Hadiana — rather than personally carrying out all farming activities."
     },
     "directory": {
-      "tag": "Steward Directory",
-      "heading": "Meet Our Stewards",
-      "disclaimer": "Illustrative directory records, ratings and reviews for design only. Images show agricultural context, not verified steward portraits.",
-      "searchPlaceholder": "Search Stewards",
+      "tag": "Supervisor Directory",
+      "heading": "Meet Our Supervisors",
+      "disclaimer": "Illustrative directory records, ratings and reviews for design only. Images show agricultural context, not verified supervisor portraits.",
+      "searchPlaceholder": "Search Supervisors",
       "locationLabel": "Location",
       "locationAll": "All Locations",
       "categoryLabel": "Livestock Category",
       "categoryAll": "All Categories",
-      "emptyState": "No stewards match your filters. Try clearing them.",
+      "emptyState": "No supervisors match your filters. Try clearing them.",
       "categories": {
         "cattle": "Cattle",
         "goats": "Goats",
@@ -834,8 +839,8 @@
         "viewProfile": "View Profile"
       },
       "types": {
-        "individual": "Individual Steward",
-        "organization": "Steward Organization",
+        "individual": "Individual Supervisor",
+        "organization": "Supervisor Organization",
         "roleFarmer": "Farmer",
         "roleVeterinarian": "Veterinarian",
         "roleAgronomist": "Agronomist"
@@ -843,13 +848,13 @@
     },
     "journey": {
       "tag": "The People Behind It",
-      "heading": "Where Stewards Fit In",
-      "paragraph": "Stewards coordinate the operational relationship between farmers, livestock and investment activities.",
-      "link": "See How Krishi Works",
+      "heading": "Where Supervisors Fit In",
+      "paragraph": "Supervisors coordinate the operational relationship between farmers, livestock and investment activities.",
+      "link": "See How Hadiana Works",
       "chain": {
         "investor": "Investor",
-        "krishi": "Krishi",
-        "steward": "Steward",
+        "krishi": "Hadiana",
+        "steward": "Supervisor",
         "farmer": "Farmer",
         "livestock": "Livestock"
       }
@@ -857,7 +862,7 @@
     "visibility": {
       "heading": "Helping Keep the Journey Visible.",
       "items": {
-        "coordination": { "title": "Coordination", "description": "Stewards help coordinate farmers and investment operations." },
+        "coordination": { "title": "Coordination", "description": "Supervisors help coordinate farmers and investment operations." },
         "oversight": { "title": "Oversight", "description": "Investment-related operational activities are reviewed through the platform." },
         "updates": { "title": "Updates", "description": "Livestock progress and relevant information are recorded and shared with investors." },
         "accountability": { "title": "Accountability", "description": "Important operational actions and financial activities are recorded within the platform." }
@@ -870,27 +875,27 @@
       "headingLine3": "Manage.",
       "paragraph": "Discover available livestock investment plans and learn how each opportunity works.",
       "ctaPrimary": "Explore Investment Plans",
-      "ctaSecondary": "How Krishi Works"
+      "ctaSecondary": "How Hadiana Works"
     }
   },
     "stewardProfile": {
     "hero": {
-      "tag": "Steward",
+      "tag": "Supervisor",
       "types": {
-        "individual": "Individual Steward",
-        "organization": "Steward Organization",
+        "individual": "Individual Supervisor",
+        "organization": "Supervisor Organization",
         "roleFarmer": "Farmer",
         "roleVeterinarian": "Veterinarian",
         "roleAgronomist": "Agronomist"
       },
       "ratingCount": "{count} investor reviews",
       "ctaPrimary": "Explore Investment Opportunities",
-      "ctaSecondary": "Back to Stewards",
+      "ctaSecondary": "Back to Supervisors",
       "illustrativeNote": "Illustrative profile and rating · design only",
       "imageCaption": "Agricultural context · not a verified portrait"
     },
     "about": {
-      "tag": "About the Steward",
+      "tag": "About the Supervisor",
       "headingLine1": "Local knowledge.",
       "headingLine2": "Responsible coordination.",
       "bioLabel": "About {name}"
@@ -900,34 +905,34 @@
       "fields": {
         "operatingArea": "Operating Area",
         "livestockFocus": "Livestock Focus",
-        "stewardType": "Steward Type",
+        "stewardType": "Supervisor Type",
         "currentOpportunities": "Current Opportunities"
       },
       "types": {
-        "individual": "Individual Steward",
-        "organization": "Steward Organization"
+        "individual": "Individual Supervisor",
+        "organization": "Supervisor Organization"
       }
     },
     "reviews": {
       "heading": "Investor Reviews",
-      "subheading": "Hear from investors who have worked with this steward.",
+      "subheading": "Hear from investors who have worked with this supervisor.",
       "summaryLabel": "Investor Feedback",
       "reviewCount": "{count} investor reviews",
-      "summaryNote": "Reviews are submitted by investors who have invested through this steward.",
-      "emptyState": "No reviews yet. Reviews will appear here after investors complete an investment cycle with this steward.",
+      "summaryNote": "Reviews are submitted by investors who have invested through this supervisor.",
+      "emptyState": "No reviews yet. Reviews will appear here after investors complete an investment cycle with this supervisor.",
       "viewAll": "View All Reviews",
       "illustrativeNote": "Illustrative ratings and reviews for design only — no real investor feedback."
     },
     "opportunities": {
       "tag": "Current Investment Opportunities",
       "heading": "Current Investment Opportunities",
-      "paragraph": "Explore livestock investment plans currently coordinated by this steward.",
-      "illustrativeNote": "Illustrative opportunity data and steward associations for design only — not live availability or historical performance.",
+      "paragraph": "Explore livestock investment plans currently coordinated by this supervisor.",
+      "illustrativeNote": "Illustrative opportunity data and supervisor associations for design only — not live availability or historical performance.",
       "illustrativeBadge": "Illustrative Plan",
       "emptyState": "No current investment opportunities. Check back later."
     },
     "support": {
-      "heading": "How This Steward Supports the Journey",
+      "heading": "How This Supervisor Supports the Journey",
       "items": {
         "coordination": { "title": "Coordination", "description": "Coordinates farmers and livestock activities." },
         "monitoring": { "title": "Monitoring", "description": "Helps keep livestock activity visible through regular updates." },
@@ -940,27 +945,27 @@
       "headingLine1": "Explore the Investment",
       "headingLine2": "Opportunities They Help",
       "headingLine3": "Coordinate.",
-      "paragraph": "Discover available livestock investment plans currently coordinated through Krishi.",
+      "paragraph": "Discover available livestock investment plans currently coordinated through Hadiana.",
       "ctaPrimary": "Explore Investment Plans",
-      "ctaSecondary": "View Other Stewards"
+      "ctaSecondary": "View Other Supervisors"
     }
   },
     "aboutPage": {
     "hero": {
-      "tag": "About Krishi",
+      "tag": "About Hadiana",
       "headingLine1": "Building a more",
       "headingLine2": "transparent way to invest in livestock.",
-      "paragraph": "Krishi connects investors with local stewards and partner farmers to participate in livestock investment opportunities, while making the journey visible from investment to sale.",
+      "paragraph": "Hadiana connects investors with local supervisors and partner farmers to participate in livestock investment opportunities, while making the journey visible from investment to sale.",
       "ctaPrimary": "Explore Investment Plans",
-      "ctaSecondary": "How Krishi Works",
+      "ctaSecondary": "How Hadiana Works",
       "imageAlt": "Bangladeshi farmer holding fresh hay in a modern dairy farm"
     },
     "whyKrishi": {
-      "eyebrow": "Why Krishi",
+      "eyebrow": "Why Hadiana",
       "headingLine1": "Livestock investment has",
       "headingLine2": "always depended on trust.",
       "paragraph": "Traditional livestock investment can provide limited visibility into money allocation, associated livestock, progress, expenses, sale and the final outcome.",
-      "purpose": "Krishi was designed to make more of that journey visible."
+      "purpose": "Hadiana was designed to make more of that journey visible."
     },
     "connected": {
       "headingLine1": "One platform.",
@@ -968,8 +973,8 @@
       "headingLine3": "One connected journey.",
       "stages": {
         "investor": { "title": "Investor", "description": "Provides investment capital and follows the investment journey." },
-        "krishi": { "title": "Krishi", "description": "Provides the platform, records, workflows and visibility connecting the participants." },
-        "steward": { "title": "Steward", "description": "Coordinates local livestock operations and works with farmers." },
+        "krishi": { "title": "Hadiana", "description": "Provides the platform, records, workflows and visibility connecting the participants." },
+        "steward": { "title": "Supervisor", "description": "Coordinates local livestock operations and works with farmers." },
         "farmer": { "title": "Farmer", "description": "Cares for the livestock and records relevant activities and expenses." },
         "livestock": { "title": "Livestock", "description": "The physical asset associated with the investment." }
       }
@@ -1004,7 +1009,7 @@
       "heading": "Trust starts with clear roles.",
       "roles": {
         "investor": { "title": "Investor", "description": "Provides investment capital and follows the investment journey." },
-        "steward": { "title": "Steward", "description": "Coordinates local livestock operations and works with farmers." },
+        "steward": { "title": "Supervisor", "description": "Coordinates local livestock operations and works with farmers." },
         "farmer": { "title": "Farmer", "description": "Cares for livestock and records relevant activities." }
       },
       "paragraph": "Relevant participants complete the required KYC and onboarding process before participating in applicable platform activities.",
@@ -1043,14 +1048,14 @@
       "link": "Read the Risk Disclosure"
     },
     "isIsNot": {
-      "isLabel": "Krishi is",
+      "isLabel": "Hadiana is",
       "isItems": {
         "platform": "A platform connecting investors with livestock investment opportunities",
         "tracking": "A system for tracking investment and livestock journeys",
-        "stewards": "A platform connecting investors, stewards and farmers",
+        "stewards": "A platform connecting investors, supervisors and farmers",
         "updates": "A place to make relevant updates and records more visible"
       },
-      "isNotLabel": "Krishi is not",
+      "isNotLabel": "Hadiana is not",
       "isNotItems": {
         "guarantee": "A guarantee of investment returns",
         "judgment": "A replacement for independent financial judgment",
@@ -1060,24 +1065,24 @@
     "meetStewards": {
       "eyebrow": "The People Behind the Journey",
       "heading": "Meet the people behind the journey.",
-      "paragraph": "Explore the stewards who coordinate livestock activities across Krishi opportunities.",
-      "cta": "Meet Our Stewards"
+      "paragraph": "Explore the supervisors who coordinate livestock activities across Hadiana opportunities.",
+      "cta": "Meet Our Supervisors"
     },
     "finalCta": {
       "eyebrow": "Ready to Explore",
       "headingLine1": "Understand the journey.",
       "headingLine2": "Then explore the opportunity.",
-      "paragraph": "Explore how Krishi works, meet the stewards behind current opportunities, or browse available livestock investment plans.",
+      "paragraph": "Explore how Hadiana works, meet the supervisors behind current opportunities, or browse available livestock investment plans.",
       "ctaPrimary": "Explore Investment Plans",
-      "ctaSecondary": "How Krishi Works",
-      "ctaTertiary": "Meet Our Stewards"
+      "ctaSecondary": "How Hadiana Works",
+      "ctaTertiary": "Meet Our Supervisors"
     }
   },
     "authShell": {
-    "backToKrishi": "Back to Krishi",
-    "footerCopyright": "© 2026 Krishi Platform Limited.",
+    "backToKrishi": "Back to Hadiana",
+    "footerCopyright": "© {year} Green Aro Bangladesh Ltd, T/A Hadiana.com.",
     "privacy": "Privacy Policy",
-    "terms": "Terms of Use",
+    "terms": "Terms and Conditions",
     "show": "Show",
     "hide": "Hide",
     "showPassword": "Show password",
@@ -1088,7 +1093,7 @@
     "auth": {
     "login": {
       "eyebrow": "Login · Sign In",
-      "heading": "Log in to Krishi.",
+      "heading": "Log in to Hadiana.",
       "subheading": "Welcome back. Enter your phone number and password to continue.",
       "phoneLabel": "Phone Number",
       "phonePlaceholder": "1XXX XXX XXX",
@@ -1102,10 +1107,17 @@
       "adminLink": "Admin login",
       "farmerActivate": "I'm a farmer with an activation code"
     },
+    "consents": {
+      "notice": "Please read and accept our <terms>Terms and Conditions</terms> and <privacy>Privacy Policy</privacy> before continuing.",
+      "terms": "I have read and agree to the Hadiana <link>Terms and Conditions</link>.",
+      "privacy": "I have read the Hadiana <link>Privacy Policy</link>.",
+      "marketing": "Permission for promotional messages and new investment-plan announcements.",
+      "optional": "optional"
+    },
     "register": {
       "eyebrow": "Investor Registration",
-      "heading": "Create your Krishi account.",
-      "subheading": "Start your journey with Krishi. You can complete your identity verification after creating your account.",
+      "heading": "Create your Hadiana account.",
+      "subheading": "Start your journey with Hadiana. You can complete your identity verification after creating your account.",
       "fullNameLabel": "Full Name",
       "fullNamePlaceholder": "Enter your full name",
       "phoneLabel": "Phone Number",
@@ -1125,7 +1137,7 @@
       "haveAccount": "Already have an account?",
       "loginLink": "Log In",
       "passwordMismatch": "Passwords do not match.",
-      "agreementRequired": "Please agree to the Terms of Use and Privacy Policy."
+      "agreementRequired": "Please accept the Terms and Conditions and confirm you have read the Privacy Policy."
     },
     "otp": {
       "eyebrow": "Login · 02 Verify",
@@ -1144,7 +1156,7 @@
     "forgot": {
       "eyebrow": "Password Recovery · 01 Phone",
       "heading": "Forgot Password",
-      "subheading": "Enter the phone number associated with your Krishi account and we'll send you a verification code.",
+      "subheading": "Enter the phone number associated with your Hadiana account and we'll send you a verification code.",
       "phoneLabel": "Phone Number",
       "phonePlaceholder": "1XXX XXX XXX",
       "phoneHelper": "Enter your 10-digit number without the leading 0.",
@@ -1168,7 +1180,7 @@
       "resendIn": "Resend Code · Resend in {seconds}",
       "pwEyebrow": "Password Recovery · 03 Reset",
       "pwHeading": "Create a new password.",
-      "pwSubheading": "Your verification code has been accepted. Choose a new password for your Krishi account.",
+      "pwSubheading": "Your verification code has been accepted. Choose a new password for your Hadiana account.",
       "newPasswordLabel": "New Password",
       "confirmPasswordLabel": "Confirm New Password",
       "passwordHelper": "Use at least 8 characters with at least one letter and one number.",
@@ -1301,7 +1313,7 @@
     "step1": {
       "exitLabel": "Cancel Onboarding",
       "asideHeading": "Onboarding Step 1",
-      "asideParagraph": "Welcome to Krishi. To activate your approved units and secure your investment, we need you to complete a brief 4-step onboarding process.",
+      "asideParagraph": "Welcome to Hadiana. To activate your approved units and secure your investment, we need you to complete a brief 4-step onboarding process.",
       "form": {
         "heading": "Phone Verification",
         "subheading": "Verify your phone number to secure your investor account. We will send a one-time verification code via SMS.",
@@ -1316,7 +1328,7 @@
         "resendIn": "Resend in {seconds}",
         "verifyAndContinue": "Verify & Continue to KYC",
         "verifying": "Verifying...",
-        "securityNote": "Your data is encrypted securely. By clicking continue you agree to Krishi's Privacy Policy."
+        "securityNote": "Your data is encrypted securely. By clicking continue you agree to Hadiana's Privacy Policy."
       }
     },
     "step2": {
@@ -1391,19 +1403,19 @@
     }
   },
     "join": {
-    "eyebrow": "Join Krishi",
+    "eyebrow": "Join Hadiana",
     "heading": "Choose your account type.",
-    "subheading": "Choose the way you'll participate in Krishi.",
+    "subheading": "Choose the way you'll participate in Hadiana.",
     "investorTitle": "INVESTOR",
     "investorDescription": "Create your account to explore and participate in livestock investment opportunities.",
     "investorNote": "Create your account first. Complete KYC separately.",
     "investorCta": "Create Investor Account",
-    "stewardTitle": "STEWARD",
-    "stewardDescription": "Apply to manage livestock operations and coordinate with farmers through Krishi.",
-    "stewardNote": "Steward operations require Admin approval and completed KYC.",
-    "stewardCta": "Apply as a Steward",
+    "stewardTitle": "SUPERVISOR",
+    "stewardDescription": "Apply to manage livestock operations and coordinate with farmers through Hadiana.",
+    "stewardNote": "Supervisor operations require Admin approval and completed KYC.",
+    "stewardCta": "Apply as a Supervisor",
     "farmerTitle": "Joining as a Farmer?",
-    "farmerBody": "Farmer accounts are created or invited by a Steward. Follow the activation instructions from your Steward, then log in with your phone number and password.",
+    "farmerBody": "Farmer accounts are created or invited by a Supervisor. Follow the activation instructions from your Supervisor, then log in with your phone number and password.",
     "farmerCta": "I have an activation code",
     "haveAccount": "Already have an account?",
     "loginLink": "Log In"
@@ -1411,15 +1423,15 @@
   "stewardRegister": {
     "stepper": {
       "step1": "01 Account",
-      "step2": "02 Steward Details",
+      "step2": "02 Supervisor Details",
       "current": "Current step",
       "next": "Next step",
       "completed": "Completed"
     },
     "step1": {
-      "eyebrow": "Steward Application",
-      "heading": "Create your Steward account.",
-      "subheading": "Start with your contact details. Next, tell us about your stewardship.",
+      "eyebrow": "Supervisor Application",
+      "heading": "Create your Supervisor account.",
+      "subheading": "Start with your contact details. Next, tell us about your supervision work.",
       "fullNameLabel": "Full Name / Primary Contact",
       "fullNamePlaceholder": "Enter your full name",
       "phoneLabel": "Phone Number",
@@ -1436,20 +1448,20 @@
       "privacyLink": "Privacy Policy",
       "submit": "Continue",
       "submitting": "Continuing...",
-      "infoBox": "Registration and KYC are separate. Steward operations require both Admin approval of your application and completed KYC.",
+      "infoBox": "Registration and KYC are separate. Supervisor operations require both Admin approval of your application and completed KYC.",
       "haveAccount": "Already have an account?",
       "loginLink": "Log In",
       "passwordMismatch": "Passwords do not match.",
-      "agreementRequired": "Please agree to the Terms of Use and Privacy Policy."
+      "agreementRequired": "Please accept the Terms and Conditions and confirm you have read the Privacy Policy."
     },
     "step2": {
       "stepperStep1": "01 Account",
-      "stepperStep2": "02 Steward Details",
+      "stepperStep2": "02 Supervisor Details",
       "stepperCurrent": "Current step",
       "stepperCompleted": "Completed",
-      "heading": "Tell us about your stewardship.",
-      "subheading": "This information helps Krishi understand your operating area and livestock experience before reviewing your application.",
-      "typeLabel": "Steward Type",
+      "heading": "Tell us about your supervision work.",
+      "subheading": "This information helps Hadiana understand your operating area and livestock experience before reviewing your application.",
+      "typeLabel": "Supervisor Type",
       "typeIndividual": "Individual",
       "typeOrganization": "Organization",
       "fullNameLabel": "Full Name",
@@ -1474,15 +1486,15 @@
       },
       "experienceLabel": "Brief Experience / Background",
       "experiencePlaceholder": "Tell us about your livestock experience and background.",
-      "infoNote": "Submitting your application starts Admin review. KYC is a separate step. Steward operations become available only after both approval and KYC are complete.",
-      "submit": "Submit Steward Application",
+      "infoNote": "Submitting your application starts Admin review. KYC is a separate step. Supervisor operations become available only after both approval and KYC are complete.",
+      "submit": "Submit Supervisor Application",
       "submitting": "Submitting...",
       "back": "Back"
     }
   },
     "stewardPortal": {
     "sidebar": {
-      "stewardConsole": "Steward Console",
+      "stewardConsole": "Supervisor Console",
       "comingSoon": "Coming Soon",
       "locked": "Locked",
       "items": {
@@ -1505,14 +1517,14 @@
   },
   "stewardSubmitted": {
     "eyebrow": "Application Submitted",
-    "heading": "Your Steward application has been submitted.",
+    "heading": "Your Supervisor application has been submitted.",
     "subheading": "Your application is now pending Admin review. You can continue managing your profile and KYC while your application is under review.",
     "cardLabel": "Application submitted",
     "cardStatus": "Pending Admin Review",
     "whatNextTitle": "What happens next?",
-    "whatNextBody": "Your Steward application will be reviewed by Admin. Steward operations remain unavailable until both Admin approval and KYC are complete.",
+    "whatNextBody": "Your Supervisor application will be reviewed by Admin. Supervisor operations remain unavailable until both Admin approval and KYC are complete.",
     "goToProfile": "Go to Profile",
-    "backToKrishi": "Back to Krishi"
+    "backToKrishi": "Back to Hadiana"
   },
   "adminLogin": {
     "eyebrow": "Administrator Access",
@@ -1529,10 +1541,10 @@
   "farmerActivate": {
     "codeLabel": "6-digit verification code",
     "eyebrow": "Farmer Account Activation",
-    "heading": "Set up your Krishi account.",
-    "subheading": "Your steward has created a Krishi account for you. Set your password to activate it.",
+    "heading": "Set up your Hadiana account.",
+    "subheading": "Your supervisor has created a Hadiana account for you. Set your password to activate it.",
     "invitedBy": "Invited by",
-    "stewardName": "Rahman Agro Stewardship",
+    "stewardName": "Rahman Agro",
     "phoneLabel": "Phone Number",
     "fullNameLabel": "Full Name",
     "fullNamePlaceholder": "Enter your full name",
@@ -1549,7 +1561,7 @@
     "portal": {
       "header": {
         "badge": "Portal",
-        "backToKrishi": "Back to Krishi"
+        "backToKrishi": "Back to Hadiana"
       },
       "sidebar": {
         "yourAccount": "Your Account",
@@ -1572,10 +1584,10 @@
       "profile": {
         "heading": "Profile & Account",
         "kycEyebrow": "Investor Account",
-        "kycHeading": "Complete your KYC to unlock Krishi.",
+        "kycHeading": "Complete your KYC to unlock Hadiana.",
         "kycHeadingVerified": "Your identity is verified.",
         "kycParagraph": "Your account is ready. Complete your identity verification to access the rest of the platform.",
-        "kycParagraphVerified": "You have full access to Krishi. Your documents were reviewed and approved.",
+        "kycParagraphVerified": "You have full access to Hadiana. Your documents were reviewed and approved.",
         "kycStatusPrefix": "KYC Status:",
         "kycStatusNotStarted": "Not Started",
         "kycStatusPending": "Under Review",
@@ -1637,7 +1649,7 @@
         "title": "Resources",
         "links": {
           "howItWorks": "How It Works",
-          "stewardVetting": "Steward Vetting",
+          "stewardVetting": "Supervisor Vetting",
           "veterinary": "Veterinary Security",
           "faq": "FAQ Support"
         }
@@ -1645,7 +1657,7 @@
       "company": {
         "title": "Company",
         "links": {
-          "about": "About Krishi",
+          "about": "About Hadiana",
           "legal": "Legal & Licensing",
           "press": "Press Editorial",
           "contact": "Contact & Careers"
@@ -1653,16 +1665,16 @@
       }
     },
     "bottom": {
-      "copyright": "© 2026 Krishi Platform Limited. All rights reserved.",
+      "copyright": "© {year} Green Aro Bangladesh Ltd, T/A Hadiana.com. All rights reserved.",
       "privacy": "Privacy Policy",
-      "terms": "Terms of Investment",
+      "terms": "Terms and Conditions",
       "madeIn": "Made with Care in Bangladesh"
     }
   },
   "app": {
     "monthlyPay": {
       "title": "Your monthly pay",
-      "hint": "Krishi pays you every month for this batch, from the farmer being assigned until it is settled. At settlement it is taken from your 5% profit share; if the share is smaller, you keep the monthly pay.",
+      "hint": "Hadiana pays you every month for this batch, from the farmer being assigned until it is settled. At settlement it is taken from your 5% profit share; if the share is smaller, you keep the monthly pay.",
       "noRate": "No monthly pay is set for this batch yet.",
       "rate": "Monthly pay",
       "perMonth": "{amount} / month",
@@ -1686,14 +1698,14 @@
     },
     "farmerBatches": {
       "title": "Batches",
-      "subtitle": "Every batch your steward has assigned to you, running and finished.",
+      "subtitle": "Every batch your supervisor has assigned to you, running and finished.",
       "running": "Running",
       "finished": "Finished",
       "all": "All",
       "emptyRunning": "No running batches",
       "emptyFinished": "No finished batches yet",
       "emptyAll": "No batches yet",
-      "emptyHint": "When your steward assigns a livestock batch to you, it will appear here.",
+      "emptyHint": "When your supervisor assigns a livestock batch to you, it will appear here.",
       "animals": "{count, plural, one {# animal} other {# animals}}",
       "units": "{count, plural, one {# unit} other {# units}}"
     },
@@ -1703,14 +1715,14 @@
       "sum_profit": "Profit earned",
       "sum_profitHint": "Payouts minus the capital of {count, plural, =0 {settled batches} one {# settled batch} other {# settled batches}}",
       "title": "Transactions",
-      "subtitle_investor": "Every payment you made to Krishi and every taka Krishi paid back or credited to you.",
-      "subtitle_farmer": "Funds Krishi released to you, sale money you sent, profit shares and withdrawals.",
+      "subtitle_investor": "Every payment you made to Hadiana and every taka Hadiana paid back or credited to you.",
+      "subtitle_farmer": "Funds Hadiana released to you, sale money you sent, profit shares and withdrawals.",
       "subtitle_steward": "Monthly pay and profit shares credited to your wallet, adjustments and withdrawals.",
-      "subtitle_platform": "Money into and out of Krishi across the platform, plus wallet credits.",
+      "subtitle_platform": "Money into and out of Hadiana across the platform, plus wallet credits.",
       "kind": {
         "monthly_pay": "Monthly pay",
-        "platform_loss": "Krishi loss",
-        "deposit": "Payment to Krishi",
+        "platform_loss": "Hadiana loss",
+        "deposit": "Payment to Hadiana",
         "refund": "Refund",
         "fund_release": "Funds released",
         "remittance": "Sale money sent",
@@ -1718,11 +1730,11 @@
         "share": "Profit share",
         "adjustment": "Adjustment",
         "withdrawal": "Withdrawal",
-        "platform_share": "Krishi's share"
+        "platform_share": "Hadiana's share"
       },
       "kindPlatform": {
-        "monthly_pay": "Monthly pay to steward",
-        "platform_loss": "Loss on steward monthly pay",
+        "monthly_pay": "Monthly pay to supervisor",
+        "platform_loss": "Loss on supervisor monthly pay",
         "deposit": "Investor payment",
         "refund": "Refund to investor",
         "fund_release": "Funds credited to farmer",
@@ -1731,7 +1743,7 @@
         "share": "Share credited",
         "adjustment": "Wallet adjustment",
         "withdrawal": "Withdrawal paid",
-        "platform_share": "Krishi's 5% share"
+        "platform_share": "Hadiana's 5% share"
       },
       "status": {
         "pending": "Pending",
@@ -1760,15 +1772,15 @@
       "colStatus": "Status",
       "colAmount": "Amount",
       "batch": "Batch {reference}",
-      "internal": "Wallet credit inside Krishi (no cash moved)",
+      "internal": "Wallet credit inside Hadiana (no cash moved)",
       "received": "Received / credited",
       "paid": "Paid / withdrawn",
       "moneyIn": "Money in",
       "moneyOut": "Money out",
-      "held": "Net held by Krishi",
-      "revenue": "Krishi revenue",
+      "held": "Net held by Hadiana",
+      "revenue": "Hadiana revenue",
       "pendingCount": "{count, plural, =0 {Nothing pending} one {# pending} other {# pending}}",
-      "sum_deposit": "Paid to Krishi",
+      "sum_deposit": "Paid to Hadiana",
       "sum_payout": "Payouts received",
       "sum_refund": "Refunded",
       "sum_withdrawal": "Withdrawn",
@@ -1782,11 +1794,11 @@
       "count": "{count, plural, one {# transaction} other {# transactions}}"
     },
     "investorDash": {
-      "checkingTitle": "Krishi is checking your payment for {plan}",
+      "checkingTitle": "Hadiana is checking your payment for {plan}",
       "checkingBody": "{reference} · Your batch starts once the payment is confirmed.",
       "checkingCta": "View status",
-      "waitingTitle": "{count, plural, one {# interest is} other {# interests are}} waiting for a steward",
-      "waitingBody": "You will be told as soon as the steward replies.",
+      "waitingTitle": "{count, plural, one {# interest is} other {# interests are}} waiting for a supervisor",
+      "waitingBody": "You will be told as soon as the supervisor replies.",
       "waitingCta": "View interests",
       "statWalletHint": "Available to withdraw",
       "stepOf": "Step {step} of {total}",
@@ -1797,9 +1809,9 @@
       "kycStartBody": "Submit your NID once so you can invest and withdraw.",
       "kycFixTitle": "Your KYC needs an update",
       "kycFixBody": "Please check your documents and submit them again.",
-      "kycFixBodyReason": "Krishi asked for a change: {reason}",
+      "kycFixBodyReason": "Hadiana asked for a change: {reason}",
       "kycWaitingTitle": "KYC under review",
-      "kycWaitingBody": "Krishi is checking your documents. We'll notify you when it's done.",
+      "kycWaitingBody": "Hadiana is checking your documents. We'll notify you when it's done.",
       "kycCta": "Go to KYC",
       "kycView": "View",
       "payTitle": "Ready to invest: {plan}",
@@ -1815,7 +1827,7 @@
       "batchesHint": "Batches being bought, raised or sold.",
       "viewAll": "View all",
       "invested": "Invested",
-      "steward": "Steward",
+      "steward": "Supervisor",
       "farmer": "Farmer",
       "notAssigned": "Not assigned yet",
       "started": "Started {date}",
@@ -1823,12 +1835,12 @@
       "empty": "No active batches yet.",
       "emptyHint": "Browse the plans and send an interest to start investing.",
       "emptyWaiting": "Your interest is being reviewed.",
-      "emptyWaitingHint": "{count, plural, one {# interest is} other {# interests are}} waiting for a steward. You'll be notified when you can pay.",
+      "emptyWaitingHint": "{count, plural, one {# interest is} other {# interests are}} waiting for a supervisor. You'll be notified when you can pay.",
       "activity": "Latest activity"
     },
     "totalLoss": {
       "heading": "Close as a total loss",
-      "intro": "{count, plural, one {The only animal} other {All # animals}} in this batch died, so there is nothing to sell. Close the batch and Krishi settles it: the investor gets back the money that wasn't spent, and nobody gets a profit share.",
+      "intro": "{count, plural, one {The only animal} other {All # animals}} in this batch died, so there is nothing to sell. Close the batch and Hadiana settles it: the investor gets back the money that wasn't spent, and nobody gets a profit share.",
       "invested": "Invested",
       "returned": "Investor gets back",
       "loss": "Loss",
@@ -1836,9 +1848,9 @@
       "notePlaceholder": "e.g. Both animals died of FMD in November; vet certificates attached to the death records.",
       "submit": "Close as total loss",
       "confirmTitle": "Close this batch as a total loss?",
-      "confirmMessage": "Krishi will check it and settle. The investor gets back {amount}. The farmer and you get no share.",
+      "confirmMessage": "Hadiana will check it and settle. The investor gets back {amount}. The farmer and you get no share.",
       "failed": "Could not close the batch",
-      "sentBack": "Krishi sent the last closing back: {reason}",
+      "sentBack": "Hadiana sent the last closing back: {reason}",
       "blocker": {
         "death_pending": "Review the reported deaths above first.",
         "fund_requests": "Answer the pending fund requests first.",
@@ -1851,8 +1863,8 @@
     "timeline": {
       "settlement_recalculated": {"title": "Settlement corrected: profit of {net}", "body": "Corrected: only approved expenses count as spent. The farmer kept {returned} of unspent fund money, which was taken from the farmer's share. Investor payout: {amount}."},
       "settlement_corrected_request": {"title": "Settlement corrected: loss of {net}", "body": "Corrected: a {purchase} animal-purchase fund request made after the purchase was not counted as spent in the first calculation. Investor payout: {amount}."},
-      "total_loss_requested": {"title": "Closing as a total loss", "body": "All {count, plural, one {# animal} other {# animals}} died. Waiting for Krishi to settle."},
-      "total_loss_rejected": {"title": "Total loss not accepted", "body": "Krishi sent the total-loss closing back. Reason: {reason}"},
+      "total_loss_requested": {"title": "Closing as a total loss", "body": "All {count, plural, one {# animal} other {# animals}} died. Waiting for Hadiana to settle."},
+      "total_loss_rejected": {"title": "Total loss not accepted", "body": "Hadiana sent the total-loss closing back. Reason: {reason}"},
       "settled_total_loss": {"title": "Closed as a total loss", "body": "All animals died. The investor gets back the unspent capital: {amount}."},
       "death_reported": {"title": "Death reported: animal {tag}", "body": ""},
       "death_rejected": {"title": "Death report not accepted: animal {tag}", "body": "Reason: {reason}"},
@@ -1883,36 +1895,36 @@
       },
       "sale_recorded": {
         "title": "Sold {count, plural, one {# animal} other {# animals}}",
-        "body": "Sold {count, plural, one {# animal} other {# animals}} for {amount}. Waiting for steward confirmation."
+        "body": "Sold {count, plural, one {# animal} other {# animals}} for {amount}. Waiting for supervisor confirmation."
       },
       "sale_confirmed": {
-        "title": "Sale confirmed by steward",
-        "body": "Sale of {amount} confirmed. The farmer can now send the money to Krishi."
+        "title": "Sale confirmed by supervisor",
+        "body": "Sale of {amount} confirmed. The farmer can now send the money to Hadiana."
       },
       "sale_rejected": {
         "title": "Sale not confirmed",
-        "body": "The steward did not confirm the sale. Reason: {reason}"
+        "body": "The supervisor did not confirm the sale. Reason: {reason}"
       },
       "remitted": {
-        "title": "Sale money sent to Krishi",
-        "body": "Sent {amount} to Krishi. Waiting for admin confirmation.",
-        "bodyTxn": "Sent {amount} to Krishi (Txn {txn}). Waiting for admin confirmation."
+        "title": "Sale money sent to Hadiana",
+        "body": "Sent {amount} to Hadiana. Waiting for admin confirmation.",
+        "bodyTxn": "Sent {amount} to Hadiana (Txn {txn}). Waiting for admin confirmation."
       },
       "remit_rejected": {
         "title": "Sale payment not received",
-        "body": "Krishi could not confirm the payment. Reason: {reason}"
+        "body": "Hadiana could not confirm the payment. Reason: {reason}"
       },
       "settled_profit": {
         "title": "Settled with a profit of {net}",
-        "body": "Krishi received the sale money. Investor payout: {amount}."
+        "body": "Hadiana received the sale money. Investor payout: {amount}."
       },
       "settled_loss": {
         "title": "Settled with a loss of {net}",
-        "body": "Krishi received the sale money. Investor payout: {amount}."
+        "body": "Hadiana received the sale money. Investor payout: {amount}."
       },
       "settled_even": {
         "title": "Settled at break-even",
-        "body": "Krishi received the sale money. Investor payout: {amount}."
+        "body": "Hadiana received the sale money. Investor payout: {amount}."
       },
       "settlement_corrected": {
         "title": "Settlement corrected: loss of {net}",
@@ -1925,19 +1937,19 @@
     },
     "stewardPlans": {
       "title": "My plans",
-      "subtitle": "Plans Krishi has added you to, with how many units you offer and how many are funded.",
+      "subtitle": "Plans Hadiana has added you to, with how many units you offer and how many are funded.",
       "livePlans": "Live plans",
       "unitsOffered": "Units offered",
       "unitsFunded": "Units funded",
       "openInterests": "Interests to review",
       "empty": "You haven't been added to any plan yet.",
-      "emptyHint": "When Krishi adds you to a plan, it appears here and you get a notification.",
+      "emptyHint": "When Hadiana adds you to a plan, it appears here and you get a notification.",
       "months": "{count, plural, one {# month} other {# months}}",
       "unitPrice": "Unit price",
       "estReturn": "Est. return",
       "left": "Units left",
       "funded": "{funded} of {offered} units funded",
-      "pendingNote": "Waiting for Krishi's approval. Investors can't see it yet.",
+      "pendingNote": "Waiting for Hadiana's approval. Investors can't see it yet.",
       "rejectedNote": "Not approved: {reason}",
       "interestsLink": "{count, plural, =0 {No interests to review} one {# interest to review} other {# interests to review}}",
       "batchesLink": "{count, plural, =0 {No active batches} one {# active batch} other {# active batches}}",
@@ -1951,26 +1963,26 @@
       "rejected": "Not approved"
     },
     "farmerSales": {
-      "allDied": "All animals in this batch died. Your steward will close it.",
+      "allDied": "All animals in this batch died. Your supervisor will close it.",
       "totalLoss": "Total loss",
       "title": "Sales",
-      "subtitle": "Record a sale when your animals are sold, then send the money to Krishi. Your profit share is added to your wallet when the batch is settled.",
+      "subtitle": "Record a sale when your animals are sold, then send the money to Hadiana. Your profit share is added to your wallet when the batch is settled.",
       "totalSold": "Total sold",
       "toSend": "Money to send",
       "yourShare": "Your profit share",
       "empty": "No sales yet.",
       "emptyHint": "Once a batch reaches Growing & Care you can record its sale here.",
-      "sendHeading": "Send money to Krishi",
-      "sendHint": "Your steward confirmed these sales. Send the full sale money and submit the transfer details.",
+      "sendHeading": "Send money to Hadiana",
+      "sendHint": "Your supervisor confirmed these sales. Send the full sale money and submit the transfer details.",
       "readyHeading": "Ready to sell",
       "readyHint": "Batches you are raising. Record the sale after the animals are sold.",
       "waitingHeading": "Waiting",
-      "waitingHint": "Waiting for your steward to confirm the sale, or for Krishi to confirm your payment.",
+      "waitingHint": "Waiting for your supervisor to confirm the sale, or for Hadiana to confirm your payment.",
       "settledHeading": "Settled",
       "soldOn": "sold {date}",
       "soldFor": "Sold for {amount}",
       "notConfirmed": "Payment not confirmed: {reason}",
-      "sentBack": "Sent back by steward: {reason}",
+      "sentBack": "Sent back by supervisor: {reason}",
       "animalsActive": "{count, plural, one {# animal} other {# animals}} to sell",
       "units": "{count, plural, one {# unit} other {# units}}",
       "yourShareLabel": "Your share",
@@ -1985,7 +1997,7 @@
       "sandbox": "Test mode: no real money is charged",
       "failed": "Could not start the payment",
       "success": "Payment received. Your investment {reference} has started.",
-      "review": "Payment received. Krishi is checking it before your investment starts; you'll get a notification.",
+      "review": "Payment received. Hadiana is checking it before your investment starts; you'll get a notification.",
       "failedReturn": "The online payment did not go through. No money was taken.",
       "cancelled": "You cancelled the online payment."
     },
@@ -1996,14 +2008,14 @@
       "investmentTitle": "Investment Statement",
       "walletTitle": "Wallet Statement",
       "investor": "Investor",
-      "steward": "Steward",
+      "steward": "Supervisor",
       "farmer": "Farmer",
       "unassigned": "Not assigned",
       "stage": "Stage",
       "started": "Started",
       "generated": "Generated",
-      "footer": "Krishi · {reference} · This statement is generated from Krishi's records.",
-      "walletFooter": "Krishi · This statement is generated from Krishi's records.",
+      "footer": "Hadiana · {reference} · This statement is generated from Hadiana's records.",
+      "walletFooter": "Hadiana · This statement is generated from Hadiana's records.",
       "page": "Page {n} of {total}",
       "summary": "Summary",
       "plan": "Plan",
@@ -2036,8 +2048,8 @@
       "totalReturn": "Total returned",
       "netResult": "Profit / loss",
       "farmerShare": "Farmer share",
-      "stewardShare": "Steward share",
-      "platformShare": "Krishi share",
+      "stewardShare": "Supervisor share",
+      "platformShare": "Hadiana share",
       "settledOn": "Settled on",
       "investorPayout": "Investor payout",
       "animals": "Animals",
@@ -2073,7 +2085,7 @@
       "roles": {
         "investor": "Investor",
         "farmer": "Farmer",
-        "steward": "Steward"
+        "steward": "Supervisor"
       },
       "balances": "Balances"
     },
@@ -2104,12 +2116,12 @@
       },
       "comment": "Comment (optional)",
       "commentPlaceholder": "What went well? What could be better?",
-      "publicNote": "Shown on the steward's public page with your first name and last initial.",
+      "publicNote": "Shown on the supervisor's public page with your first name and last initial.",
       "submit": "Submit review",
       "update": "Update review",
       "edit": "Edit",
       "failed": "Could not save your review",
-      "hiddenNote": "Hidden by Krishi",
+      "hiddenNote": "Hidden by Hadiana",
       "average": "Average rating",
       "avgLabel": "{avg} out of 5",
       "count": "{count, plural, one {# review} other {# reviews}}",
@@ -2119,15 +2131,15 @@
     "animals": {
       "reportDeath": "Report death",
       "deathGuideTitle": "If an animal dies",
-      "deathGuide": ["Don't move, sell or bury the body before taking photos.", "Take a clear photo of the body that shows the ear tag.", "Call your steward or a vet. If a vet examines it, photograph the certificate.", "Report it here the same day. Your steward checks it and confirms.", "If it may be a disease, keep the other animals away and follow the vet's advice on burial."],
-      "reportWarning": "Your steward reviews the report. Until then the animal shows as \"Death reported\" and the batch can't be sold.",
+      "deathGuide": ["Don't move, sell or bury the body before taking photos.", "Take a clear photo of the body that shows the ear tag.", "Call your supervisor or a vet. If a vet examines it, photograph the certificate.", "Report it here the same day. Your supervisor checks it and confirms.", "If it may be a disease, keep the other animals away and follow the vet's advice on burial."],
+      "reportWarning": "Your supervisor reviews the report. Until then the animal shows as \"Death reported\" and the batch can't be sold.",
       "stewardDeathWarning": "This marks the animal as dead straight away and tells the investor and farmer. It can't be undone.",
       "cause": "Cause of death",
       "causes": {"disease": "Disease", "accident": "Accident or injury", "calving": "Calving / birth", "unknown": "Unknown", "other": "Other"},
       "deathPhoto": "Photo of the animal",
       "vetDocument": "Vet certificate photo (optional)",
       "vetCertificate": "Vet certificate",
-      "reviewPending": "Waiting for steward",
+      "reviewPending": "Waiting for supervisor",
       "reviewRejected": "Not accepted: {reason}",
       "pendingDeaths": "{count, plural, one {# death report to review} other {# death reports to review}}",
       "pendingDeathsHint": "Check the photos, call the farmer or visit before confirming. Confirming marks the animal dead and tells the investor.",
@@ -2159,7 +2171,7 @@
       "photoOptional": "Photo (optional)",
       "saveRecord": "Save record",
       "confirmDeath": "Record death",
-      "deathWarning": "This marks the animal as dead. The investor and steward are told. It can't be undone.",
+      "deathWarning": "This marks the animal as dead. The investor and supervisor are told. It can't be undone.",
       "saveFailed": "Could not save",
       "editDetails": "Edit details",
       "earTag": "Ear tag",
@@ -2199,8 +2211,8 @@
       },
       "by": {
         "farmer": "By farmer",
-        "steward": "By steward",
-        "admin": "By Krishi",
+        "steward": "By supervisor",
+        "admin": "By Hadiana",
         "system": "System"
       }
     },
@@ -2249,27 +2261,27 @@
       "payment_refunded": {"title": "Refunded: {amount}", "body": "Your online payment for {reference} was refunded."},
       "settlement_recalculated_payout": {"title": "Settlement corrected: {plan}", "body": "{reference} was recalculated: only approved expenses count as spent. Your payout is now {amount}; your wallet was adjusted."},
       "settlement_recalculated_share": {"title": "Settlement corrected: {plan}", "body": "{reference} was recalculated: only approved expenses count as spent. Your share is now {amount}; your wallet was adjusted."},
-      "total_loss_return_funds": {"title": "Send back unspent fund money: {plan}", "body": "Every animal in {reference} died. Send the {amount} you received but didn't spend to Krishi."},
+      "total_loss_return_funds": {"title": "Send back unspent fund money: {plan}", "body": "Every animal in {reference} died. Send the {amount} you received but didn't spend to Hadiana."},
       "settlement_correction_reversed": {"title": "Settlement restored: {plan}", "body": "{reference}: the earlier correction was reversed. Your payout is back to {amount}; your wallet was adjusted."},
       "settlement_corrected_request_payout": {"title": "Settlement corrected: {plan}", "body": "{reference} was recalculated: an animal-purchase request was missed the first time. Your payout is now {amount}; your wallet was adjusted."},
       "admin_kyc_submitted": {"title": "New KYC to review", "body": "{name} submitted their NID for verification."},
       "admin_deposit_submitted": {"title": "New deposit {reference}", "body": "{name} sent {amount}. Check the proof and approve it."},
       "admin_payment_review": {"title": "Online payment needs review", "body": "{amount} paid ({reference}). {reason}"},
-      "admin_steward_applied": {"title": "New steward application", "body": "{name} applied to become a steward."},
+      "admin_steward_applied": {"title": "New supervisor application", "body": "{name} applied to become a supervisor."},
       "admin_remittance_submitted": {"title": "Sale money sent: {reference}", "body": "{name} reports sending {amount}. Confirm the payment and settle."},
       "admin_total_loss": {"title": "Total loss to settle: {reference}", "body": "{name} closed {plan} because every animal died. Review and settle it."},
       "admin_withdrawal_requested": {"title": "Withdrawal request", "body": "{name} asked to withdraw {amount}."},
-      "total_loss_requested": {"title": "{plan}: closed as a total loss", "body": "Every animal in {reference} died. Krishi will settle the batch."},
+      "total_loss_requested": {"title": "{plan}: closed as a total loss", "body": "Every animal in {reference} died. Hadiana will settle the batch."},
       "total_loss_rejected": {"title": "Total loss not accepted: {plan}", "body": "{reason}"},
       "animal_death_reported": {"title": "Animal {name} reported dead", "body": "{plan} ({reference}): check the report and confirm it."},
       "animal_death_rejected": {"title": "Death report for {name} not accepted", "body": "{reason}"},
       "settlement_corrected_payout": {"title": "Settlement corrected: {plan}", "body": "{reference} was recalculated as a loss (the animal purchase was missed the first time). Your payout is now {amount}; your wallet was adjusted."},
       "settlement_corrected_share": {"title": "Settlement corrected: {plan}", "body": "{reference} was recalculated as a loss, so there is no profit share. {amount} was taken back from your wallet."},
       "offering_assigned": {"title": "You were added to {plan}", "body": "You can take {title} units. The plan is open to investors now."},
-      "offering_assigned_pending": {"title": "You were added to {plan}", "body": "{title} units, waiting for Krishi's approval before investors can see it."},
+      "offering_assigned_pending": {"title": "You were added to {plan}", "body": "{title} units, waiting for Hadiana's approval before investors can see it."},
       "offering_approved": {"title": "{plan} is live", "body": "Your {title} units are now open to investors."},
       "offering_paused": {"title": "{plan} is paused", "body": "Investors can't send new interests for now."},
-      "offering_closed": {"title": "{plan} is closed", "body": "Your offering on this plan was closed by Krishi."},
+      "offering_closed": {"title": "{plan} is closed", "body": "Your offering on this plan was closed by Hadiana."},
       "offering_rejected": {"title": "{plan} was not approved", "body": "{reason}"},
       "offering_units": {"title": "Units changed on {plan}", "body": "You now offer {title} units."},
       "animal_died": {"title": "Animal {name} died", "body": "{plan} ({reference}): {reason}"},
@@ -2340,11 +2352,11 @@
       },
       "sale_confirmed": {
         "title": "Sale confirmed — send the money",
-        "body": "Send {amount} to Krishi and submit the transfer details."
+        "body": "Send {amount} to Hadiana and submit the transfer details."
       },
       "sale_confirmed_investor": {
         "title": "Your animals were sold",
-        "body": "{plan} sold for {amount}. Settlement follows once Krishi receives the money."
+        "body": "{plan} sold for {amount}. Settlement follows once Hadiana receives the money."
       },
       "sale_rejected": {
         "title": "Sale sent back",
@@ -2379,17 +2391,17 @@
         "body": "{reason} Please resubmit."
       },
       "steward_approved": {
-        "title": "Steward account approved",
+        "title": "Supervisor account approved",
         "body": "You can now manage interests, farmers and batches."
       },
       "steward_rejected": {
-        "title": "Steward application not approved",
+        "title": "Supervisor application not approved",
         "body": "{reason}"
       }
     },
     "wallet": {
       "payoutNeededTitle": "Add a payout account first",
-      "payoutNeededBody": "Tell Krishi where to send your money (bKash, Nagad, Rocket or a bank account). Then you can withdraw.",
+      "payoutNeededBody": "Tell Hadiana where to send your money (bKash, Nagad, Rocket or a bank account). Then you can withdraw.",
       "minimumNotReachedTitle": "Not enough to withdraw yet",
       "minimumNotReachedBody": "The minimum withdrawal is {min}. Your balance is {balance}.",
       "payoutUpdated": "Last changed {date}",
@@ -2403,14 +2415,14 @@
       "heldForSale": "{amount} more is held for a sale waiting to be settled",
       "withdraw": "Withdraw",
       "withdrawTitle": "Withdraw money",
-      "withdrawSubtitle": "Krishi will send it to {destination}, usually within 2 working days.",
+      "withdrawSubtitle": "Hadiana will send it to {destination}, usually within 2 working days.",
       "amount": "Amount (BDT)",
       "withdrawAll": "All ({amount})",
       "limits": "Minimum {min}, up to {max}. No fee.",
       "requestWithdrawal": "Request withdrawal",
       "requesting": "Requesting...",
       "withdrawFailed": "Could not request the withdrawal",
-      "noPayout": "Add the bank or mobile wallet account where Krishi should send your money.",
+      "noPayout": "Add the bank or mobile wallet account where Hadiana should send your money.",
       "noPayoutShort": "No payout account yet.",
       "addPayout": "Add payout account",
       "payoutAccount": "Payout account",
@@ -2445,12 +2457,12 @@
       }
     },
     "saleForm": {
-      "deadNotSellable": "Animals that died, or whose death is waiting for the steward, can't be sold.",
+      "deadNotSellable": "Animals that died, or whose death is waiting for the supervisor, can't be sold.",
       "noLiveAnimals": "There are no live animals left in this batch to sell.",
-      "waitDeathReview": "Wait for your steward to review the reported death before recording the sale.",
+      "waitDeathReview": "Wait for your supervisor to review the reported death before recording the sale.",
       "whichAnimals": "Animals sold ({count})",
       "title": "Record the sale",
-      "subtitle": "Enter what the animals sold for. Your steward confirms it, then you send the money to Krishi.",
+      "subtitle": "Enter what the animals sold for. Your supervisor confirms it, then you send the money to Hadiana.",
       "animals": "Animals sold",
       "amount": "Sale price (BDT)",
       "date": "Sale date",
@@ -2464,15 +2476,15 @@
       "failed": "Could not record the sale"
     },
     "remitForm": {
-      "title": "Send sale money to Krishi",
-      "subtitle": "Send {amount} to one of Krishi's accounts below, then enter the transfer details.",
+      "title": "Send sale money to Hadiana",
+      "subtitle": "Send {amount} to one of Hadiana's accounts below, then enter the transfer details.",
       "method": "How did you send it?",
       "methodMfs": "Mobile wallet (bKash / Nagad / Rocket)",
       "methodBank": "Bank transfer",
-      "methodCash": "Cash handed to Krishi",
-      "cashHint": "Only choose this if you handed the cash to a Krishi officer. Add their name in the note.",
+      "methodCash": "Cash handed to Hadiana",
+      "cashHint": "Only choose this if you handed the cash to a Hadiana officer. Add their name in the note.",
       "sendTo": "Send to",
-      "noAccounts": "Krishi's account details are not set up yet. Ask your steward where to send the money.",
+      "noAccounts": "Hadiana's account details are not set up yet. Ask your supervisor where to send the money.",
       "txnId": "Transaction ID",
       "sender": "Sent from",
       "senderMfsPlaceholder": "Your wallet number",
@@ -2488,7 +2500,7 @@
       "fundsReturned": "Unspent fund money to return",
       "fundsFromWallet": "Taken from the farmer's wallet at settlement",
       "totalLossHeading": "Total loss",
-      "totalLossChecking": "Krishi review",
+      "totalLossChecking": "Hadiana review",
       "closedOn": "Closed on",
       "heading": "Sale",
       "saleAmount": "Sold for",
@@ -2498,7 +2510,7 @@
       "buyerPhone": "Buyer phone",
       "photo": "Photo",
       "view": "View",
-      "remittance": "Payment to Krishi",
+      "remittance": "Payment to Hadiana",
       "method": "Method",
       "method_bank": "Bank transfer",
       "method_mfs": "Mobile wallet",
@@ -2506,17 +2518,17 @@
       "txnId": "Transaction ID",
       "sender": "Sent from",
       "proof": "Proof",
-      "sendMoney": "Send {amount} to Krishi",
+      "sendMoney": "Send {amount} to Hadiana",
       "rejectPlaceholder": "Why is this sale not correct? The farmer will see this.",
       "rejectSale": "Send back to farmer",
       "confirmSale": "Confirm sale",
       "confirmTitle": "Confirm this sale?",
-      "confirmMessage": "You confirm the animals were sold for {amount}. The farmer will then send the money to Krishi.",
+      "confirmMessage": "You confirm the animals were sold for {amount}. The farmer will then send the money to Hadiana.",
       "actionFailed": "Could not update the sale",
       "settlementHeading": "Settlement"
     },
     "saleStatus": {
-      "pending_review": "Steward review",
+      "pending_review": "Supervisor review",
       "rejected": "Sent back",
       "awaiting_remittance": "Send money",
       "remittance_submitted": "Payment check",
@@ -2524,23 +2536,23 @@
     },
     "saleNotice": {
       "includesReturn": "This includes {amount} of fund money that was released but not spent.",
-      "fromWallet": "{amount} of unspent fund money still in the farmer's wallet is held there and taken out when Krishi settles, so it isn't sent.",
-      "totalLossFarmerReturn": "Every animal died. Send the {amount} of fund money you received but didn't spend to Krishi, then Krishi settles the batch.",
-      "totalLossAwaitingReturn": "Every animal died. Waiting for the farmer to send back {amount} of unspent fund money before Krishi settles.",
-      "totalLossPending": "Every animal in this batch died. The steward closed it as a total loss and Krishi is checking before settling.",
-      "totalLossAdmin": "The steward reports every animal died. Check the death records, then settle: the investor gets back the unspent capital.",
-      "totalLossRejected": "Krishi sent the total-loss closing back:",
+      "fromWallet": "{amount} of unspent fund money still in the farmer's wallet is held there and taken out when Hadiana settles, so it isn't sent.",
+      "totalLossFarmerReturn": "Every animal died. Send the {amount} of fund money you received but didn't spend to Hadiana, then Hadiana settles the batch.",
+      "totalLossAwaitingReturn": "Every animal died. Waiting for the farmer to send back {amount} of unspent fund money before Hadiana settles.",
+      "totalLossPending": "Every animal in this batch died. The supervisor closed it as a total loss and Hadiana is checking before settling.",
+      "totalLossAdmin": "The supervisor reports every animal died. Check the death records, then settle: the investor gets back the unspent capital.",
+      "totalLossRejected": "Hadiana sent the total-loss closing back:",
       "totalLossSettled": "Closed as a total loss. The investor got back the unspent capital; there were no profit shares.",
-      "pendingReview": "The sale is recorded and waiting for the steward to confirm it.",
+      "pendingReview": "The sale is recorded and waiting for the supervisor to confirm it.",
       "stewardReview": "Check the price and details with the farmer, then confirm the sale or send it back.",
-      "rejected": "The steward sent this sale back.",
+      "rejected": "The supervisor sent this sale back.",
       "rejectedFarmer": "Fix the details and record the sale again.",
-      "remitRejected": "Krishi could not confirm your payment:",
-      "farmerRemit": "Your steward confirmed the sale. Send the full sale money to Krishi and submit the transfer details.",
-      "awaitingRemittance": "Sale confirmed. Waiting for the farmer to send the money to Krishi.",
-      "remittanceSubmitted": "The farmer sent the money. Krishi is checking the payment before settling.",
-      "adminReview": "Check the payment against Krishi's account, then confirm and settle.",
-      "settled": "Krishi received the money and the batch is settled. Each share was added to the person's wallet."
+      "remitRejected": "Hadiana could not confirm your payment:",
+      "farmerRemit": "Your supervisor confirmed the sale. Send the full sale money to Hadiana and submit the transfer details.",
+      "awaitingRemittance": "Sale confirmed. Waiting for the farmer to send the money to Hadiana.",
+      "remittanceSubmitted": "The farmer sent the money. Hadiana is checking the payment before settling.",
+      "adminReview": "Check the payment against Hadiana's account, then confirm and settle.",
+      "settled": "Hadiana received the money and the batch is settled. Each share was added to the person's wallet."
     },
     "settlement": {
       "result": "Result",
@@ -2556,8 +2568,8 @@
       "distribution": "Who gets what",
       "investorPayout": "Investor",
       "farmerShare": "Farmer",
-      "stewardShare": "Steward",
-      "platformShare": "Krishi",
+      "stewardShare": "Supervisor",
+      "platformShare": "Hadiana",
       "investorHint": "Capital back + {pct}% of profit",
       "investorLossHint": "Everything returned; the loss is the investor's",
       "shareHint": "{pct}% of profit"
@@ -2580,7 +2592,7 @@
     },
     "stewardSales": {
       "title": "Sales",
-      "subtitle": "Confirm sales your farmers record, then follow the money until Krishi settles the batch.",
+      "subtitle": "Confirm sales your farmers record, then follow the money until Hadiana settles the batch.",
       "review": "To confirm",
       "progress": "In progress",
       "settled": "Settled",
@@ -2601,7 +2613,7 @@
       "account": "Account",
       "investorTitle": "Investor Portal",
       "investorSubtitle": "Your livestock investments",
-      "stewardTitle": "Steward Console",
+      "stewardTitle": "Supervisor Console",
       "stewardSubtitle": "Farmers, plans and approvals",
       "farmerTitle": "Farmer Console",
       "farmerSubtitle": "Your livestock batches",
@@ -2633,7 +2645,7 @@
       "pipeline": "Batches by stage",
       "pipelineHint": "{count, plural, one {# settled} other {# settled}} so far",
       "viewBatches": "View batches",
-      "eyebrow": "Steward Console",
+      "eyebrow": "Supervisor Console",
       "pendingInterests": "Interests to review",
       "pendingFunds": "Fund requests to review",
       "activeInvestments": "Investments",
@@ -2657,18 +2669,18 @@
       "todoNone": "Nothing is waiting on you right now.",
       "todoBuy": "Buy the animals for {plan} and confirm the purchase.",
       "todoBuyCta": "Record purchase",
-      "todoSend": "Send {amount} to Krishi for {plan}.",
+      "todoSend": "Send {amount} to Hadiana for {plan}.",
       "todoSendHint": "Sale money{returned, select, yes { plus unspent fund money} other {}}. Then enter the transaction ID.",
-      "todoSendAgain": "Krishi could not confirm your payment for {plan}: {reason}. Send it again.",
+      "todoSendAgain": "Hadiana could not confirm your payment for {plan}: {reason}. Send it again.",
       "todoSendCta": "Send money",
-      "todoSaleRejected": "Your steward did not accept the sale of {plan}: {reason}. Record the sale again.",
+      "todoSaleRejected": "Your supervisor did not accept the sale of {plan}: {reason}. Record the sale again.",
       "todoSaleCta": "Record sale",
-      "todoFunds": "{count, plural, one {# fund request is} other {# fund requests are}} waiting for your steward.",
+      "todoFunds": "{count, plural, one {# fund request is} other {# fund requests are}} waiting for your supervisor.",
       "todoFundsCta": "View requests",
       "running": "Running batches",
       "finished": "Finished batches",
       "stepOf": "Step {step} of {total}",
-      "waitingKrishi": "Krishi is checking your payment.",
+      "waitingKrishi": "Hadiana is checking your payment.",
       "eyebrow": "Farmer Console",
       "welcome": "Welcome, {name}",
       "subtitle": "Your livestock batches, funds and updates in one place.",
@@ -2678,11 +2690,11 @@
       "statApprovedFunds": "Funds approved",
       "statExpenses": "Expenses logged",
       "assignments": "Your assignments",
-      "assignmentsHint": "Batches your steward has assigned to you.",
+      "assignmentsHint": "Batches your supervisor has assigned to you.",
       "empty": "No assignments yet",
-      "emptyHint": "When your steward assigns a livestock batch to you, it will appear here.",
+      "emptyHint": "When your supervisor assigns a livestock batch to you, it will appear here.",
       "open": "Open batch",
-      "steward": "Steward",
+      "steward": "Supervisor",
       "animalBudget": "Animal budget",
       "careBudget": "Care budget",
       "started": "Assigned",
@@ -2707,7 +2719,7 @@
     },
     "farmerProfile": {
       "title": "Profile",
-      "subtitle": "Your account, your steward and the details on file.",
+      "subtitle": "Your account, your supervisor and the details on file.",
       "account": "Account",
       "fullName": "Full name",
       "phone": "Phone number",
@@ -2715,9 +2727,9 @@
       "notProvided": "Not provided",
       "memberSince": "Member since",
       "editAccount": "Edit account settings",
-      "steward": "Your steward",
-      "stewardHint": "Contact your steward for funds, help or questions.",
-      "noSteward": "No steward assigned.",
+      "steward": "Your supervisor",
+      "stewardHint": "Contact your supervisor for funds, help or questions.",
+      "noSteward": "No supervisor assigned.",
       "call": "Call",
       "kyc": "Identity details",
       "kycStatus": "Status",
@@ -2728,12 +2740,12 @@
     "farmerActions2": {
       "recordSale": "Record sale",
       "recordSaleAgain": "Record sale again",
-      "recordSaleHint": "Sold the animals? Record the price so your steward can confirm it.",
+      "recordSaleHint": "Sold the animals? Record the price so your supervisor can confirm it.",
       "confirmPurchase": "Confirm purchase",
       "confirmPurchaseHint": "Bought the animals? Record it to start the growing stage.",
       "postUpdate": "Post update",
       "postUpdateHint": "Share a health check, photo or note with the investor.",
-      "requestFundsHint": "Ask your steward for money for this batch.",
+      "requestFundsHint": "Ask your supervisor for money for this batch.",
       "logExpenseHint": "Record money you spent, with a receipt."
     },
     "purchaseForm": {
@@ -2755,7 +2767,7 @@
     },
     "updateForm": {
       "title": "Post an update",
-      "subtitle": "Updates appear on the investment timeline for your steward and the investor.",
+      "subtitle": "Updates appear on the investment timeline for your supervisor and the investor.",
       "type": "Update type",
       "types": {
         "health_check": "Health check",
@@ -2808,7 +2820,7 @@
     },
     "stewardAccount": {
       "title": "Profile",
-      "subtitle": "Your steward account and the details investors see.",
+      "subtitle": "Your supervisor account and the details investors see.",
       "account": "Account",
       "accountType": "Account type",
       "fullName": "Full name",
@@ -2816,13 +2828,13 @@
       "email": "Email address",
       "notProvided": "Not provided",
       "editAccount": "Edit account settings",
-      "details": "Steward details",
-      "type": "Steward type",
+      "details": "Supervisor details",
+      "type": "Supervisor type",
       "area": "Operating area",
       "categories": "Livestock categories",
       "experience": "Experience",
-      "noDetails": "You haven't added your steward details yet.",
-      "completeDetails": "Add steward details",
+      "noDetails": "You haven't added your supervisor details yet.",
+      "completeDetails": "Add supervisor details",
       "kyc": "Identity verification (KYC)",
       "kycStatus": "Status"
     },
@@ -2924,7 +2936,7 @@
     },
     "expressInterestForm": {
       "roleArticle": {
-        "steward": "a steward",
+        "steward": "a supervisor",
         "farmer": "a farmer",
         "admin": "an administrator"
       },
@@ -2945,7 +2957,7 @@
       "submittingAs": "Submitting as",
       "investor": "Investor",
       "ackReturns": "I understand that estimated livestock returns are not guaranteed.",
-      "ackContact": "I agree to be contacted by Krishi regarding this investment opportunity.",
+      "ackContact": "I agree to be contacted by Hadiana regarding this investment opportunity.",
       "riskDisclosure": "Risk Disclosure",
       "submitting": "Submitting…",
       "submit": "Submit Interest",
@@ -2963,12 +2975,12 @@
       "remaining": "Left to request",
       "noBatches": "You can request money once a batch is assigned to you.",
       "title": "My Fund Requests",
-      "subtitle": "Track funds you have requested from your steward.",
+      "subtitle": "Track funds you have requested from your supervisor.",
       "empty": "You haven't submitted any fund requests yet."
     },
     "farmerHome": {
       "title": "My Assignments",
-      "subtitle": "Livestock batches assigned to you by your steward.",
+      "subtitle": "Livestock batches assigned to you by your supervisor.",
       "empty": "You don't have any active assignments yet.",
       "units": "Units",
       "unitsCount": "{count, plural, one {# Unit} other {# Units}}",
@@ -2994,14 +3006,14 @@
       "passwordHelper": "Use at least 8 characters with at least one letter and one number.",
       "emailPlaceholder": "you@example.com",
       "phoneLabel": "Phone Number",
-      "farmerPhoneHelper": "Enter the phone number your steward registered for you.",
+      "farmerPhoneHelper": "Enter the phone number your supervisor registered for you.",
       "activatingFor": "Activating account for",
-      "goToStewardConsole": "Go to Steward Console"
+      "goToStewardConsole": "Go to Supervisor Console"
     },
     "fundRequest": {
       "failed": "Failed to submit",
       "title": "Request Funds",
-      "subtitle": "Ask your steward for funds to cover investment expenses.",
+      "subtitle": "Ask your supervisor for funds to cover investment expenses.",
       "purpose": "Purpose",
       "amount": "Amount (BDT)",
       "note": "Note (Optional)",
@@ -3097,7 +3109,7 @@
       "district": "District",
       "duration": "Duration",
       "months": "{count, plural, one {# month} other {# months}}",
-      "steward": "Steward",
+      "steward": "Supervisor",
       "farmer": "Farmer",
       "investor": "Investor",
       "investorPhone": "Investor Phone",
@@ -3107,7 +3119,7 @@
     "kycPage": {
       "title": "KYC Verification",
       "verifiedTitle": "Your identity is verified.",
-      "verifiedBody": "You have full access to Krishi. Your documents were reviewed and approved.",
+      "verifiedBody": "You have full access to Hadiana. Your documents were reviewed and approved.",
       "reviewTitle": "Under review",
       "reviewBody": "Your KYC submission is being reviewed by our team. You'll be able to access all features once your identity is verified.",
       "startTitle": "Complete your identity verification.",
@@ -3265,7 +3277,7 @@
     },
     "roles": {
       "investor": "Investor",
-      "steward": "Steward",
+      "steward": "Supervisor",
       "farmer": "Farmer",
       "admin": "Admin",
       "system": "System"
@@ -3323,11 +3335,11 @@
       "nidNumber": "NID Number",
       "presentAddress": "Present Address",
       "noKyc": "No KYC record for this farmer yet.",
-      "comingSoon": "Livestock assignment, updates, expense approvals, and sales coordination for this farmer will appear here as we build the stewardship workflow."
+      "comingSoon": "Livestock assignment, updates, expense approvals, and sales coordination for this farmer will appear here as we build the supervision workflow."
     },
     "stewardFarmers": {
       "title": "Farmers",
-      "subtitle": "Farmers assigned to your stewardship.",
+      "subtitle": "Farmers assigned to your supervision.",
       "addFarmer": "+ Add Farmer",
       "filter": {
         "all": "All",
@@ -3353,8 +3365,8 @@
     },
     "stewardHome": {
       "welcome": "Welcome, {name}",
-      "steward": "Steward",
-      "subtitle": "Your steward console. Manage farmers and coordinate livestock operations.",
+      "steward": "Supervisor",
+      "subtitle": "Your supervisor console. Manage farmers and coordinate livestock operations.",
       "totalFarmers": "Total Farmers",
       "pendingActivation": "Pending Activation",
       "quickAction": "Quick Action",
@@ -3381,28 +3393,28 @@
     },
     "stewardProfile": {
       "bangladesh": "Bangladesh",
-      "steward": "Steward",
-      "typeOrgLong": "Steward Organization",
-      "typeIndividualLong": "Individual Steward",
+      "steward": "Supervisor",
+      "typeOrgLong": "Supervisor Organization",
+      "typeIndividualLong": "Individual Supervisor",
       "defaultExperience": "Coordinates livestock care and investment operations in this region.",
       "noReviews": "No reviews yet",
       "exploreOpportunities": "Explore Investment Opportunities",
-      "backToStewards": "Back to Stewards",
-      "aboutEyebrow": "About the Steward",
+      "backToStewards": "Back to Supervisors",
+      "aboutEyebrow": "About the Supervisor",
       "aboutHeading": "Local knowledge. Responsible coordination.",
       "atAGlance": "At a Glance",
       "operatingArea": "Operating Area",
       "livestockFocus": "Livestock Focus",
-      "stewardType": "Steward Type",
+      "stewardType": "Supervisor Type",
       "typeOrg": "Organization",
       "typeIndividual": "Individual",
       "currentOpportunities": "Current Opportunities",
       "reviewsHeading": "Investor Reviews",
-      "reviewsSubtitle": "Hear from investors who have worked with this steward.",
+      "reviewsSubtitle": "Hear from investors who have worked with this supervisor.",
       "reviewsEmpty": "Reviews from investors will appear here once a plan completes.",
       "opportunitiesEyebrow": "Current Investment Opportunities",
       "plansBy": "Plans offered by {name}",
-      "plansSubtitle": "Explore livestock investment plans currently coordinated by this steward.",
+      "plansSubtitle": "Explore livestock investment plans currently coordinated by this supervisor.",
       "noOpportunities": "No active opportunities at the moment.",
       "noImage": "No image",
       "acceptingInvestors": "Accepting Investors",
@@ -3410,7 +3422,7 @@
       "estimatedRoi": "Estimated ROI",
       "perUnit": "Investment per Unit",
       "viewPlan": "View Plan",
-      "supportHeading": "How This Steward Supports the Journey",
+      "supportHeading": "How This Supervisor Supports the Journey",
       "support1Title": "Coordination",
       "support1Body": "Coordinates farmers and livestock activities.",
       "support2Title": "Monitoring",
@@ -3421,9 +3433,9 @@
       "support4Body": "Coordinates the livestock sale process.",
       "ctaEyebrow": "Ready to Begin?",
       "ctaHeading": "Explore the Investment Opportunities They Help Coordinate.",
-      "ctaBody": "Discover available livestock investment plans currently coordinated through Krishi.",
+      "ctaBody": "Discover available livestock investment plans currently coordinated through Hadiana.",
       "explorePlans": "Explore Investment Plans",
-      "otherStewards": "View Other Stewards"
+      "otherStewards": "View Other Supervisors"
     },
     "updates": {
       "superseded": "Replaced",
@@ -3454,9 +3466,9 @@
       "settings": "Account Settings",
       "dashboard": "Dashboard",
       "portal": "Portal",
-      "backToKrishi": "Back to Krishi",
-      "home": "Krishi — home",
-      "brand": "Krishi"
+      "backToKrishi": "Back to Hadiana",
+      "home": "Hadiana — home",
+      "brand": "Hadiana"
     }
   },
   "notFound": {

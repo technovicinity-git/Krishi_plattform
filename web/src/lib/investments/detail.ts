@@ -208,12 +208,12 @@ export async function getInvestmentDetail(
       offering:steward_plan_offerings!offering_id (
         id,
         users!steward_id!inner ( id, full_name ),
+        districts ( name_en, name_bn ),
         investment_plans!inner (
           name_en, name_bn, duration_months,
           estimated_roi_min, estimated_roi_max,
           unit_price, animal_allocation, care_allocation, image_path,
-          livestock_categories ( name_en, name_bn ),
-          districts ( name_en, name_bn )
+          livestock_categories ( name_en, name_bn )
         )
       )
       `,
@@ -229,6 +229,7 @@ export async function getInvestmentDetail(
   type OfferingRow = {
     id: string;
     users: { id: string; full_name: string | null } | null;
+    districts: Named;
     investment_plans: {
       name_en: string | null;
       name_bn: string | null;
@@ -240,7 +241,6 @@ export async function getInvestmentDetail(
       care_allocation: number | string | null;
       image_path: string | null;
       livestock_categories: Named;
-      districts: Named;
     } | null;
   } | null;
   const offering = data.offering as unknown as OfferingRow;
@@ -343,8 +343,8 @@ export async function getInvestmentDetail(
       imagePath: plan?.image_path ?? null,
       categoryName: plan?.livestock_categories?.name_en ?? "—",
       categoryNameBn: plan?.livestock_categories?.name_bn ?? plan?.livestock_categories?.name_en ?? "—",
-      districtName: plan?.districts?.name_en ?? "—",
-      districtNameBn: plan?.districts?.name_bn ?? plan?.districts?.name_en ?? "—",
+      districtName: offering?.districts?.name_en ?? "—",
+      districtNameBn: offering?.districts?.name_bn ?? offering?.districts?.name_en ?? "—",
     },
     fundRequests: (fundReqs ?? []).map((r) => ({
       id: r.id,

@@ -706,3 +706,29 @@ class _CollapsibleColumnState extends State<CollapsibleColumn> {
     ]);
   }
 }
+
+/// The logo in the given language: the one uploaded in the console
+/// (CMS → Branding) when there is one, else the logo built into the app.
+class AppLogo extends StatelessWidget {
+  const AppLogo({super.key, required this.locale, required this.height, this.alignment = Alignment.center});
+
+  final String locale;
+  final double height;
+  final Alignment alignment;
+
+  @override
+  Widget build(BuildContext context) {
+    final url = context.select<Session, String?>((s) => s.logoUrls[locale == 'bn' ? 'bn' : 'en']);
+    final builtIn = Image.asset(logoAsset(locale), height: height, alignment: alignment, semanticLabel: 'Hadiana');
+    if (url == null) return builtIn;
+    return CachedNetworkImage(
+      imageUrl: url,
+      height: height,
+      alignment: alignment,
+      fit: BoxFit.contain,
+      placeholder: (_, _) => builtIn,
+      errorWidget: (_, _, _) => builtIn,
+      fadeInDuration: Duration.zero,
+    );
+  }
+}

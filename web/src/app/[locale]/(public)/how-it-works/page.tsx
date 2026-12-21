@@ -1,3 +1,5 @@
+import { getLocale } from "next-intl/server";
+import { getHero, toLang } from "@/lib/cms/content";
 import { Hero } from "@/components/how-it-works/Hero";
 import { Journey } from "@/components/how-it-works/Journey";
 import { StepExplore } from "@/components/how-it-works/StepExplore";
@@ -17,10 +19,11 @@ import { FaqPreview } from "@/components/how-it-works/FaqPreview";
 import { FinalCta } from "@/components/how-it-works/FinalCta";
 import { RevealOnScroll } from "@/components/home/RevealOnScroll";
 
-export default function HowItWorksPage() {
+export default async function HowItWorksPage() {
+  const hero = await getHero("how-it-works", toLang(await getLocale()));
   return (
     <>
-      <Hero />
+      <Hero hero={hero} />
       <Journey />
       <StepExplore />
       <StepInterest />

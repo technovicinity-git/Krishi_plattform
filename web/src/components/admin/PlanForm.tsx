@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useDialog } from "@/components/ui/dialog-provider";
 import { compressImage } from "@/lib/images/compress";
@@ -13,19 +13,6 @@ interface Category {
   is_active: boolean;
 }
 
-interface Division {
-  id: string;
-  name_en: string;
-  name_bn: string;
-}
-
-interface District {
-  id: string;
-  division_id: string;
-  name_en: string;
-  name_bn: string;
-}
-
 export interface PlanFormInitial {
   id?: string;
   slug: string;
@@ -34,8 +21,6 @@ export interface PlanFormInitial {
   description_en: string;
   description_bn: string;
   category_id: string;
-  division_id: string;
-  district_id: string;
   duration_months: number;
   unit_price: number;
   animal_allocation: number;
@@ -51,8 +36,6 @@ export interface PlanFormInitial {
 interface PlanFormProps {
   mode: "create" | "edit";
   categories: Category[];
-  divisions: Division[];
-  districts: District[];
   initial?: PlanFormInitial;
   imagePublicUrl?: string | null;
 }
@@ -68,8 +51,6 @@ function slugify(s: string): string {
 export function PlanForm({
   mode,
   categories,
-  divisions,
-  districts,
   initial,
   imagePublicUrl,
 }: PlanFormProps) {
@@ -85,8 +66,6 @@ export function PlanForm({
   const [descriptionBn, setDescriptionBn] = useState(initial?.description_bn ?? "");
 
   const [categoryId, setCategoryId] = useState(initial?.category_id ?? "");
-  const [divisionId, setDivisionId] = useState(initial?.division_id ?? "");
-  const [districtId, setDistrictId] = useState(initial?.district_id ?? "");
 
   const [durationMonths, setDurationMonths] = useState(
     initial ? String(initial.duration_months) : "6",
@@ -150,20 +129,6 @@ export function PlanForm({
     if (!slugTouched && mode === "create") setSlug(slugify(value));
   };
 
-  const filteredDistricts = useMemo(
-    () => districts.filter((d) => d.division_id === divisionId),
-    [districts, divisionId],
-  );
-
-  // Clear the district when it doesn't belong to the newly chosen division.
-  const handleDivisionChange = (value: string) => {
-    setDivisionId(value);
-    const stillValid = districts.some(
-      (d) => d.id === districtId && d.division_id === value,
-    );
-    if (!stillValid) setDistrictId("");
-  };
-
   const handleImageChange = (file: File | null) => {
     if (!file) {
       setImageFile(null);
@@ -187,8 +152,6 @@ export function PlanForm({
       return;
     }
     if (!categoryId) return setError("Please choose a category.");
-    if (!divisionId) return setError("Please choose a division.");
-    if (!districtId) return setError("Please choose a district.");
 
     setSubmitting(true);
 
@@ -205,8 +168,6 @@ export function PlanForm({
       fd.append("description_en", descriptionEn);
       fd.append("description_bn", descriptionBn);
       fd.append("category_id", categoryId);
-      fd.append("division_id", divisionId);
-      fd.append("district_id", districtId);
       fd.append("duration_months", durationMonths);
       fd.append("unit_price", unitPrice);
       fd.append("animal_allocation", animalAllocation);
@@ -237,7 +198,7 @@ export function PlanForm({
         return;
       }
 
-      router.push("/krishi-console/plans");
+      router.push("/hadiana-console/plans");
       router.refresh();
     } catch (err) {
       console.error(err);
@@ -254,7 +215,7 @@ export function PlanForm({
       variant: "danger",
     });
     if (ok) {
-      router.push("/krishi-console/plans");
+      router.push("/hadiana-console/plans");
       router.refresh();
     }
   };
@@ -360,7 +321,7 @@ export function PlanForm({
         </div>
       </Section>
 
-      <Section title="Category & Location">
+      <Section title="Category">
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
           <SelectField
             label="Category"
@@ -372,26 +333,9 @@ export function PlanForm({
               .filter((c) => c.is_active)
               .map((c) => ({ value: c.id, label: c.name_en }))}
           />
-          <SelectField
-            label="Division"
-            value={divisionId}
-            onChange={handleDivisionChange}
-            required
-            placeholder="Choose a division"
-            options={divisions.map((d) => ({ value: d.id, label: d.name_en }))}
-          />
-          <SelectField
-            label="District"
-            value={districtId}
-            onChange={setDistrictId}
-            required
-            placeholder={divisionId ? "Choose a district" : "Choose a division first"}
-            options={filteredDistricts.map((d) => ({
-              value: d.id,
-              label: d.name_en,
-            }))}
-            disabled={!divisionId}
-          />
+          <p className="self-end pb-2 text-[12px] text-ink-muted lg:col-span-2">
+            Location (division and district) is set on each supervisor offering below the plan.
+          </p>
         </div>
       </Section>
 
@@ -447,24 +391,24 @@ export function PlanForm({
             required
           />
           <Field
-            label="Steward monthly pay (৳)"
+            label="Supervisor monthly pay (৳)"
             value={stewardPay}
             onChange={setStewardPay}
             type="number"
             required
-            hint="Per batch, every month from farmer assigned to settlement. Taken from the steward's 5% share; if it's more, Krishi covers the difference."
+            hint="Per batch, every month from farmer assigned to settlement. Taken from the supervisor's 5% share; if it's more, Hadiana covers the difference."
           />
         </div>
 
         {mode === "edit" && (
           <p className="text-[12px] text-ink-muted">
-            Total Units is now managed per steward offering. After saving this
-            plan, use the &quot;Steward Offerings&quot; section on the plan detail page.
+            Total Units is now managed per supervisor offering. After saving this
+            plan, use the &quot;Supervisor Offerings&quot; section on the plan detail page.
           </p>
         )}
         {mode === "create" && (
           <p className="text-[12px] text-ink-muted">
-            After creating this plan, add steward offerings so it becomes visible
+            After creating this plan, add supervisor offerings so it becomes visible
             to investors.
           </p>
         )}

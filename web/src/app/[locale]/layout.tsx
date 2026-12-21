@@ -6,6 +6,8 @@ import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 import { DialogProvider } from "@/components/ui/dialog-provider";
+import { BrandProvider } from "@/components/brand/BrandProvider";
+import { brandingIcons, getBranding } from "@/lib/site/branding";
 
 export async function generateMetadata({
   params,
@@ -17,6 +19,7 @@ export async function generateMetadata({
   return {
     title: t("title"),
     description: t("description"),
+    icons: await brandingIcons(),
   };
 }
 
@@ -38,13 +41,15 @@ export default async function LocaleLayout({
   }
 
   setRequestLocale(locale);
-  const messages = await getMessages();
+  const [messages, branding] = await Promise.all([getMessages(), getBranding()]);
 
   return (
     <html lang={locale} className={`${inter.variable} ${dmSerif.variable}`}>
       <body>
         <NextIntlClientProvider messages={messages}>
-          <DialogProvider>{children}</DialogProvider>
+          <BrandProvider logos={branding.logos}>
+            <DialogProvider>{children}</DialogProvider>
+          </BrandProvider>
         </NextIntlClientProvider>
       </body>
     </html>

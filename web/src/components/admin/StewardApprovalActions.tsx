@@ -18,10 +18,10 @@ export function StewardApprovalActions({
 
   const handleApprove = async () => {
     const ok = await confirm({
-      title: "Approve this steward?",
+      title: "Approve this supervisor?",
       message:
-        "They will be able to operate as a steward and manage farmers and livestock. This action is logged.",
-      confirmLabel: "Approve Steward",
+        "They will be able to operate as a supervisor and manage farmers and livestock. This action is logged.",
+      confirmLabel: "Approve Supervisor",
       variant: "success",
     });
     if (!ok) return;
@@ -38,7 +38,7 @@ export function StewardApprovalActions({
         setSubmitting(null);
         return;
       }
-      router.push("/krishi-console/stewards");
+      router.push("/hadiana-console/stewards");
       router.refresh();
     } catch {
       setError("Network error");
@@ -58,7 +58,7 @@ export function StewardApprovalActions({
     }
 
     const ok = await confirm({
-      title: "Reject this steward application?",
+      title: "Reject this supervisor application?",
       message: "The applicant will see your reason. This action is logged.",
       confirmLabel: "Confirm Rejection",
       variant: "danger",
@@ -78,7 +78,7 @@ export function StewardApprovalActions({
         setSubmitting(null);
         return;
       }
-      router.push("/krishi-console/stewards");
+      router.push("/hadiana-console/stewards");
       router.refresh();
     } catch {
       setError("Network error");
@@ -107,7 +107,7 @@ export function StewardApprovalActions({
             aria-busy={submitting === "approve"}
             className="inline-flex h-[46px] flex-1 items-center justify-center rounded-[8px] bg-green-deep text-[14px] font-bold text-white transition-colors hover:bg-[#24492F] disabled:opacity-60"
           >
-            {submitting === "approve" ? "Approving…" : "Approve Steward"}
+            {submitting === "approve" ? "Approving…" : "Approve Supervisor"}
           </button>
           <button
             type="button"

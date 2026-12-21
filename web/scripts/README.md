@@ -1,4 +1,4 @@
-# Krishi — Migration Scripts
+# Hadiana — Migration Scripts
 
 We run migrations directly against Postgres instead of using the Supabase CLI,
 because the CLI is currently blocked by the scoped-token permission bug.

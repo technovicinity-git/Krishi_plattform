@@ -67,7 +67,7 @@ export async function POST(request: Request) {
     if (upsertError) {
       console.error("[steward-details] upsert failed:", upsertError);
       return NextResponse.json(
-        { error: "Failed to save steward details" },
+        { error: "Failed to save supervisor details" },
         { status: 500 },
       );
     }

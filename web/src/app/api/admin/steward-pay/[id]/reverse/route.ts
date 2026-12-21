@@ -10,8 +10,8 @@ const schema = z.object({ reason: z.string().trim().min(5).max(500) });
 
 const ERRORS: Record<string, [string, number]> = {
   NOT_FOUND: ["This payment was not found or is already reversed", 404],
-  ALREADY_SETTLED: ["The batch is settled; this monthly pay was already matched with the steward's share", 409],
-  INSUFFICIENT_BALANCE: ["The steward has already withdrawn this money, so it cannot be taken back", 409],
+  ALREADY_SETTLED: ["The batch is settled; this monthly pay was already matched with the supervisor's share", 409],
+  INSUFFICIENT_BALANCE: ["The supervisor has already withdrawn this money, so it cannot be taken back", 409],
 };
 
 /**

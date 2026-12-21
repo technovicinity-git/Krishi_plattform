@@ -5,6 +5,7 @@ import { Container } from "@/components/ui/Container";
 import { Heading } from "@/components/ui/Heading";
 import { NavIcon, type NavIconName } from "@/components/dashboard/NavIcon";
 import { delay, popDelay } from "./motion";
+import type { Hero as HeroContent } from "@/lib/cms/content";
 
 const STAGES: { key: string; icon: NavIconName }[] = [
   { key: "capital", icon: "wallet" },
@@ -14,7 +15,8 @@ const STAGES: { key: string; icon: NavIconName }[] = [
   { key: "settlement", icon: "coins" },
 ];
 
-export function Hero() {
+/** Home hero. Text, buttons and image come from CMS → Home (hero). */
+export function Hero({ hero }: { hero: HeroContent }) {
   const t = useTranslations("home.hero");
   const tStages = useTranslations("home.lifecycle.stages");
 
@@ -35,38 +37,39 @@ export function Hero() {
             <div className="flex flex-col gap-8 lg:gap-10">
               {/* Tag */}
               <span style={delay(0)} className="k-in inline-flex w-fit items-center rounded-[2px] bg-stone px-[14px] py-[7px] text-[11px] font-semibold uppercase leading-none tracking-[0.02em] text-sage">
-                {t("tag")}
+                {hero.tag}
               </span>
 
               {/* Headline — uses locale-aware sizing automatically */}
               <div className="k-in" style={delay(120)}>
                 <Heading as="h1" size="hero">
-                  {t("headlineLine1")}
-                  <br />
-                  {t("headlineLine2")}
-                  <br />
-                  {t("headlineLine3")}
+                  {hero.headingLines.map((line, i) => (
+                    <span key={i}>
+                      {i > 0 && <br />}
+                      {line}
+                    </span>
+                  ))}
                 </Heading>
               </div>
 
               {/* Paragraph */}
               <p style={delay(260)} className="k-in max-w-[520px] text-[15px] leading-[1.65] text-ink-secondary md:text-[16px]">
-                {t("paragraph")}
+                {hero.paragraph}
               </p>
 
               {/* Actions */}
               <div style={delay(380)} className="k-in flex flex-col gap-3 sm:flex-row sm:items-center">
                 <Link
-                  href="/plans"
+                  href={hero.ctaPrimaryHref}
                   className="inline-flex items-center justify-center rounded-[5px] bg-brand px-9 py-5 text-[15px] font-bold leading-none text-white shadow-[0_6px_20px_-8px_rgba(58,125,68,0.7)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-hover hover:shadow-[0_10px_28px_-8px_rgba(58,125,68,0.8)]"
                 >
-                  {t("ctaPrimary")}
+                  {hero.ctaPrimaryLabel}
                 </Link>
                 <Link
-                  href="/how-it-works"
+                  href={hero.ctaSecondaryHref}
                   className="inline-flex items-center justify-center rounded-[5px] border border-[#C8C0B8] px-7 py-[19px] text-[15px] font-medium leading-none text-ink-button transition-all duration-300 hover:-translate-y-0.5 hover:bg-stone"
                 >
-                  {t("ctaSecondary")}
+                  {hero.ctaSecondaryLabel}
                 </Link>
               </div>
 
@@ -88,8 +91,8 @@ export function Hero() {
             {/* Image, with the five steps of a batch on top */}
             <div style={delay(200)} className="k-in group relative aspect-[4/3] w-full overflow-hidden rounded-2xl sm:aspect-[550/480] lg:aspect-auto lg:h-[580px]">
               <Image
-                src="/images/hero-image-wrapper.png"
-                alt={t("imageAlt")}
+                src={hero.imageUrl}
+                alt={hero.imageAlt}
                 fill
                 priority
                 sizes="(min-width: 1024px) 550px, 100vw"
