@@ -30,7 +30,7 @@ export function AdminLoginForm() {
         return;
       }
 
-      router.push("/krishi-console");
+      router.push("/hadiana-console");
       router.refresh();
     } catch {
       setError("Network error. Please try again.");

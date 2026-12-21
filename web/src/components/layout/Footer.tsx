@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/ui/Container";
 import { listPublicOfferings } from "@/lib/public/plans";
 import { Logo } from "./Logo";
+import { copyrightYear } from "@/lib/utils";
 
 const LINK_GROUPS = [
   {
@@ -96,7 +97,7 @@ export async function Footer() {
           {/* Bottom row */}
           <div className="flex flex-col items-start gap-4 border-t border-border-light pt-8 sm:flex-row sm:items-center sm:justify-between">
             <span className="text-[12px] leading-tight text-ink-muted">
-              {t("bottom.copyright")}
+              {t("bottom.copyright", { year: copyrightYear(locale) })}
             </span>
             <div className="flex flex-wrap items-center gap-x-7 gap-y-2">
               <Link

@@ -1,8 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Talks to the Krishi API. -->
+    <!-- Talks to the Hadiana API. -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="Krishi"
+        android:label="Hadiana"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

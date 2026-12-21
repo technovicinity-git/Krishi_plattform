@@ -19,8 +19,6 @@ const baseSchema = z
     description_en: z.string().trim().max(2000).optional().or(z.literal("")),
     description_bn: z.string().trim().max(2000).optional().or(z.literal("")),
     category_id: z.string().uuid(),
-    division_id: z.string().uuid(),
-    district_id: z.string().uuid(),
     duration_months: z.coerce.number().int().min(1).max(60),
     unit_price: z.coerce.number().positive(),
     animal_allocation: z.coerce.number().min(0),
@@ -51,8 +49,6 @@ export interface ParsedPlanInput {
   description_en: string | null;
   description_bn: string | null;
   category_id: string;
-  division_id: string;
-  district_id: string;
   duration_months: number;
   unit_price: number;
   animal_allocation: number;
@@ -86,8 +82,6 @@ export async function parsePlanFormData(
     description_en: String(fields.description_en ?? ""),
     description_bn: String(fields.description_bn ?? ""),
     category_id: String(fields.category_id ?? ""),
-    division_id: String(fields.division_id ?? ""),
-    district_id: String(fields.district_id ?? ""),
     duration_months: String(fields.duration_months ?? ""),
     unit_price: String(fields.unit_price ?? ""),
     animal_allocation: String(fields.animal_allocation ?? ""),
@@ -104,16 +98,8 @@ export async function parsePlanFormData(
     return { ok: false, error: parsed.error.issues[0]?.message ?? "Invalid input" };
   }
 
+  // Location is set per supervisor offering, not on the plan.
   const db = createAdminClient();
-  const { data: district } = await db
-    .from("districts")
-    .select("id, division_id")
-    .eq("id", parsed.data.district_id)
-    .maybeSingle();
-
-  if (!district || district.division_id !== parsed.data.division_id) {
-    return { ok: false, error: "District does not belong to the selected division" };
-  }
 
   const imageFile = form.get("image");
   let imagePath: string | null = null;
@@ -162,8 +148,6 @@ export async function parsePlanFormData(
       description_en: parsed.data.description_en || null,
       description_bn: parsed.data.description_bn || null,
       category_id: parsed.data.category_id,
-      division_id: parsed.data.division_id,
-      district_id: parsed.data.district_id,
       duration_months: parsed.data.duration_months,
       unit_price: parsed.data.unit_price,
       animal_allocation: parsed.data.animal_allocation,
@@ -184,7 +168,7 @@ export function planImageUrl(path: string | null): string | null {
   if (!base) return null;
   return `${base}/storage/v1/object/public/${BUCKET}/${path}`;
 }
-/** Row shape of a steward_plan_offerings query joined with thanas + users. */
+/** Row shape of a steward_plan_offerings query joined with divisions, districts + users. */
 export interface OfferingQueryRow {
   id: string;
   units_offered: number;
@@ -192,7 +176,9 @@ export interface OfferingQueryRow {
   status: string;
   approved_at: string | null;
   rejection_reason: string | null;
-  thana_id: string | null;
-  thanas: { name_en: string | null } | null;
+  division_id: string;
+  district_id: string;
+  divisions: { name_en: string | null } | null;
+  districts: { name_en: string | null } | null;
   users: { id: string; full_name: string | null } | null;
 }

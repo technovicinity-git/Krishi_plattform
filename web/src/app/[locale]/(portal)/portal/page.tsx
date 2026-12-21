@@ -39,7 +39,7 @@ export default async function InvestorDashboard() {
   const bn = locale === "bn";
   // Other roles have their own dashboards.
   if (user.role !== "investor") {
-    redirect(user.role === "admin" ? "/krishi-console" : `${bn ? "" : `/${locale}`}/${user.role}`);
+    redirect(user.role === "admin" ? "/hadiana-console" : `${bn ? "" : `/${locale}`}/${user.role}`);
   }
 
   const [t, tst, tTimeline, tPurpose] = await Promise.all([

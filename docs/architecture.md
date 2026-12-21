@@ -38,7 +38,7 @@ web/
     │   │   ├── (portal)/    # Investor portal
     │   │   ├── steward/     # Steward dashboard
     │   │   └── farmer/      # Farmer dashboard
-    │   ├── krishi-console/  # Admin console (NOT localized, excluded from proxy)
+    │   ├── hadiana-console/  # Admin console (NOT localized, excluded from proxy)
     │   └── api/             # Route handlers (JSON APIs)
     ├── components/          # Feature folders: home, plans, plan-detail, stewards, auth, onboarding,
     │                        # investment, steward, farmer, admin, portal, layout, ui, icons …
@@ -57,7 +57,7 @@ web/
 Browser
   │
   ├─ Page request ──► proxy.ts (next-intl locale routing + supabase.auth.getUser())
-  │                      │   matcher excludes /api, /_next, /krishi-console, static files
+  │                      │   matcher excludes /api, /_next, /hadiana-console, static files
   │                      ▼
   │                  Server Component layout ──► getCurrentUser() ──► role guard / redirect
   │                      ▼
@@ -80,7 +80,7 @@ Most data access runs on the server with the **Supabase service-role client** (`
 
 ## Authentication and sessions
 
-Krishi does **not** use Supabase Auth for users. Early migrations wired `public.users` to `auth.users`, but `20261009000001/2_custom_auth*.sql` removed that link.
+Hadiana does **not** use Supabase Auth for users. Early migrations wired `public.users` to `auth.users`, but `20261009000001/2_custom_auth*.sql` removed that link.
 
 | Piece | Implementation |
 |-------|----------------|
@@ -90,7 +90,7 @@ Krishi does **not** use Supabase Auth for users. Early migrations wired `public.
 | SMS | **Not implemented** (`TODO`). In development, `DEV_SHOW_OTP=true` writes plaintext OTPs to `dev_otps`, which the OTP screen reads via `/api/dev/latest-otp`. |
 | Session | `lib/auth/jwt.ts` signs `{ sub: userId, role }` with HS256 and `KRISHI_SESSION_SECRET` (32+ chars), 7-day expiry. `lib/auth/session.ts` stores it in the `krishi_session` cookie (httpOnly, `sameSite=lax`, `secure` in prod). |
 | Current user | `getCurrentUser()` verifies the cookie, loads the `users` row and joins `kyc_profiles.status`. |
-| Admin | `requireAdmin()` (redirects to `/krishi-console/login`) for pages; `getCurrentAdmin()` (returns null → 401) for APIs. Admin login has rate limiting: 5 failures per email in 15 minutes, tracked in `admin_login_attempts`. |
+| Admin | `requireAdmin()` (redirects to `/hadiana-console/login`) for pages; `getCurrentAdmin()` (returns null → 401) for APIs. Admin login has rate limiting: 5 failures per email in 15 minutes, tracked in `admin_login_attempts`. |
 | Audit | `logAdminAction()` writes to `admin_audit_log` (action, target, metadata, IP, user agent). It never throws. |
 
 `proxy.ts` still calls `supabase.auth.getUser()` on every page request. This is leftover from the Supabase Auth setup and does nothing for the custom session.

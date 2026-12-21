@@ -28,6 +28,7 @@ import 'screens/steward_screens.dart';
 import 'screens/transactions_screen.dart';
 import 'screens/wallet_screen.dart';
 import 'ui/theme.dart';
+import 'ui/widgets.dart';
 
 /// Screens anyone can open without signing in.
 bool _isPublic(String at) =>
@@ -245,7 +246,7 @@ class _Splash extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(28)),
-            child: Image.asset(logoAsset(locale), height: 150, semanticLabel: 'Hadiana'),
+            child: AppLogo(locale: locale, height: 150),
           ),
           const SizedBox(height: 28),
           const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2.4)),

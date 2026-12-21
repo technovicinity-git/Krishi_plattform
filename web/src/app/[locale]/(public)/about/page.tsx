@@ -1,3 +1,5 @@
+import { getLocale } from "next-intl/server";
+import { getHero, toLang } from "@/lib/cms/content";
 import { AboutHero } from "@/components/about/AboutHero";
 import { WhyKrishiExists } from "@/components/about/WhyKrishiExists";
 import { ConnectedJourney } from "@/components/about/ConnectedJourney";
@@ -13,10 +15,11 @@ import { MeetStewardsCta } from "@/components/about/MeetStewardsCta";
 import { AboutFinalCta } from "@/components/about/AboutFinalCta";
 import { RevealOnScroll } from "@/components/home/RevealOnScroll";
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const hero = await getHero("about", toLang(await getLocale()));
   return (
     <>
-      <AboutHero />
+      <AboutHero hero={hero} />
       <WhyKrishiExists />
       <ConnectedJourney />
       <InvestmentLifecycle />

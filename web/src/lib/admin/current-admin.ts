@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { getCurrentUser, type CurrentUser } from "@/lib/auth/current-user";
 
 /**
- * Returns the current admin user. Redirects to /krishi-console/login
+ * Returns the current admin user. Redirects to /hadiana-console/login
  * if not logged in or not an admin.
  *
  * Use in Server Components and admin API routes.
@@ -11,7 +11,7 @@ export async function requireAdmin(): Promise<CurrentUser> {
   const user = await getCurrentUser();
 
   if (!user || user.role !== "admin") {
-    redirect("/krishi-console/login");
+    redirect("/hadiana-console/login");
   }
 
   return user;

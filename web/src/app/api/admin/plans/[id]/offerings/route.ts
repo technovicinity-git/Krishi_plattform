@@ -10,7 +10,8 @@ export const runtime = "nodejs";
 
 const createSchema = z.object({
   steward_id: z.string().uuid(),
-  thana_id: z.string().uuid().nullable().optional(),
+  division_id: z.string().uuid({ message: "Choose a division" }),
+  district_id: z.string().uuid({ message: "Choose a district" }),
   units_offered: z.coerce.number().int().min(1).max(1000),
   status: z.enum(["pending_approval", "approved"]).default("approved"),
 });
@@ -30,8 +31,9 @@ export async function GET(
     .select(
       `
       id, units_offered, units_funded, status, approved_at, rejection_reason, created_at,
-      thana_id,
-      thanas ( name_en, name_bn ),
+      division_id, district_id,
+      divisions ( name_en ),
+      districts ( name_en ),
       users!steward_id!inner ( id, full_name )
       `,
     )
@@ -47,8 +49,9 @@ export async function GET(
     id: row.id,
     steward_id: row.users?.id ?? null,
     steward_name: row.users?.full_name ?? "—",
-    thana_id: row.thana_id,
-    thana_name: row.thanas?.name_en ?? null,
+    division_id: row.division_id,
+    district_id: row.district_id,
+    location: [row.districts?.name_en, row.divisions?.name_en].filter(Boolean).join(", "),
     units_offered: row.units_offered,
     units_funded: row.units_funded,
     status: row.status,
@@ -71,7 +74,7 @@ export async function POST(
 
   const { data: plan } = await db
     .from("investment_plans")
-    .select("id, district_id")
+    .select("id")
     .eq("id", id)
     .maybeSingle();
   if (!plan) return NextResponse.json({ error: "Plan not found" }, { status: 404 });
@@ -99,21 +102,19 @@ export async function POST(
     .eq("steward_approval_status", "approved")
     .maybeSingle();
   if (!steward) {
-    return NextResponse.json({ error: "Steward is not approved or active" }, { status: 400 });
+    return NextResponse.json({ error: "Supervisor is not approved or active" }, { status: 400 });
   }
 
-  if (parsed.data.thana_id) {
-    const { data: thana } = await db
-      .from("thanas")
-      .select("id, district_id")
-      .eq("id", parsed.data.thana_id)
-      .maybeSingle();
-    if (!thana || thana.district_id !== plan.district_id) {
-      return NextResponse.json(
-        { error: "Thana does not belong to the plan's district" },
-        { status: 400 },
-      );
-    }
+  const { data: district } = await db
+    .from("districts")
+    .select("id, division_id")
+    .eq("id", parsed.data.district_id)
+    .maybeSingle();
+  if (!district || district.division_id !== parsed.data.division_id) {
+    return NextResponse.json(
+      { error: "District does not belong to the selected division" },
+      { status: 400 },
+    );
   }
 
   const { data: existing } = await db
@@ -124,7 +125,7 @@ export async function POST(
     .maybeSingle();
   if (existing) {
     return NextResponse.json(
-      { error: "This steward already offers this plan" },
+      { error: "This supervisor already offers this plan" },
       { status: 409 },
     );
   }
@@ -135,7 +136,8 @@ export async function POST(
     .insert({
       plan_id: id,
       steward_id: parsed.data.steward_id,
-      thana_id: parsed.data.thana_id ?? null,
+      division_id: parsed.data.division_id,
+      district_id: parsed.data.district_id,
       units_offered: parsed.data.units_offered,
       status: isApproved ? "approved" : "pending_approval",
       approved_by: isApproved ? admin.id : null,
@@ -154,7 +156,7 @@ export async function POST(
     action: "offering.create",
     targetType: "steward_plan_offering",
     targetId: data.id,
-    metadata: { plan_id: id, steward_id: parsed.data.steward_id },
+    metadata: { plan_id: id, steward_id: parsed.data.steward_id, district_id: parsed.data.district_id },
     request,
   });
 

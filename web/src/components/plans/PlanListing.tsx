@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Container } from "@/components/ui/Container";
 import { PlanCard } from "@/components/plans/PlanCard";
 import { CheckIcon, ChevronDownIcon, SearchIcon, XCircleIcon } from "@/components/icons";
-import type { OfferingListItem } from "@/lib/public/plans";
+import type { LocationOptions, OfferingListItem } from "@/lib/public/plans";
 import { formatRoi } from "@/lib/utils";
 import { delay } from "@/components/home/motion";
 
@@ -15,11 +15,13 @@ interface PlanListingProps {
   total: number;
   page: number;
   hasMore: boolean;
+  locations: LocationOptions;
 }
 
-export function PlanListing({ items, total, page, hasMore }: PlanListingProps) {
+export function PlanListing({ items, total, page, hasMore, locations }: PlanListingProps) {
   const t = useTranslations("plansPage");
   const tpl = useTranslations("app.planText");
+  const bn = useLocale() === "bn";
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -29,6 +31,11 @@ export function PlanListing({ items, total, page, hasMore }: PlanListingProps) {
   const search = searchParams.get("search") ?? "";
   const category = searchParams.get("category") ?? "all";
   const division = searchParams.get("division") ?? "all";
+  const district = searchParams.get("district") ?? "all";
+  const placeName = (p: { nameEn: string; nameBn: string }) => (bn ? p.nameBn : p.nameEn);
+  const divisionInfo = locations.divisions.find((d) => d.slug === division);
+  const districtInfo = locations.districts.find((d) => d.slug === district);
+  const divisionDistricts = locations.districts.filter((d) => d.divisionSlug === division);
   const duration = searchParams.get("duration") ?? "any";
   const roi = searchParams.get("roi") ?? "any";
   const status = searchParams.get("status") ?? "open";
@@ -49,6 +56,8 @@ export function PlanListing({ items, total, page, hasMore }: PlanListingProps) {
     } else {
       params.set(key, value);
     }
+    // A district belongs to one division: a new division clears it.
+    if (key === "division") params.delete("district");
     // Reset page on filter change
     if (key !== "page") params.delete("page");
     const qs = params.toString();
@@ -67,6 +76,7 @@ export function PlanListing({ items, total, page, hasMore }: PlanListingProps) {
     !!search ||
     category !== "all" ||
     division !== "all" ||
+    district !== "all" ||
     duration !== "any" ||
     roi !== "any" ||
     status !== "open";
@@ -123,14 +133,21 @@ export function PlanListing({ items, total, page, hasMore }: PlanListingProps) {
             onChange={(v) => updateParam("division", v)}
             options={[
               { value: "all", label: t("filters.divisionAll") },
-              { value: "dhaka", label: tpl("division.dhaka") },
-              { value: "chattogram", label: tpl("division.chattogram") },
-              { value: "khulna", label: tpl("division.khulna") },
-              { value: "mymensingh", label: tpl("division.mymensingh") },
-              { value: "rajshahi", label: tpl("division.rajshahi") },
-              { value: "sylhet", label: tpl("division.sylhet") },
-              { value: "barishal", label: tpl("division.barishal") },
-              { value: "rangpur", label: tpl("division.rangpur") },
+              ...locations.divisions.map((d) => ({ value: d.slug, label: placeName(d) })),
+            ]}
+          />
+
+          {/* Districts of the chosen division; the whole list until one is chosen. */}
+          <FilterSelect
+            label={t("filters.districtLabel")}
+            value={district}
+            onChange={(v) => updateParam("district", v)}
+            options={[
+              { value: "all", label: t("filters.districtAll") },
+              ...(division !== "all" ? divisionDistricts : locations.districts).map((d) => ({
+                value: d.slug,
+                label: placeName(d),
+              })),
             ]}
           />
 
@@ -187,8 +204,14 @@ export function PlanListing({ items, total, page, hasMore }: PlanListingProps) {
             )}
             {division !== "all" && (
               <Chip
-                label={tpl.has(`division.${division}`) ? tpl(`division.${division}`) : division}
+                label={divisionInfo ? placeName(divisionInfo) : division}
                 onRemove={() => updateParam("division", null)}
+              />
+            )}
+            {district !== "all" && (
+              <Chip
+                label={districtInfo ? placeName(districtInfo) : district}
+                onRemove={() => updateParam("district", null)}
               />
             )}
             {duration !== "any" && (

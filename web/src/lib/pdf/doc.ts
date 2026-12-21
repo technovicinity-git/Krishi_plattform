@@ -64,7 +64,7 @@ export class PdfReport {
       size: "A4",
       margins: { top: PAGE_MARGIN, bottom: PAGE_MARGIN + 18, left: PAGE_MARGIN, right: PAGE_MARGIN },
       bufferPages: true,
-      info: { Title: opts.title, Author: opts.author ?? "Krishi", Creator: "Krishi" },
+      info: { Title: opts.title, Author: opts.author ?? "Hadiana", Creator: "Hadiana" },
     });
     this.doc.registerFont("lat", path.join(FONT_DIR, "NotoSans-Regular.ttf"));
     this.doc.registerFont("latB", path.join(FONT_DIR, "NotoSans-Bold.ttf"));
@@ -140,7 +140,7 @@ export class PdfReport {
     const d = this.doc;
     const x = PAGE_MARGIN;
     d.rect(0, 0, d.page.width, 6).fill(BRAND);
-    this.write("Krishi", { x, y: PAGE_MARGIN - 14, size: 11, weight: "bold", color: BRAND });
+    this.write("Hadiana", { x, y: PAGE_MARGIN - 14, size: 11, weight: "bold", color: BRAND });
     this.write(this.title, { x, y: PAGE_MARGIN + 4, size: 20, weight: "bold" });
     if (subtitle) this.write(subtitle, { x, size: 11, color: MUTED });
     d.moveDown(0.6);

@@ -24,7 +24,7 @@ export function localeOf(request: Request): MobileLocale {
 export async function requireMobileUser(): Promise<MobileUser | NextResponse> {
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  if (user.role === "admin") return NextResponse.json({ error: "Admins use the Krishi console" }, { status: 403 });
+  if (user.role === "admin") return NextResponse.json({ error: "Admins use the Hadiana console" }, { status: 403 });
   if (user.status === "suspended" || user.status === "deleted") {
     return NextResponse.json({ error: "This account is not accessible" }, { status: 403 });
   }

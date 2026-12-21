@@ -51,7 +51,7 @@ export function SettleSaleActions({
       title: totalLoss ? "Settle as a total loss?" : "Confirm payment and settle?",
       message: totalLoss
         ? `You confirm every animal in this batch died and there is no sale money. ${outcomeText} This closes the batch and is logged in the audit trail.`
-        : `You confirm Krishi received ${formatBDT(amount)} from the farmer. ${outcomeText} This closes the batch and is logged in the audit trail.`,
+        : `You confirm Hadiana received ${formatBDT(amount)} from the farmer. ${outcomeText} This closes the batch and is logged in the audit trail.`,
       confirmLabel: "Confirm & settle",
       cancelLabel: "Cancel",
       variant: "success",
@@ -65,8 +65,8 @@ export function SettleSaleActions({
         <h2 className="text-[11px] font-bold uppercase tracking-[0.02em] text-ink-muted">Decision</h2>
         <p className="text-[12.5px] text-ink-secondary">
           {totalLoss
-            ? "The steward reports that every animal died. Check the death records and photos below before settling."
-            : "Check the transaction ID and proof against Krishi’s account before confirming."}
+            ? "The supervisor reports that every animal died. Check the death records and photos below before settling."
+            : "Check the transaction ID and proof against Hadiana’s account before confirming."}
         </p>
       </div>
 
@@ -102,7 +102,7 @@ export function SettleSaleActions({
               aria-busy={busy === "reject"}
               className="inline-flex h-[44px] flex-1 items-center justify-center rounded-[8px] bg-danger text-[14px] font-bold text-white hover:bg-[#8A2F20] disabled:opacity-60"
             >
-              {busy === "reject" ? "Sending back…" : totalLoss ? "Send back to steward" : "Send back to farmer"}
+              {busy === "reject" ? "Sending back…" : totalLoss ? "Send back to supervisor" : "Send back to farmer"}
             </button>
             <button
               type="button"
@@ -125,7 +125,7 @@ export function SettleSaleActions({
               rows={2}
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              placeholder="Visible to the investor, steward and farmer."
+              placeholder="Visible to the investor, supervisor and farmer."
               className={`${fieldClass} py-2.5`}
             />
           </div>

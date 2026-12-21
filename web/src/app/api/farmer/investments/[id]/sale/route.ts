@@ -86,7 +86,7 @@ export async function POST(
     .eq("status", "pending");
   if (pendingRequests) {
     return NextResponse.json(
-      { error: "Wait for your steward to answer your pending fund requests first" },
+      { error: "Wait for your supervisor to answer your pending fund requests first" },
       { status: 400 },
     );
   }
@@ -98,7 +98,7 @@ export async function POST(
     .eq("status", "pending");
   if (pendingExpenses) {
     return NextResponse.json(
-      { error: "Wait for your steward to review your pending expenses first" },
+      { error: "Wait for your supervisor to review your pending expenses first" },
       { status: 400 },
     );
   }
@@ -110,7 +110,7 @@ export async function POST(
     .eq("status", "death_reported");
   if (reportedDeaths) {
     return NextResponse.json(
-      { error: "Wait for your steward to review the reported animal death first" },
+      { error: "Wait for your supervisor to review the reported animal death first" },
       { status: 400 },
     );
   }
@@ -207,7 +207,7 @@ export async function POST(
     title: `Sold ${animals}`,
     body:
       data.note ||
-      `Sold ${animals} for ৳${data.sale_amount.toLocaleString("en-IN")}. Waiting for steward confirmation.`,
+      `Sold ${animals} for ৳${data.sale_amount.toLocaleString("en-IN")}. Waiting for supervisor confirmation.`,
     amount: data.sale_amount,
     photo_path: photo.path,
     metadata: {

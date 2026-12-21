@@ -16,7 +16,7 @@ const schema = z.object({
 
 const ERRORS: Record<string, string> = {
   NOT_DUE: "This month is not due (already sent, not ended yet, or the batch was settled)",
-  STEWARD_NOT_ACTIVE: "The steward's account is not active",
+  STEWARD_NOT_ACTIVE: "The supervisor's account is not active",
 };
 
 /**

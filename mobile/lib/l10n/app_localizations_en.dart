@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appName => 'Krishi';
+  String get appName => 'Hadiana';
 
   @override
   String get retry => 'Try again';
@@ -51,7 +51,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorNetwork =>
-      'Can\'t reach Krishi. Check your internet connection.';
+      'Can\'t reach Hadiana. Check your internet connection.';
 
   @override
   String get errorGeneric => 'Something went wrong. Please try again.';
@@ -66,7 +66,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get saved => 'Saved';
 
   @override
-  String get signInTitle => 'Welcome to Krishi';
+  String get signInTitle => 'Welcome to Hadiana';
 
   @override
   String get signInSubtitle =>
@@ -88,7 +88,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionExpired => 'Your session ended. Please sign in again.';
 
   @override
-  String get newHere => 'New to Krishi? Create an account on the website.';
+  String get newHere => 'New to Hadiana? Create an account on the website.';
 
   @override
   String get forgotPassword => 'Forgot password?';
@@ -178,14 +178,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kycFixBody =>
-      'Krishi asked for a change. Update your documents on the website.';
+      'Hadiana asked for a change. Update your documents on the website.';
 
   @override
   String get kycWaitingTitle => 'KYC under review';
 
   @override
   String get kycWaitingBody =>
-      'Krishi is checking your documents. You\'ll get a notification.';
+      'Hadiana is checking your documents. You\'ll get a notification.';
 
   @override
   String payTitle(Object plan) {
@@ -222,12 +222,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String moneyToSendTitle(Object amount) {
-    return 'Send $amount to Krishi';
+    return 'Send $amount to Hadiana';
   }
 
   @override
   String moneyToSendBody(Object reference) {
-    return '$reference: your steward confirmed it. Send the money and submit the details.';
+    return '$reference: your supervisor confirmed it. Send the money and submit the details.';
   }
 
   @override
@@ -283,7 +283,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noBatchesFarmer =>
-      'Batches appear here when a steward assigns you.';
+      'Batches appear here when a supervisor assigns you.';
 
   @override
   String get noBatchesSteward =>
@@ -293,7 +293,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invested => 'Invested';
 
   @override
-  String get steward => 'Steward';
+  String get steward => 'Supervisor';
 
   @override
   String get farmer => 'Farmer';
@@ -417,7 +417,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get salePendingReview =>
-      'Waiting for the steward to confirm the sale.';
+      'Waiting for the supervisor to confirm the sale.';
 
   @override
   String get salePendingReviewSteward =>
@@ -425,27 +425,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String saleRejected(Object reason) {
-    return 'The steward sent this sale back: $reason';
+    return 'The supervisor sent this sale back: $reason';
   }
 
   @override
   String awaitingRemittanceFarmer(Object amount) {
-    return 'Your steward confirmed the sale. Send $amount to Krishi and submit the transfer details.';
+    return 'Your supervisor confirmed the sale. Send $amount to Hadiana and submit the transfer details.';
   }
 
   @override
   String awaitingRemittance(Object amount) {
-    return 'Waiting for the farmer to send $amount to Krishi.';
+    return 'Waiting for the farmer to send $amount to Hadiana.';
   }
 
   @override
   String remitRejected(Object reason) {
-    return 'Krishi could not confirm the payment: $reason';
+    return 'Hadiana could not confirm the payment: $reason';
   }
 
   @override
   String get remittanceSubmitted =>
-      'The money was sent. Krishi is checking the payment before settling.';
+      'The money was sent. Hadiana is checking the payment before settling.';
 
   @override
   String get settledNotice =>
@@ -453,16 +453,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get totalLossPending =>
-      'Every animal died. Krishi is checking before settling.';
+      'Every animal died. Hadiana is checking before settling.';
 
   @override
   String totalLossReturnFarmer(Object amount) {
-    return 'Every animal died. Send the $amount of fund money you didn\'t spend to Krishi.';
+    return 'Every animal died. Send the $amount of fund money you didn\'t spend to Hadiana.';
   }
 
   @override
   String totalLossRejected(Object reason) {
-    return 'Krishi sent the total-loss closing back: $reason';
+    return 'Hadiana sent the total-loss closing back: $reason';
   }
 
   @override
@@ -498,10 +498,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get farmerShare => 'Farmer (60%)';
 
   @override
-  String get stewardShare => 'Steward (5%)';
+  String get stewardShare => 'Supervisor (5%)';
 
   @override
-  String get platformShare => 'Krishi (5%)';
+  String get platformShare => 'Hadiana (5%)';
 
   @override
   String get actConfirmPurchase => 'Confirm purchase';
@@ -517,7 +517,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String actSendMoney(Object amount) {
-    return 'Send $amount to Krishi';
+    return 'Send $amount to Hadiana';
   }
 
   @override
@@ -531,19 +531,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get waitPendingExpenses =>
-      'Your steward must review your pending expenses before you can record the sale.';
+      'Your supervisor must review your pending expenses before you can record the sale.';
 
   @override
   String get waitPendingFunds =>
-      'Your steward must answer your pending fund requests before you can record the sale.';
+      'Your supervisor must answer your pending fund requests before you can record the sale.';
 
   @override
   String get waitDeathReview =>
-      'Your steward must review the reported death before you can record the sale.';
+      'Your supervisor must review the reported death before you can record the sale.';
 
   @override
   String get allAnimalsDied =>
-      'All animals in this batch died. Your steward will close it.';
+      'All animals in this batch died. Your supervisor will close it.';
 
   @override
   String get assignFarmerOnWeb =>
@@ -631,7 +631,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Dead animals and animals with a death report can\'t be sold.';
 
   @override
-  String get remitTitle => 'Send money to Krishi';
+  String get remitTitle => 'Send money to Hadiana';
 
   @override
   String get remitAmount => 'Amount to send';
@@ -735,11 +735,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deathGuide3 =>
-      'Call your steward or a vet. If a vet examines it, photograph the certificate.';
+      'Call your supervisor or a vet. If a vet examines it, photograph the certificate.';
 
   @override
   String get deathGuide4 =>
-      'Report it here the same day. Your steward checks it and confirms.';
+      'Report it here the same day. Your supervisor checks it and confirms.';
 
   @override
   String get deathGuide5 =>
@@ -747,7 +747,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportWarning =>
-      'Your steward reviews the report. Until then the batch can\'t be sold.';
+      'Your supervisor reviews the report. Until then the batch can\'t be sold.';
 
   @override
   String get stewardDeathWarning =>
@@ -771,7 +771,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noRecords => 'No records yet.';
 
   @override
-  String get waitingSteward => 'Waiting for steward';
+  String get waitingSteward => 'Waiting for supervisor';
 
   @override
   String notAcceptedReason(Object reason) {
@@ -825,7 +825,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String confirmSaleBody(Object amount) {
-    return 'You confirm the animals were sold for $amount. The farmer will then send the money to Krishi.';
+    return 'You confirm the animals were sold for $amount. The farmer will then send the money to Hadiana.';
   }
 
   @override
@@ -840,7 +840,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get totalLossIntro =>
-      'Every animal in this batch died, so there is nothing to sell. Krishi settles it: the investor gets back the money that wasn\'t spent and nobody gets a profit share.';
+      'Every animal in this batch died, so there is nothing to sell. Hadiana settles it: the investor gets back the money that wasn\'t spent and nobody gets a profit share.';
 
   @override
   String get whatHappened => 'What happened';
@@ -884,7 +884,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get withdrawRequested =>
-      'Withdrawal requested. Krishi will pay it out soon.';
+      'Withdrawal requested. Hadiana will pay it out soon.';
 
   @override
   String get payoutAccount => 'Payout account';
@@ -897,7 +897,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noPayout =>
-      'Add where Krishi should send your money before withdrawing.';
+      'Add where Hadiana should send your money before withdrawing.';
 
   @override
   String get transactions => 'Transactions';
@@ -991,19 +991,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noAnimalsYet => 'No animals yet.';
 
   @override
-  String get website => 'Krishi website';
+  String get website => 'Hadiana website';
 
   @override
   String get signOut => 'Sign out';
 
   @override
-  String get signOutConfirm => 'Sign out of Krishi on this phone?';
+  String get signOutConfirm => 'Sign out of Hadiana on this phone?';
 
   @override
   String get role_investor => 'Investor';
 
   @override
-  String get role_steward => 'Steward';
+  String get role_steward => 'Supervisor';
 
   @override
   String get role_farmer => 'Farmer';
@@ -1032,13 +1032,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get haveAccount => 'Already have an account? Sign in';
 
   @override
-  String get noAccountYet => 'New to Krishi?';
+  String get noAccountYet => 'New to Hadiana?';
 
   @override
   String get signUpInvestor => 'Create an investor account';
 
   @override
-  String get becomeSteward => 'Become a steward';
+  String get becomeSteward => 'Become a supervisor';
 
   @override
   String get farmerActivateLink => 'I\'m a farmer with an activation code';
@@ -1107,17 +1107,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get activateBody =>
-      'Enter the code your steward gave you and choose a password.';
+      'Enter the code your supervisor gave you and choose a password.';
 
   @override
   String get activate => 'Activate';
 
   @override
-  String get stewardSignupTitle => 'Become a Krishi steward';
+  String get stewardSignupTitle => 'Become a Hadiana supervisor';
 
   @override
   String get stewardSignupBody =>
-      'Manage livestock plans and the farmers who raise them. Krishi reviews every application.';
+      'Manage livestock plans and the farmers who raise them. Hadiana reviews every application.';
 
   @override
   String get continueLabel => 'Continue';
@@ -1157,11 +1157,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get submitForReview => 'Submit for review';
 
   @override
-  String get stewardPendingTitle => 'Waiting for Krishi\'s approval';
+  String get stewardPendingTitle => 'Waiting for Hadiana\'s approval';
 
   @override
   String get stewardPendingBody =>
-      'Thanks for applying. Krishi is reviewing your details and will notify you. This usually takes a few working days.';
+      'Thanks for applying. Hadiana is reviewing your details and will notify you. This usually takes a few working days.';
 
   @override
   String get stewardRejectedTitle => 'Your application wasn\'t approved';
@@ -1284,7 +1284,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get interestSent =>
-      'Interest sent. The steward will review it and you\'ll get a notification.';
+      'Interest sent. The supervisor will review it and you\'ll get a notification.';
 
   @override
   String haveInterest(Object reference, Object status) {
@@ -1343,14 +1343,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String kycRejectedNote(Object reason) {
-    return 'Krishi asked for a change: $reason';
+    return 'Hadiana asked for a change: $reason';
   }
 
   @override
   String get verifyNow => 'Verify now';
 
   @override
-  String get payoutNeeded => 'Add where Krishi should send your returns.';
+  String get payoutNeeded => 'Add where Hadiana should send your returns.';
 
   @override
   String get amountToPay => 'Amount to pay';
@@ -1364,14 +1364,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get orTransfer =>
-      'Or send a bank or mobile transfer to Krishi, then report it.';
+      'Or send a bank or mobile transfer to Hadiana, then report it.';
 
   @override
   String get reportTransfer => 'I\'ve sent the money';
 
   @override
   String depositReview(Object reference) {
-    return 'Krishi is checking your payment $reference. You\'ll get a notification.';
+    return 'Hadiana is checking your payment $reference. You\'ll get a notification.';
   }
 
   @override
@@ -1410,7 +1410,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kycIntro =>
-      'Krishi needs your National ID to keep investments safe. Photos must be clear and readable.';
+      'Hadiana needs your National ID to keep investments safe. Photos must be clear and readable.';
 
   @override
   String get nidNumber => 'NID number';
@@ -1440,7 +1440,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get submit => 'Submit';
 
   @override
-  String get kycSubmitted => 'Submitted. Krishi will review your documents.';
+  String get kycSubmitted => 'Submitted. Hadiana will review your documents.';
 
   @override
   String get interestsToReview => 'Interests';
@@ -1473,7 +1473,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get farmerAdded =>
-      'Farmer added. Krishi sent them an activation code.';
+      'Farmer added. Hadiana sent them an activation code.';
 
   @override
   String activationCode(Object code) {
@@ -1528,7 +1528,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noStewardPlansHint =>
-      'Krishi adds you to plans; they appear here.';
+      'Hadiana adds you to plans; they appear here.';
 
   @override
   String openInterestsCount(int count) {
@@ -1573,7 +1573,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get downloadStatement => 'Download statement (PDF)';
 
   @override
-  String get rateSteward => 'Rate your steward';
+  String get rateSteward => 'Rate your supervisor';
 
   @override
   String get yourReview => 'Your review';
@@ -1641,7 +1641,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get payoutNeededBody =>
-      'Tell Krishi where to send your money (bKash, Nagad, Rocket or a bank account). Then you can withdraw.';
+      'Tell Hadiana where to send your money (bKash, Nagad, Rocket or a bank account). Then you can withdraw.';
 
   @override
   String get minimumNotReachedTitle => 'Not enough to withdraw yet';
@@ -1656,7 +1656,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mpHint =>
-      'Krishi pays you every month for this batch, from the farmer being assigned until it is settled. At settlement it is taken from your 5% profit share; if the share is smaller, you keep the monthly pay.';
+      'Hadiana pays you every month for this batch, from the farmer being assigned until it is settled. At settlement it is taken from your 5% profit share; if the share is smaller, you keep the monthly pay.';
 
   @override
   String get mpRate => 'Monthly pay';
@@ -1787,7 +1787,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get yourSteward => 'Your steward';
+  String get yourSteward => 'Your supervisor';
 
   @override
   String get yourStewardHint => 'Call them for help with your batches.';
@@ -1799,7 +1799,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noBudgetLeft =>
-      'All of this batch\'s money has already been requested. Talk to your steward.';
+      'All of this batch\'s money has already been requested. Talk to your supervisor.';
 
   @override
   String moreThanLeft(String amount) {
@@ -1852,7 +1852,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'An estimate, not a guaranteed return. The actual result is known after the sale and settlement.';
 
   @override
-  String get searchInterests => 'Search by plan, reference or steward';
+  String get searchInterests => 'Search by plan, reference or supervisor';
 
   @override
   String get workArea => 'Working area';
@@ -1873,4 +1873,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String fundFromUnspent(String unspent, String sent) {
     return '$unspent from unspent money already held · $sent sent to the wallet';
   }
+
+  @override
+  String get consentNotice =>
+      'Please read and accept our Terms and Conditions and Privacy Policy before continuing.';
+
+  @override
+  String get consentTerms =>
+      'I have read and agree to the Hadiana Terms and Conditions.';
+
+  @override
+  String get consentPrivacy => 'I have read the Hadiana Privacy Policy.';
+
+  @override
+  String get consentMarketing =>
+      'Permission for promotional messages and new investment-plan announcements (optional).';
+
+  @override
+  String get consentRequired =>
+      'Please accept the Terms and Conditions and confirm you have read the Privacy Policy.';
+
+  @override
+  String get readTerms => 'Terms and Conditions';
+
+  @override
+  String get readPrivacy => 'Privacy Policy';
 }

@@ -126,7 +126,7 @@ export async function notify(
 
 /**
  * Notifies every admin (for the Krishi console). `href` is a console path,
- * e.g. "/krishi-console/sales/<id>". Never throws.
+ * e.g. "/hadiana-console/sales/<id>". Never throws.
  */
 export async function notifyAdmins(
   kind: Extract<NotificationKind, `admin_${string}`>,

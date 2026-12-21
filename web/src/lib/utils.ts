@@ -13,3 +13,9 @@ export function formatRoi(min: number | string | null | undefined, max: number |
   const b = Number(max ?? 0);
   return a === b ? `${a}%` : `${a}–${b}%`;
 }
+
+/** This year (Dhaka time) for the copyright line, in Bangla digits for "bn". */
+export function copyrightYear(locale: string): string {
+  const year = Number(new Date().toLocaleString("en-US", { timeZone: "Asia/Dhaka", year: "numeric" }));
+  return new Intl.NumberFormat(locale === "bn" ? "bn-BD" : "en-US", { useGrouping: false }).format(year);
+}

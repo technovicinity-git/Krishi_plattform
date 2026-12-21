@@ -1,3 +1,5 @@
+import { getLocale } from "next-intl/server";
+import { getHero, toLang } from "@/lib/cms/content";
 import { Hero } from "@/components/home/Hero";
 import { Ecosystem } from "@/components/home/Ecosystem";
 import { Opportunities } from "@/components/home/Opportunities";
@@ -11,10 +13,11 @@ import { Faq } from "@/components/home/Faq";
 import { FinalCta } from "@/components/home/FinalCta";
 import { RevealOnScroll } from "@/components/home/RevealOnScroll";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const hero = await getHero("home", toLang(await getLocale()));
   return (
     <>
-      <Hero />
+      <Hero hero={hero} />
       <Ecosystem />
       <Opportunities />
       <Transparency />

@@ -61,6 +61,46 @@ class _SubmitButton extends StatelessWidget {
       );
 }
 
+/// Sign-up agreements: Terms and the Privacy Policy (both required) and
+/// promotional messages (optional). The links open the website pages.
+class _Consents extends StatelessWidget {
+  const _Consents({required this.value, required this.onChanged});
+  final ({bool terms, bool privacy, bool marketing}) value;
+  final ValueChanged<({bool terms, bool privacy, bool marketing})> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final prefix = context.read<Session>().locale == 'en' ? '/en' : '';
+    Widget box(bool checked, String text, ValueChanged<bool> set) => CheckboxListTile(
+          value: checked,
+          onChanged: (v) => set(v ?? false),
+          title: Text(text, style: const TextStyle(fontSize: 14)),
+          controlAffinity: ListTileControlAffinity.leading,
+          contentPadding: EdgeInsets.zero,
+          dense: true,
+        );
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(l.consentNotice, style: const TextStyle(color: KColors.inkSecondary, fontSize: 13.5)),
+      Wrap(spacing: 4, children: [
+        TextButton.icon(
+          onPressed: () => openWebsite('$prefix/terms'),
+          icon: const Icon(Icons.open_in_new, size: 16),
+          label: Text(l.readTerms),
+        ),
+        TextButton.icon(
+          onPressed: () => openWebsite('$prefix/privacy'),
+          icon: const Icon(Icons.open_in_new, size: 16),
+          label: Text(l.readPrivacy),
+        ),
+      ]),
+      box(value.terms, l.consentTerms, (v) => onChanged((terms: v, privacy: value.privacy, marketing: value.marketing))),
+      box(value.privacy, l.consentPrivacy, (v) => onChanged((terms: value.terms, privacy: v, marketing: value.marketing))),
+      box(value.marketing, l.consentMarketing, (v) => onChanged((terms: value.terms, privacy: value.privacy, marketing: v))),
+    ]);
+  }
+}
+
 class _ErrorText extends StatelessWidget {
   const _ErrorText(this.text);
   final String? text;
@@ -153,6 +193,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _password = TextEditingController();
   bool _busy = false;
   String? _error;
+  var _consents = (terms: false, privacy: false, marketing: false);
 
   Future<void> _submit() async {
     final l = context.l;
@@ -160,6 +201,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     if (_name.text.trim().length < 2) problem = l.fullName;
     if (problem == null && !isValidBdPhone(_phone.text)) problem = l.invalidPhone;
     if (problem == null && !isStrongPassword(_password.text)) problem = l.passwordRule;
+    if (problem == null && !(_consents.terms && _consents.privacy)) problem = l.consentRequired;
     if (problem != null) {
       setState(() => _error = problem == l.fullName ? '${l.fullName}: ${l.required}' : problem);
       return;
@@ -174,6 +216,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             phone: _phone.text,
             email: _email.text,
             password: _password.text,
+            marketingOptIn: _consents.marketing,
           );
       // The router sends a new investor to /verify; pass the test code along.
       if (mounted) context.go('/verify', extra: devCode);
@@ -197,6 +240,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         TextField(controller: _email, keyboardType: TextInputType.emailAddress, autofillHints: const [AutofillHints.email],
             decoration: InputDecoration(labelText: l.optional(l.email), prefixIcon: const Icon(Icons.mail_outline))),
         _PasswordField(controller: _password, label: l.passwordLabel, helper: l.passwordHint),
+        _Consents(value: _consents, onChanged: (v) => setState(() => _consents = v)),
         _ErrorText(_error),
         _SubmitButton(label: l.createAccount, busy: _busy, onPressed: _submit),
         TextButton(onPressed: () => context.go('/login'), child: Text(l.haveAccount)),
@@ -404,11 +448,13 @@ class _StewardRegisterScreenState extends State<StewardRegisterScreen> {
   final _password = TextEditingController();
   bool _busy = false;
   String? _error;
+  var _consents = (terms: false, privacy: false, marketing: false);
 
   Future<void> _submit() async {
     final l = context.l;
     if (!isValidBdPhone(_phone.text)) return setState(() => _error = l.invalidPhone);
     if (!isStrongPassword(_password.text)) return setState(() => _error = l.passwordRule);
+    if (!(_consents.terms && _consents.privacy)) return setState(() => _error = l.consentRequired);
     setState(() {
       _busy = true;
       _error = null;
@@ -419,6 +465,7 @@ class _StewardRegisterScreenState extends State<StewardRegisterScreen> {
             phone: _phone.text,
             email: _email.text,
             password: _password.text,
+            marketingOptIn: _consents.marketing,
           );
       // The router sends a steward without details to /steward-details.
     } catch (e) {
@@ -441,6 +488,7 @@ class _StewardRegisterScreenState extends State<StewardRegisterScreen> {
         TextField(controller: _email, keyboardType: TextInputType.emailAddress,
             decoration: InputDecoration(labelText: l.optional(l.email), prefixIcon: const Icon(Icons.mail_outline))),
         _PasswordField(controller: _password, label: l.passwordLabel, helper: l.passwordHint),
+        _Consents(value: _consents, onChanged: (v) => setState(() => _consents = v)),
         _ErrorText(_error),
         _SubmitButton(label: l.continueLabel, busy: _busy, onPressed: _name.text.trim().length >= 2 ? _submit : null),
         TextButton(onPressed: () => context.go('/login'), child: Text(l.haveAccount)),

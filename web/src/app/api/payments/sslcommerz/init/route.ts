@@ -84,13 +84,13 @@ export async function POST(request: Request) {
     cancelUrl: cb("cancel"),
     ipnUrl: cb("ipn"),
     customer: {
-      name: user.fullName ?? "Krishi investor",
+      name: user.fullName ?? "Hadiana investor",
       email: user.email ?? "noreply@krishi.com.bd",
       phone: user.phone ?? "N/A",
       address: "Bangladesh",
       city: "Dhaka",
     },
-    productName: `${offering?.investment_plans?.name_en ?? "Krishi investment"} (${interest.reference})`,
+    productName: `${offering?.investment_plans?.name_en ?? "Hadiana investment"} (${interest.reference})`,
     productCategory: "Livestock investment",
   });
 

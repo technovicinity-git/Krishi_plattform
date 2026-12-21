@@ -6,6 +6,7 @@ import { generateOtp, hashOtp, getOtpExpiry } from "@/lib/auth/otp";
 import { signedInResponse } from "@/lib/auth/session";
 import { toE164, isValidBDPhone } from "@/lib/auth/phone";
 import { showOtpOnScreen } from "@/lib/auth/dev-flags";
+import { consentColumns, consentFields } from "@/lib/auth/consents";
 import { LIMITS, clientIp, tooManyRequests, withinLimits } from "@/lib/security/rate-limit";
 
 export const runtime = "nodejs";
@@ -19,6 +20,7 @@ const schema = z.object({
     .min(8, "Password must be at least 8 characters")
     .regex(/[A-Za-z]/, "Password must contain a letter")
     .regex(/\d/, "Password must contain a number"),
+  ...consentFields,
 });
 
 export async function POST(request: Request) {
@@ -32,7 +34,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const { fullName, phone, email, password } = parsed.data;
+    const { fullName, phone, email, password, marketingOptIn } = parsed.data;
     const e164 = toE164(phone);
     if (!(await withinLimits(LIMITS.register(clientIp(request), e164)))) {
       return tooManyRequests(3600);
@@ -64,6 +66,7 @@ export async function POST(request: Request) {
         email: email || null,
         password_hash: passwordHash,
         status: "pending_activation",
+        ...consentColumns(marketingOptIn),
       })
       .select("id, role")
       .single();

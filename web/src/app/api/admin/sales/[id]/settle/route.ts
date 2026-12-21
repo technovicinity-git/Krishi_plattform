@@ -102,7 +102,7 @@ export async function POST(
           : "Settled at break-even",
     body: totalLoss
       ? `All animals died. The investor gets back the unspent capital: ${fmt(b.investorPayout)}.`
-      : `Krishi received the sale money. Investor payout: ${fmt(b.investorPayout)}.`,
+      : `Hadiana received the sale money. Investor payout: ${fmt(b.investorPayout)}.`,
     amount: b.investorPayout,
     metadata: {
       reference: preview.sale.reference,

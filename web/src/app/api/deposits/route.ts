@@ -114,7 +114,7 @@ export async function POST(request: Request) {
   }
 
   await db.from("investment_interests").update({ status: "onboarding" }).eq("id", interest.id);
-  await notifyAdmins("admin_deposit_submitted", "/krishi-console/deposits", {
+  await notifyAdmins("admin_deposit_submitted", "/hadiana-console/deposits", {
     name: user.fullName ?? user.phone ?? "An investor",
     amount,
     reference: deposit.reference,

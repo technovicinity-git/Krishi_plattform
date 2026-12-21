@@ -24,7 +24,7 @@ export async function POST(request: Request) {
     }
     // Admins change their password in the console (longer rule, audit-logged).
     if (user.role === "admin") {
-      return NextResponse.json({ error: "Use Krishi Console → Settings" }, { status: 403 });
+      return NextResponse.json({ error: "Use Hadiana Console → Settings" }, { status: 403 });
     }
 
     const body = await request.json();

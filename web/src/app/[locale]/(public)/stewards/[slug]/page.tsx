@@ -53,6 +53,7 @@ export default async function StewardProfilePage({
   type PublicOffering = {
     id: string;
     status: string;
+    districts: { slug: string | null; name_en: string | null; name_bn: string | null } | null;
     investment_plans: {
       status: string;
       slug: string;
@@ -63,7 +64,6 @@ export default async function StewardProfilePage({
       estimated_roi_min: number;
       estimated_roi_max: number;
       unit_price: number;
-      districts: { slug: string | null; name_en: string | null; name_bn: string | null } | null;
     } | null;
   };
   const allOfferings = (steward.steward_plan_offerings ?? []) as unknown as PublicOffering[];
@@ -251,7 +251,7 @@ export default async function StewardProfilePage({
               {activeOfferings.map((o) => {
                 const plan = o.investment_plans;
                 if (!plan) return null;
-                const districtSlug = plan.districts?.slug ?? "district";
+                const districtSlug = o.districts?.slug ?? "district";
                 const offeringSlug = buildOfferingSlug(
                   plan.slug,
                   districtSlug,
@@ -291,7 +291,7 @@ export default async function StewardProfilePage({
                           {planName}
                         </h3>
                         <p className="mt-1 text-[12px] text-ink-muted">
-                          {(bn ? plan.districts?.name_bn : null) ?? plan.districts?.name_en} ·{" "}
+                          {(bn ? o.districts?.name_bn : null) ?? o.districts?.name_en} ·{" "}
                           {t("months", { count: plan.duration_months })}
                         </p>
                       </div>

@@ -126,10 +126,10 @@ export async function PATCH(
     author_id: user.id,
     author_role: "steward",
     update_type: approve ? "sale" : "note",
-    title: approve ? "Sale confirmed by steward" : "Sale not confirmed",
+    title: approve ? "Sale confirmed by supervisor" : "Sale not confirmed",
     body: approve
-      ? `Sale of ৳${amount.toLocaleString("en-IN")} confirmed. The farmer can now send the money to Krishi.`
-      : `The steward did not confirm the sale. Reason: ${reason}`,
+      ? `Sale of ৳${amount.toLocaleString("en-IN")} confirmed. The farmer can now send the money to Hadiana.`
+      : `The supervisor did not confirm the sale. Reason: ${reason}`,
     amount: approve ? amount : null,
     metadata: {
       reference: sale.reference,

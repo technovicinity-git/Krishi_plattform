@@ -48,7 +48,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Could not create the withdrawal" }, { status: 500 });
   }
 
-  await notifyAdmins("admin_withdrawal_requested", "/krishi-console/withdrawals", {
+  await notifyAdmins("admin_withdrawal_requested", "/hadiana-console/withdrawals", {
     name: user.fullName ?? user.phone ?? "A user",
     amount,
   });

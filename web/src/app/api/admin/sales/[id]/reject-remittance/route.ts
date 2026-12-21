@@ -66,7 +66,7 @@ export async function POST(
     author_role: "admin",
     update_type: "note",
     title: "Sale payment not received",
-    body: `Krishi could not confirm the payment. Reason: ${parsed.data.reason}`,
+    body: `Hadiana could not confirm the payment. Reason: ${parsed.data.reason}`,
     metadata: { i18n: timeline("remit_rejected", { reason: parsed.data.reason }) },
   });
 
@@ -118,7 +118,7 @@ async function rejectTotalLoss(request: Request, id: string, adminId: string, re
     author_role: "admin",
     update_type: "note",
     title: "Total loss not accepted",
-    body: `Krishi sent the total-loss closing back. Reason: ${reason}`,
+    body: `Hadiana sent the total-loss closing back. Reason: ${reason}`,
     metadata: { i18n: timeline("total_loss_rejected", { reason }) },
   });
 

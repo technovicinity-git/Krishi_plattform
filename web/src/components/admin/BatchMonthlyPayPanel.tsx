@@ -22,8 +22,8 @@ export function BatchMonthlyPayPanel({
 
   return (
     <Panel
-      title="Steward monthly pay"
-      description="Paid by Krishi every month from farmer assigned to settlement, then matched with the steward's 5% share."
+      title="Supervisor monthly pay"
+      description="Paid by Hadiana every month from farmer assigned to settlement, then matched with the supervisor's 5% share."
       className="h-fit"
     >
       <div className="flex flex-col gap-4">
@@ -96,11 +96,11 @@ export function BatchMonthlyPayPanel({
 
         {pay.settled && (
           <div className="rounded-xl bg-cream px-4 py-3">
-            <DetailRow label="Steward's 5% share" value={formatBDT(pay.settled.share)} />
+            <DetailRow label="Supervisor's 5% share" value={formatBDT(pay.settled.share)} />
             <DetailRow label={`Monthly pay (${pay.settled.months} months)`} value={formatBDT(pay.settled.monthlyTotal)} />
             <DetailRow label="Top-up at settlement" value={formatBDT(pay.settled.topup)} />
             <DetailRow
-              label="Krishi loss"
+              label="Hadiana loss"
               value={
                 <span className={pay.settled.platformLoss > 0 ? "text-danger" : undefined}>
                   {formatBDT(pay.settled.platformLoss)}

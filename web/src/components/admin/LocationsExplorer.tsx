@@ -108,7 +108,7 @@ export function LocationsExplorer({ divisions }: { divisions: DivisionView[] }) 
 
       {shown.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-border-light bg-white px-6 py-14 text-center text-[13.5px] text-ink-muted">
-          {activeOnly && !q ? "No district has a plan or steward yet." : `Nothing matches “${query}”.`}
+          {activeOnly && !q ? "No district has a plan or supervisor yet." : `Nothing matches “${query}”.`}
         </div>
       ) : (
         <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-2">
@@ -162,7 +162,7 @@ export function LocationsExplorer({ divisions }: { divisions: DivisionView[] }) 
                           </span>
                           <span className="hidden items-center gap-1.5 sm:flex">
                             {d.plans > 0 && <Pill tone="brand">{d.plans} plan{d.plans === 1 ? "" : "s"}</Pill>}
-                            {d.stewards > 0 && <Pill tone="camel">{d.stewards} steward{d.stewards === 1 ? "" : "s"}</Pill>}
+                            {d.stewards > 0 && <Pill tone="camel">{d.stewards} supervisor{d.stewards === 1 ? "" : "s"}</Pill>}
                             <Pill>{d.thanas.length} thanas</Pill>
                           </span>
                           <svg
@@ -179,7 +179,7 @@ export function LocationsExplorer({ divisions }: { divisions: DivisionView[] }) 
                         {/* Counts on phones, under the name. */}
                         <div className="-mt-1.5 flex flex-wrap gap-1.5 px-5 pb-2.5 pl-10 sm:hidden">
                           {d.plans > 0 && <Pill tone="brand">{d.plans} plans</Pill>}
-                          {d.stewards > 0 && <Pill tone="camel">{d.stewards} stewards</Pill>}
+                          {d.stewards > 0 && <Pill tone="camel">{d.stewards} supervisors</Pill>}
                           <Pill>{d.thanas.length} thanas</Pill>
                         </div>
                         <div
@@ -224,7 +224,7 @@ export function LocationsExplorer({ divisions }: { divisions: DivisionView[] }) 
 
       <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11.5px] text-ink-muted">
         <span className="flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-full bg-brand" /> Active: has a plan or a steward
+          <span className="h-2 w-2 rounded-full bg-brand" /> Active: has a plan or a supervisor
         </span>
         <span className="flex items-center gap-1.5">
           <span className="inline-block h-3 w-5 rounded-[3px] border border-brand/40 bg-brand-tint" /> Thana with offerings (count)

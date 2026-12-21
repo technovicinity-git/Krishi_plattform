@@ -20,10 +20,10 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
     .from("steward_plan_offerings")
     .select(`
       id, units_offered, units_funded, status, rejection_reason, created_at,
+      districts ( name_en, name_bn ),
       investment_plans (
         name_en, name_bn, status, unit_price, duration_months, estimated_roi_min, estimated_roi_max,
-        livestock_categories ( name_en, name_bn ),
-        districts ( name_en, name_bn )
+        livestock_categories ( name_en, name_bn )
       )
     `)
     .eq("id", id)
@@ -34,10 +34,11 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
   type Named = { name_en: string | null; name_bn: string | null } | null;
   const o = data as unknown as {
     id: string; units_offered: number; units_funded: number; status: string; rejection_reason: string | null; created_at: string;
+    districts: Named;
     investment_plans: {
       name_en: string | null; name_bn: string | null; status: string; unit_price: number | string;
       duration_months: number; estimated_roi_min: number | string; estimated_roi_max: number | string;
-      livestock_categories: Named; districts: Named;
+      livestock_categories: Named;
     } | null;
   };
   const plan = o.investment_plans;
@@ -73,8 +74,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
       roiMax: Number(plan?.estimated_roi_max ?? 0),
       categoryEn: plan?.livestock_categories?.name_en ?? null,
       categoryBn: plan?.livestock_categories?.name_bn ?? plan?.livestock_categories?.name_en ?? null,
-      districtEn: plan?.districts?.name_en ?? null,
-      districtBn: plan?.districts?.name_bn ?? plan?.districts?.name_en ?? null,
+      districtEn: o.districts?.name_en ?? null,
+      districtBn: o.districts?.name_bn ?? o.districts?.name_en ?? null,
     },
     interests: ((interestRows ?? []) as unknown as InterestRow[]).map((i) => ({
       id: i.id,

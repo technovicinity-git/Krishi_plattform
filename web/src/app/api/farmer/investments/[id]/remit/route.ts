@@ -112,10 +112,10 @@ export async function POST(
     author_id: user.id,
     author_role: "farmer",
     update_type: "sale",
-    title: "Sale money sent to Krishi",
+    title: "Sale money sent to Hadiana",
     body:
       data.note ||
-      `Sent ৳${amount.toLocaleString("en-IN")} to Krishi${data.txn_id ? ` (Txn ${data.txn_id})` : ""}. Waiting for admin confirmation.`,
+      `Sent ৳${amount.toLocaleString("en-IN")} to Hadiana${data.txn_id ? ` (Txn ${data.txn_id})` : ""}. Waiting for admin confirmation.`,
     amount,
     metadata: {
       reference: sale.reference,
@@ -124,7 +124,7 @@ export async function POST(
     },
   });
 
-  await notifyAdmins("admin_remittance_submitted", `/krishi-console/sales/${sale.id}`, {
+  await notifyAdmins("admin_remittance_submitted", `/hadiana-console/sales/${sale.id}`, {
     name: user.fullName ?? "The farmer",
     amount,
     reference: sale.reference,

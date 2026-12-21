@@ -48,7 +48,7 @@ export function LoginForm() {
       // Route based on role
       const target =
         data.role === "admin"
-          ? "/krishi-console"
+          ? "/hadiana-console"
           : data.role === "steward"
             ? "/steward"
             : data.role === "farmer"
@@ -141,7 +141,7 @@ export function LoginForm() {
         </Link>
         {/* The admin console has no language prefix, so this is a plain link. */}
         <NextLink
-          href="/krishi-console/login"
+          href="/hadiana-console/login"
           className="group inline-flex items-center gap-1 rounded-full px-2 py-1 text-[12px] font-medium text-ink-muted transition-colors hover:text-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
         >
           {t("adminLink")}

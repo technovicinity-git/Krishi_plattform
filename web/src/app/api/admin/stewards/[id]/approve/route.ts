@@ -25,7 +25,7 @@ export async function POST(
     .maybeSingle();
 
   if (!steward || steward.role !== "steward") {
-    return NextResponse.json({ error: "Steward not found" }, { status: 404 });
+    return NextResponse.json({ error: "Supervisor not found" }, { status: 404 });
   }
 
   const { error } = await db

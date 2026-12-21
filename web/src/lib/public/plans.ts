@@ -12,8 +12,8 @@ export interface OfferingListItem {
   divisionNameBn: string;
   districtNameEn: string;
   districtNameBn: string;
-  thanaNameEn: string | null;
-  thanaNameBn: string | null;
+  divisionSlug: string;
+  districtSlug: string;
   durationMonths: number;
   roiMin: number;
   roiMax: number;
@@ -35,7 +35,6 @@ export interface PlanFilters {
   search?: string;
   divisionSlug?: string;
   districtSlug?: string;
-  thanaSlug?: string;
   categorySlug?: string;
   durationBucket?: "short" | "medium" | "long";
   roiBucket?: "10-15" | "15-20" | "20-30";
@@ -90,16 +89,14 @@ export async function listPublicOfferings(filters: PlanFilters = {}) {
       units_offered,
       units_funded,
       status,
-      thana_id,
-      thanas${filters.thanaSlug ? "!inner" : ""} ( name_en, name_bn, slug ),
+      divisions!inner ( slug, name_en, name_bn ),
+      districts!inner ( slug, name_en, name_bn ),
       investment_plans!inner (
         id, slug, name_en, name_bn, image_path,
         duration_months, unit_price, animal_allocation, care_allocation,
         estimated_roi_min, estimated_roi_max,
         status,
-        livestock_categories!inner ( slug, name_en, name_bn ),
-        divisions!inner ( slug, name_en, name_bn ),
-        districts!inner ( slug, name_en, name_bn )
+        livestock_categories!inner ( slug, name_en, name_bn )
       ),
       users!steward_id!inner ( id, full_name )
       `,
@@ -120,14 +117,12 @@ export async function listPublicOfferings(filters: PlanFilters = {}) {
   if (filters.categorySlug) {
     query = query.eq("investment_plans.livestock_categories.slug", filters.categorySlug);
   }
+  // Location is the supervisor offering's (one plan can be offered in many districts).
   if (filters.divisionSlug) {
-    query = query.eq("investment_plans.divisions.slug", filters.divisionSlug);
+    query = query.eq("divisions.slug", filters.divisionSlug);
   }
   if (filters.districtSlug) {
-    query = query.eq("investment_plans.districts.slug", filters.districtSlug);
-  }
-  if (filters.thanaSlug) {
-    query = query.eq("thanas.slug", filters.thanaSlug);
+    query = query.eq("districts.slug", filters.districtSlug);
   }
 
   // Duration bucket
@@ -192,7 +187,8 @@ export async function listPublicOfferings(filters: PlanFilters = {}) {
     id: string;
     units_offered: number;
     units_funded: number;
-    thanas: { name_en: string | null; name_bn: string | null } | null;
+    divisions: Place;
+    districts: Place;
     users: { id: string; full_name: string | null };
     investment_plans: {
       slug: string;
@@ -207,8 +203,6 @@ export async function listPublicOfferings(filters: PlanFilters = {}) {
       animal_allocation: number | string;
       care_allocation: number | string;
       livestock_categories: Place;
-      divisions: Place;
-      districts: Place;
     };
   };
   const rows = (data ?? []) as unknown as OfferingListRow[];
@@ -219,7 +213,7 @@ export async function listPublicOfferings(filters: PlanFilters = {}) {
       offeringId: row.id,
       offeringSlug: buildOfferingSlug(
         plan.slug,
-        plan.districts.slug,
+        row.districts.slug,
         steward.full_name ?? "steward",
       ),
       planNameEn: plan.name_en,
@@ -227,12 +221,12 @@ export async function listPublicOfferings(filters: PlanFilters = {}) {
       categorySlug: plan.livestock_categories.slug,
       categoryNameEn: plan.livestock_categories.name_en,
       categoryNameBn: plan.livestock_categories.name_bn,
-      divisionNameEn: plan.divisions.name_en,
-      divisionNameBn: plan.divisions.name_bn,
-      districtNameEn: plan.districts.name_en,
-      districtNameBn: plan.districts.name_bn,
-      thanaNameEn: row.thanas?.name_en ?? null,
-      thanaNameBn: row.thanas?.name_bn ?? null,
+      divisionNameEn: row.divisions.name_en,
+      divisionNameBn: row.divisions.name_bn,
+      districtNameEn: row.districts.name_en,
+      districtNameBn: row.districts.name_bn,
+      divisionSlug: row.divisions.slug,
+      districtSlug: row.districts.slug,
       durationMonths: plan.duration_months,
       roiMin: Number(plan.estimated_roi_min),
       roiMax: Number(plan.estimated_roi_max),
@@ -245,7 +239,7 @@ export async function listPublicOfferings(filters: PlanFilters = {}) {
       imagePath: plan.image_path,
       steward: {
         id: steward.id,
-        name: steward.full_name ?? "Steward",
+        name: steward.full_name ?? "Supervisor",
         type: null,
       },
     };
@@ -268,4 +262,23 @@ export async function findPublicOfferingBySlug(slug: string) {
 export async function findPublicOfferingById(id: string) {
   const { items } = await listPublicOfferings({ limit: 500, status: "all" });
   return items.find((o) => o.offeringId === id) ?? null;
+}
+export interface LocationOptions {
+  divisions: { slug: string; nameEn: string; nameBn: string }[];
+  districts: { slug: string; divisionSlug: string; nameEn: string; nameBn: string }[];
+}
+
+/** Divisions and their districts, for the plan filters. */
+export async function getLocationOptions(): Promise<LocationOptions> {
+  const db = createAdminClient();
+  const [{ data: divisions }, { data: districts }] = await Promise.all([
+    db.from("divisions").select("slug, name_en, name_bn").order("sort_order"),
+    db.from("districts").select("slug, name_en, name_bn, divisions!inner ( slug )").order("sort_order"),
+  ]);
+  return {
+    divisions: (divisions ?? []).map((d) => ({ slug: d.slug, nameEn: d.name_en, nameBn: d.name_bn ?? d.name_en })),
+    districts: ((districts ?? []) as unknown as { slug: string; name_en: string; name_bn: string | null; divisions: { slug: string } }[]).map(
+      (d) => ({ slug: d.slug, divisionSlug: d.divisions.slug, nameEn: d.name_en, nameBn: d.name_bn ?? d.name_en }),
+    ),
+  };
 }

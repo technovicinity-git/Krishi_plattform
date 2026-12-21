@@ -157,10 +157,10 @@ export async function POST(
   });
 
   const parties = await investmentParties(id);
-  if (toSend === 0) await notifyAdmins("admin_total_loss", `/krishi-console/sales/${sale.id}`, {
+  if (toSend === 0) await notifyAdmins("admin_total_loss", `/hadiana-console/sales/${sale.id}`, {
     reference: parties?.reference ?? sale.reference,
     plan: parties?.plan,
-    name: user.fullName ?? "The steward",
+    name: user.fullName ?? "The supervisor",
   });
   if (parties) {
     const params = { reference: parties.reference, plan: parties.plan, planBn: parties.planBn };

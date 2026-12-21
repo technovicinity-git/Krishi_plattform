@@ -26,10 +26,10 @@ export function getMenuItemsForRole(role: string, locale?: string): MenuItem[] {
       ];
     case "admin":
       return [
-        { label: "Admin Console", href: `/krishi-console` },
-        { label: "Plans", href: `/krishi-console/plans` },
-        { label: "KYC Reviews", href: `/krishi-console/kyc` },
-        { label: "Stewards", href: `/krishi-console/stewards` },
+        { label: "Admin Console", href: `/hadiana-console` },
+        { label: "Plans", href: `/hadiana-console/plans` },
+        { label: "KYC Reviews", href: `/hadiana-console/kyc` },
+        { label: "Supervisors", href: `/hadiana-console/stewards` },
       ];
     default:
       return [];

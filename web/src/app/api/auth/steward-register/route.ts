@@ -4,6 +4,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { hashPassword } from "@/lib/auth/password";
 import { signedInResponse } from "@/lib/auth/session";
 import { toE164, isValidBDPhone } from "@/lib/auth/phone";
+import { consentColumns, consentFields } from "@/lib/auth/consents";
 import { LIMITS, clientIp, tooManyRequests, withinLimits } from "@/lib/security/rate-limit";
 import { notifyAdmins } from "@/lib/notifications/notify";
 
@@ -18,6 +19,7 @@ const schema = z.object({
     .min(8, "Password must be at least 8 characters")
     .regex(/[A-Za-z]/, "Password must contain a letter")
     .regex(/\d/, "Password must contain a number"),
+  ...consentFields,
 });
 
 export async function POST(request: Request) {
@@ -64,6 +66,7 @@ export async function POST(request: Request) {
         status: "active",
         steward_approval_status: "pending",
         phone_verified_at: new Date().toISOString(),
+        ...consentColumns(parsed.data.marketingOptIn),
       })
       .select("id")
       .single();
@@ -71,12 +74,12 @@ export async function POST(request: Request) {
     if (insertError || !user) {
       console.error("[steward-register] insert failed:", insertError);
       return NextResponse.json(
-        { error: "Failed to create steward account" },
+        { error: "Failed to create supervisor account" },
         { status: 500 },
       );
     }
 
-    await notifyAdmins("admin_steward_applied", `/krishi-console/stewards/${user.id}`, {
+    await notifyAdmins("admin_steward_applied", `/hadiana-console/stewards/${user.id}`, {
       name: parsed.data.fullName,
     });
 

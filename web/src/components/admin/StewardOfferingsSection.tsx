@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useDialog } from "@/components/ui/dialog-provider";
 
@@ -9,8 +9,14 @@ interface Steward {
   full_name: string;
 }
 
-interface Thana {
+interface Division {
   id: string;
+  name_en: string;
+}
+
+interface District {
+  id: string;
+  division_id: string;
   name_en: string;
 }
 
@@ -18,8 +24,10 @@ export interface OfferingRow {
   id: string;
   steward_id: string;
   steward_name: string;
-  thana_id: string | null;
-  thana_name: string | null;
+  division_id: string;
+  district_id: string;
+  /** "District, Division" */
+  location: string;
   units_offered: number;
   units_funded: number;
   status: string;
@@ -28,7 +36,8 @@ export interface OfferingRow {
 interface Props {
   planId: string;
   stewards: Steward[];
-  thanas: Thana[];
+  divisions: Division[];
+  districts: District[];
   offerings: OfferingRow[];
 }
 
@@ -51,7 +60,8 @@ const STATUS_STYLE: Record<string, string> = {
 export function StewardOfferingsSection({
   planId,
   stewards,
-  thanas,
+  divisions,
+  districts,
   offerings,
 }: Props) {
   const router = useRouter();
@@ -62,7 +72,12 @@ export function StewardOfferingsSection({
 
   const [showAdd, setShowAdd] = useState(false);
   const [newStewardId, setNewStewardId] = useState("");
-  const [newThanaId, setNewThanaId] = useState("");
+  const [newDivisionId, setNewDivisionId] = useState("");
+  const [newDistrictId, setNewDistrictId] = useState("");
+  const divisionDistricts = useMemo(
+    () => districts.filter((d) => d.division_id === newDivisionId),
+    [districts, newDivisionId],
+  );
   const [newUnits, setNewUnits] = useState("10");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -72,14 +87,17 @@ export function StewardOfferingsSection({
 
   const resetForm = () => {
     setNewStewardId("");
-    setNewThanaId("");
+    setNewDivisionId("");
+    setNewDistrictId("");
     setNewUnits("10");
     setError(null);
   };
 
   const handleCreate = async () => {
     setError(null);
-    if (!newStewardId) return setError("Choose a steward.");
+    if (!newStewardId) return setError("Choose a supervisor.");
+    if (!newDivisionId) return setError("Choose a division.");
+    if (!newDistrictId) return setError("Choose a district.");
     const unitsNum = Number(newUnits);
     if (!Number.isFinite(unitsNum) || unitsNum < 1) {
       return setError("Units must be at least 1.");
@@ -92,7 +110,8 @@ export function StewardOfferingsSection({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           steward_id: newStewardId,
-          thana_id: newThanaId || null,
+          division_id: newDivisionId,
+          district_id: newDistrictId,
           units_offered: unitsNum,
           status: "approved",
         }),
@@ -150,7 +169,7 @@ export function StewardOfferingsSection({
     const ok = await confirm({
       title: "Reject this offering?",
       message:
-        "The steward will be notified and the offering will not appear publicly.",
+        "The supervisor will be notified and the offering will not appear publicly.",
       confirmLabel: "Reject",
       variant: "danger",
     });
@@ -192,7 +211,7 @@ export function StewardOfferingsSection({
       <div className="flex items-center justify-between gap-4">
         <div className="flex flex-col gap-1">
           <h2 className="text-[11px] font-bold uppercase tracking-[0.02em] text-ink-muted">
-            Steward Offerings
+            Supervisor Offerings
           </h2>
           <p className="text-[12px] text-ink-secondary">
             Who can offer this plan and how many units each. Only approved
@@ -213,15 +232,15 @@ export function StewardOfferingsSection({
       {/* Add form */}
       {showAdd && (
         <div className="flex flex-col gap-3 rounded-[8px] border border-border-light bg-cream p-4">
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-4">
             <label className="flex flex-col gap-1.5">
-              <span className="text-[11px] font-semibold text-ink-muted">Steward</span>
+              <span className="text-[11px] font-semibold text-ink-muted">Supervisor</span>
               <select
                 value={newStewardId}
                 onChange={(e) => setNewStewardId(e.target.value)}
                 className="h-[38px] rounded-[6px] border border-border-light bg-white px-2 text-[13px] text-ink"
               >
-                <option value="">Choose steward</option>
+                <option value="">Choose supervisor</option>
                 {availableStewards.map((s) => (
                   <option key={s.id} value={s.id}>
                     {s.full_name}
@@ -230,16 +249,35 @@ export function StewardOfferingsSection({
               </select>
             </label>
             <label className="flex flex-col gap-1.5">
-              <span className="text-[11px] font-semibold text-ink-muted">Thana (optional)</span>
+              <span className="text-[11px] font-semibold text-ink-muted">Division</span>
               <select
-                value={newThanaId}
-                onChange={(e) => setNewThanaId(e.target.value)}
+                value={newDivisionId}
+                onChange={(e) => {
+                  setNewDivisionId(e.target.value);
+                  setNewDistrictId("");
+                }}
                 className="h-[38px] rounded-[6px] border border-border-light bg-white px-2 text-[13px] text-ink"
               >
-                <option value="">No specific thana</option>
-                {thanas.map((t) => (
-                  <option key={t.id} value={t.id}>
-                    {t.name_en}
+                <option value="">Choose division</option>
+                {divisions.map((d) => (
+                  <option key={d.id} value={d.id}>
+                    {d.name_en}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="flex flex-col gap-1.5">
+              <span className="text-[11px] font-semibold text-ink-muted">District</span>
+              <select
+                value={newDistrictId}
+                onChange={(e) => setNewDistrictId(e.target.value)}
+                disabled={!newDivisionId}
+                className="h-[38px] rounded-[6px] border border-border-light bg-white px-2 text-[13px] text-ink disabled:opacity-60"
+              >
+                <option value="">{newDivisionId ? "Choose district" : "Choose a division first"}</option>
+                {divisionDistricts.map((d) => (
+                  <option key={d.id} value={d.id}>
+                    {d.name_en}
                   </option>
                 ))}
               </select>
@@ -275,7 +313,7 @@ export function StewardOfferingsSection({
             <button
               type="button"
               onClick={handleCreate}
-              disabled={saving || !newStewardId}
+              disabled={saving || !newStewardId || !newDistrictId}
               className="h-[38px] rounded-[6px] bg-brand px-5 text-[12px] font-bold text-white hover:bg-brand-hover disabled:opacity-60"
             >
               {saving ? "Saving…" : "Create offering"}
@@ -295,10 +333,10 @@ export function StewardOfferingsSection({
             <thead className="border-b border-border-light bg-stone">
               <tr>
                 <th className="px-4 py-2 text-left text-[10px] font-bold uppercase tracking-[0.02em] text-ink-muted">
-                  Steward
+                  Supervisor
                 </th>
                 <th className="px-4 py-2 text-left text-[10px] font-bold uppercase tracking-[0.02em] text-ink-muted">
-                  Thana
+                  Location
                 </th>
                 <th className="px-4 py-2 text-center text-[10px] font-bold uppercase tracking-[0.02em] text-ink-muted">
                   Units
@@ -327,7 +365,7 @@ export function StewardOfferingsSection({
                       {o.steward_name}
                     </td>
                     <td className="px-4 py-3 text-[12px] text-ink-secondary">
-                      {o.thana_name ?? "—"}
+                      {o.location}
                     </td>
                     <td className="px-4 py-3 text-center">
                       <div className="text-[12px] font-semibold text-ink">
@@ -419,13 +457,13 @@ export function StewardOfferingsSection({
 
       {availableStewards.length === 0 && offerings.length > 0 && (
         <p className="text-[11px] text-ink-muted">
-          All approved stewards already offer this plan. To add more, approve new
-          stewards in the Stewards section.
+          All approved supervisors already offer this plan. To add more, approve new
+          supervisors in the Supervisors section.
         </p>
       )}
       {stewards.length === 0 && (
         <p className="text-[11px] text-brand">
-          No approved stewards exist yet. Approve a steward first in the Stewards
+          No approved supervisors exist yet. Approve a supervisor first in the Supervisors
           section.
         </p>
       )}

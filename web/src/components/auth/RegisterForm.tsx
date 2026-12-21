@@ -7,7 +7,7 @@ import { registerSchema } from "@/lib/auth/schemas";
 import { toE164 } from "@/lib/auth/phone";
 import { FormInput } from "./FormInput";
 import { FormPasswordInput } from "./FormPasswordInput";
-import { FormCheckbox } from "./FormCheckbox";
+import { NO_CONSENTS, SignupConsents, consentBody, consentsComplete } from "./SignupConsents";
 import { useDialog } from "@/components/ui/dialog-provider";
 
 export function RegisterForm() {
@@ -21,7 +21,7 @@ export function RegisterForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [agreed, setAgreed] = useState(false);
+  const [consents, setConsents] = useState(NO_CONSENTS);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -40,7 +40,7 @@ export function RegisterForm() {
       setError(parsed.error.issues[0]?.message ?? tErr("generic"));
       return;
     }
-    if (!agreed) {
+    if (!consentsComplete(consents)) {
       await alert({
         title: t("agreementRequired"),
         variant: "danger",
@@ -54,7 +54,7 @@ export function RegisterForm() {
       const res = await fetch("/api/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ fullName, phone, email, password }),
+        body: JSON.stringify({ fullName, phone, email, password, ...consentBody(consents) }),
       });
 
       const data = await res.json();
@@ -136,17 +136,7 @@ export function RegisterForm() {
           required
           autoComplete="new-password"
         />
-        <FormCheckbox id="terms" checked={agreed} onChange={setAgreed}>
-          {t("agreePrefix")}{" "}
-          <Link href="/terms" className="font-semibold text-brand underline">
-            {t("termsLink")}
-          </Link>{" "}
-          {t("and")}{" "}
-          <Link href="/privacy" className="font-semibold text-brand underline">
-            {t("privacyLink")}
-          </Link>
-          .
-        </FormCheckbox>
+        <SignupConsents value={consents} onChange={setConsents} />
       </div>
 
       {error && (

@@ -1,6 +1,5 @@
-import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import { logoSrc } from "@/lib/brand";
+import { BrandLogo } from "@/components/brand/BrandLogo";
 import { Link } from "@/i18n/navigation";
 import { BackLink } from "@/components/ui/BackLink";
 
@@ -28,14 +27,7 @@ export function OnboardingShell({
       <header className="border-b border-border-light bg-cream">
         <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-6 py-4 sm:px-10 lg:px-20">
           <Link href="/" aria-label={tu("home")} className="relative block h-10 w-40">
-            <Image
-              src={logoSrc(locale)}
-              alt={tu("brand")}
-              fill
-              priority
-              sizes="160px"
-              className="object-contain object-left"
-            />
+            <BrandLogo locale={locale} alt={tu("brand")} sizes="160px" />
           </Link>
           <BackLink href="/portal/profile">{exitLabel ?? t("exitDefault")}</BackLink>
         </div>

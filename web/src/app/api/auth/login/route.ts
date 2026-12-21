@@ -63,7 +63,7 @@ export async function POST(request: Request) {
     if (parsed.data.client === "mobile" || isMobileClient(request)) {
       // The app is for investors, stewards and farmers; admins use the console.
       if (role === "admin") {
-        return NextResponse.json({ error: "Admins sign in on the Krishi console" }, { status: 403 });
+        return NextResponse.json({ error: "Admins sign in on the Hadiana console" }, { status: 403 });
       }
       const token = await mobileToken({ sub: user.id, role });
       return NextResponse.json({ success: true, role, token });
