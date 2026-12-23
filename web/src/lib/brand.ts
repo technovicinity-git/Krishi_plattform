@@ -1,7 +1,7 @@
 /** Built-in logos, used until an admin uploads others (CMS → Branding). */
 export const DEFAULT_LOGOS = {
-  en: "/logo/hadiana-web-en.webp",
-  bn: "/logo/hadiana-web-bn.webp",
+  en: "/logo/hadiana-logo-en.webp",
+  bn: "/logo/hadiana-logo-bn.webp",
 } as const;
 
 export const DEFAULT_FAVICON = "/favicon.ico";
