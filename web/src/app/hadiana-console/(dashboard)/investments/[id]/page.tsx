@@ -13,6 +13,7 @@ import { ExpensesList } from "@/components/investment/ExpensesList";
 import { UpdatesList } from "@/components/investment/UpdatesList";
 import { AnimalsPanel } from "@/components/animals/AnimalsPanel";
 import { ReportDownload } from "@/components/reports/ReportDownload";
+import { AgreementDownload } from "@/components/reports/AgreementDownload";
 import { BatchMonthlyPayPanel } from "@/components/admin/BatchMonthlyPayPanel";
 import { getBatchMonthlyPay } from "@/lib/investments/monthly-pay";
 
@@ -63,6 +64,11 @@ export default async function AdminInvestmentDetailPage({ params }: { params: Pr
         actions={
           <div className="flex flex-wrap items-center gap-3">
             <ReportDownload endpoint={`/api/reports/investment/${inv.id}`} locale="en" />
+            <AgreementDownload href={`/api/agreements/investment/${inv.id}?party=investor`} label="Investor agreement" />
+            {inv.farmer && (
+              <AgreementDownload href={`/api/agreements/investment/${inv.id}?party=farmer`} label="Farmer agreement" />
+            )}
+            <AgreementDownload href={`/api/agreements/investment/${inv.id}?party=supervisor`} label="Supervisor record" />
             <StatusBadge tone={toneFor(inv.currentStage)} className="text-[11px]">
               {STAGE_LABEL[inv.currentStage] ?? inv.currentStage}
             </StatusBadge>

@@ -155,6 +155,8 @@ export default async function EditPlanPage({
           estimated_roi_max: Number(plan.estimated_roi_max),
           steward_monthly_pay: Number(plan.steward_monthly_pay ?? 0),
           risk_information: plan.risk_information ?? "",
+          animal_age_en: plan.animal_age_en ?? "",
+          animal_age_bn: plan.animal_age_bn ?? "",
           image_path: plan.image_path,
           status: plan.status,
         }}

@@ -1573,6 +1573,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get downloadStatement => 'Download statement (PDF)';
 
   @override
+  String get downloadAgreement => 'Download agreement (PDF)';
+
+  @override
   String get rateSteward => 'Rate your supervisor';
 
   @override

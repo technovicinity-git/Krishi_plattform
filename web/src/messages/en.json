@@ -771,13 +771,42 @@
       "contactSupport": "Contact Support",
       "legalNote": "By showing interest you are not making a binding commitment. Our expert team will contact you to guide you through the next steps."
     },
+    "glance": {
+      "eyebrow": "Plan at a glance",
+      "tagline": "Invest in cattle, support a local farmer and share the realised profit.",
+      "assetOwner": "Asset owner",
+      "assetOwnerValue": "Investor",
+      "amount": "Investment amount",
+      "perUnit": "{amount}/unit",
+      "age": "Animal age at purchase",
+      "duration": "Project duration",
+      "units": "Units available",
+      "management": "Livestock management",
+      "managementValue": "Registered farmer",
+      "monitoring": "Project monitoring",
+      "monitoringValue": "Hadiana supervisor",
+      "return": "Estimated project return (not guaranteed)",
+      "flowTitle": "How it works",
+      "flow": [
+        "Select cattle",
+        "Invest",
+        "Farmer fattens cattle",
+        "Supervisor monitors",
+        "Cattle sold",
+        "Capital returned first",
+        "Profit shared"
+      ],
+      "priceNote": "The stated price is indicative and is the maximum purchase price. If an animal is bought for less, the difference is not spent on the animal: it stays yours as unspent funds in your Hadiana account, without interest.",
+      "agreement": "Read the investor agreement (PDF)",
+      "terms": "Terms and Conditions"
+    },
     "documents": {
       "heading": "Important Documents",
       "view": "VIEW",
       "items": {
         "terms": "Investment Terms",
-        "risk": "Risk Disclosure & Policies",
-        "infoSheet": "Opportunity Information Sheet"
+        "privacy": "Privacy Policy",
+        "agreement": "Investor Agreement (sample)"
       }
     },
     "riskCard": {
@@ -2099,7 +2128,11 @@
       "walletHint": "Every payout, profit share and withdrawal, with a running balance.",
       "batchesHeading": "Investment statements",
       "batchesHint": "Money, animals, fund requests, expenses, sale and settlement of one batch.",
-      "noBatches": "No batches yet."
+      "noBatches": "No batches yet.",
+      "agreement": "Agreement (PDF)",
+      "assignmentRecord": "Assignment record (PDF)",
+      "supervisorAgreement": "Supervisor agreement (PDF)",
+      "agreementHint": "Your agreement with Hadiana, filled with your details. Download it any time."
     },
     "review": {
       "heading": "Rate {name}",

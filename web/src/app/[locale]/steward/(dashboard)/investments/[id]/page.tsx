@@ -18,6 +18,7 @@ import {
 } from "@/components/dashboard/ui";
 import { AnimalsPanel } from "@/components/animals/AnimalsPanel";
 import { ReportDownload } from "@/components/reports/ReportDownload";
+import { AgreementDownload } from "@/components/reports/AgreementDownload";
 import { TotalLossCard } from "@/components/investment/TotalLossCard";
 import { totalLossBlocker } from "@/lib/investments/total-loss";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -83,6 +84,7 @@ export default async function StewardInvestmentDetailPage({
         actions={
           <div className="flex flex-wrap items-center gap-3">
             <ReportDownload endpoint={`/api/reports/investment/${inv.id}`} />
+            <AgreementDownload href={`/api/agreements/investment/${inv.id}?party=supervisor`} kind="assignmentRecord" />
             <StatusBadge tone={toneFor(inv.currentStage)} className="text-[11px]">
               {tst.has(inv.currentStage) ? tst(inv.currentStage) : inv.currentStage}
             </StatusBadge>

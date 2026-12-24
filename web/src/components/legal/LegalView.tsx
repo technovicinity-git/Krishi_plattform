@@ -20,6 +20,10 @@ export function LegalView({ page, updatedLabel }: { page: Legal; updatedLabel: s
                 <h2 key={i} className="mt-4 font-serif text-[22px] leading-[1.3] text-ink first:mt-0">
                   {b.text}
                 </h2>
+              ) : b.kind === "h3" ? (
+                <h3 key={i} className="mt-2 text-[16px] font-semibold leading-[1.4] text-ink">
+                  {b.text}
+                </h3>
               ) : b.kind === "ul" ? (
                 <ul key={i} className="flex list-disc flex-col gap-2 pl-6 text-[15px] leading-[1.7] text-ink-secondary">
                   {b.items.map((item, j) => (

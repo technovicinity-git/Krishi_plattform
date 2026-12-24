@@ -20,6 +20,7 @@ import {
 } from "@/components/dashboard/ui";
 import { AnimalsPanel } from "@/components/animals/AnimalsPanel";
 import { ReportDownload } from "@/components/reports/ReportDownload";
+import { AgreementDownload } from "@/components/reports/AgreementDownload";
 
 export const dynamic = "force-dynamic";
 
@@ -69,6 +70,7 @@ export default async function FarmerInvestmentDetailPage({
         actions={
           <div className="flex flex-wrap items-center gap-3">
             <ReportDownload endpoint={`/api/reports/investment/${inv.id}`} />
+            <AgreementDownload href={`/api/agreements/investment/${inv.id}?party=farmer`} />
             <StatusBadge tone={toneFor(inv.currentStage)} className="text-[11px]">
               {tst.has(inv.currentStage) ? tst(inv.currentStage) : inv.currentStage}
             </StatusBadge>

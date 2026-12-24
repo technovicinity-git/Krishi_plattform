@@ -726,6 +726,7 @@
   "currentPassword": "Current password",
   "passwordChanged": "Password changed.",
   "downloadStatement": "Download statement (PDF)",
+  "downloadAgreement": "Download agreement (PDF)",
   "rateSteward": "Rate your supervisor",
   "yourReview": "Your review",
   "reviewComment": "Comment",
