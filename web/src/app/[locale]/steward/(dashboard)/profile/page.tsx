@@ -6,6 +6,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { DetailRow, PageHeader, Panel, StatusBadge } from "@/components/dashboard/ui";
 import { getStewardRatings, getStewardReviews } from "@/lib/reviews";
 import { ReviewList } from "@/components/reviews/ReviewList";
+import { AgreementDownload } from "@/components/reports/AgreementDownload";
 
 export const dynamic = "force-dynamic";
 
@@ -80,7 +81,11 @@ export default async function StewardProfilePage() {
 
   return (
     <div className="flex w-full max-w-[960px] flex-col gap-6">
-      <PageHeader title={t("title")} description={t("subtitle")} />
+      <PageHeader
+        title={t("title")}
+        description={t("subtitle")}
+        actions={<AgreementDownload href="/api/agreements/supervisor" kind="supervisorAgreement" />}
+      />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card title={t("account")}>

@@ -19,7 +19,7 @@ const MUTED = "#7A746B";
 const LINE = "#E3DED4";
 const CREAM = "#F8F5EF";
 
-const PAGE_MARGIN = 48;
+export const PAGE_MARGIN = 48;
 
 /** Bengali block (incl. ৳), dandas and ZWJ/ZWNJ, allowing spaces inside a run. */
 const BENGALI_RUN = /([ঀ-৿।॥‌‍]+(?: +[ঀ-৿।॥‌‍]+)*)/;

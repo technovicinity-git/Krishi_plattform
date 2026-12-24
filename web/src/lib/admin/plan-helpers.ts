@@ -27,6 +27,8 @@ const baseSchema = z
     estimated_roi_max: z.coerce.number().min(0).max(500),
     steward_monthly_pay: z.coerce.number().min(0).max(10_000_000),
     risk_information: z.string().trim().max(3000).optional().or(z.literal("")),
+    animal_age_en: z.string().trim().max(60).optional().or(z.literal("")),
+    animal_age_bn: z.string().trim().max(60).optional().or(z.literal("")),
     status: z.enum(["draft", "open", "coming_soon", "fully_funded", "closed"]),
   })
   .refine((d) => d.estimated_roi_max >= d.estimated_roi_min, {
@@ -58,6 +60,9 @@ export interface ParsedPlanInput {
   /** Paid to the steward for every month of each batch (from Krishi). */
   steward_monthly_pay: number;
   risk_information: string | null;
+  /** Age of the animals bought, e.g. "4–6 months" (shown on the plan page and agreements). */
+  animal_age_en: string | null;
+  animal_age_bn: string | null;
   image_path: string | null;
   status: "draft" | "open" | "coming_soon" | "fully_funded" | "closed";
 }
@@ -90,6 +95,8 @@ export async function parsePlanFormData(
     estimated_roi_max: String(fields.estimated_roi_max ?? ""),
     steward_monthly_pay: String(fields.steward_monthly_pay ?? "0"),
     risk_information: String(fields.risk_information ?? ""),
+    animal_age_en: String(fields.animal_age_en ?? ""),
+    animal_age_bn: String(fields.animal_age_bn ?? ""),
     status: String(fields.status ?? "draft"),
   };
 
@@ -156,6 +163,8 @@ export async function parsePlanFormData(
       estimated_roi_max: parsed.data.estimated_roi_max,
       steward_monthly_pay: Math.round(parsed.data.steward_monthly_pay * 100) / 100,
       risk_information: parsed.data.risk_information || null,
+      animal_age_en: parsed.data.animal_age_en || null,
+      animal_age_bn: parsed.data.animal_age_bn || null,
       image_path: imagePath,
       status: parsed.data.status,
     },

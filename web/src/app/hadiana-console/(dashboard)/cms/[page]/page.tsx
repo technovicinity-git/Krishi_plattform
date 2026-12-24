@@ -36,7 +36,7 @@ const LEGAL_FORM: FieldDef[] = [
   {
     key: "body",
     label: "Content",
-    hint: 'Start a line with "## " for a heading and "- " for a bullet point. Leave a blank line between paragraphs.',
+    hint: 'Start a line with "## " for a heading, "### " for a sub-heading and "- " for a bullet point. Leave a blank line between paragraphs.',
     rows: 28,
   },
 ];

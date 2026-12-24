@@ -52,6 +52,12 @@ class _BatchDetailScreenState extends State<BatchDetailScreen> {
                 icon: const Icon(Icons.picture_as_pdf_outlined),
                 onPressed: () => openStatement(context, '/api/reports/investment/${widget.id}', 'krishi-$_reference.pdf'),
               ),
+            if (_reference != null)
+              IconButton(
+                tooltip: context.l.downloadAgreement,
+                icon: const Icon(Icons.assignment_outlined),
+                onPressed: () => openStatement(context, '/api/agreements/investment/${widget.id}', 'hadiana-agreement-$_reference.pdf'),
+              ),
           ],
         ),
         body: Loader<InvestmentDetail>(

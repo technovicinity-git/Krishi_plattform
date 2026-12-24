@@ -29,6 +29,8 @@ export interface PlanFormInitial {
   estimated_roi_max: number;
   steward_monthly_pay: number;
   risk_information: string;
+  animal_age_en: string;
+  animal_age_bn: string;
   image_path: string | null;
   status: "draft" | "open" | "coming_soon" | "fully_funded" | "closed";
 }
@@ -111,6 +113,8 @@ export function PlanForm({
   const [roiMax, setRoiMax] = useState(initial ? String(initial.estimated_roi_max) : "20");
   const [stewardPay, setStewardPay] = useState(initial ? String(initial.steward_monthly_pay) : "0");
   const [riskInfo, setRiskInfo] = useState(initial?.risk_information ?? "");
+  const [ageEn, setAgeEn] = useState(initial?.animal_age_en ?? "");
+  const [ageBn, setAgeBn] = useState(initial?.animal_age_bn ?? "");
   const [status, setStatus] = useState<PlanFormInitial["status"]>(
     initial?.status ?? "draft",
   );
@@ -176,6 +180,8 @@ export function PlanForm({
       fd.append("estimated_roi_max", roiMax);
       fd.append("steward_monthly_pay", stewardPay || "0");
       fd.append("risk_information", riskInfo);
+      fd.append("animal_age_en", ageEn);
+      fd.append("animal_age_bn", ageBn);
       fd.append("status", status);
       if (finalFile) {
         fd.append("image", finalFile);
@@ -375,6 +381,18 @@ export function PlanForm({
             onChange={setDurationMonths}
             type="number"
             required
+          />
+          <Field
+            label="Animal age at purchase (English)"
+            value={ageEn}
+            onChange={setAgeEn}
+            hint='Optional, e.g. "4–6 months". Shown on the plan page and in the agreements.'
+          />
+          <Field
+            label="Animal age at purchase (Bangla)"
+            value={ageBn}
+            onChange={setAgeBn}
+            hint="ঐচ্ছিক, যেমন ৪–৬ মাস"
           />
           <Field
             label="Estimated ROI Min (%)"

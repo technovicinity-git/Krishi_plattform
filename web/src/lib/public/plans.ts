@@ -282,3 +282,25 @@ export async function getLocationOptions(): Promise<LocationOptions> {
     ),
   };
 }
+
+/**
+ * Age of the animals an offering's plan buys (admin-entered free text), or
+ * null when not set. Tolerates the column not existing yet.
+ */
+export async function offeringAnimalAge(offeringId: string): Promise<{ en: string; bn: string } | null> {
+  try {
+    const { data, error } = await createAdminClient()
+      .from("steward_plan_offerings")
+      .select("plan:investment_plans ( animal_age_en, animal_age_bn )")
+      .eq("id", offeringId)
+      .maybeSingle();
+    if (error) throw error;
+    const plan = data?.plan as unknown as { animal_age_en: string | null; animal_age_bn: string | null } | null;
+    const en = plan?.animal_age_en?.trim() ?? "";
+    const bn = plan?.animal_age_bn?.trim() ?? "";
+    return en || bn ? { en: en || bn, bn: bn || en } : null;
+  } catch (err) {
+    console.error("[plans] animal age read failed:", err);
+    return null;
+  }
+}

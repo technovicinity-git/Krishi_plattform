@@ -5,6 +5,7 @@ import { StewardApprovalActions } from "@/components/admin/StewardApprovalAction
 import { BackLink } from "@/components/ui/BackLink";
 import { AccountStatusControl } from "@/components/admin/AccountStatusControl";
 import { getAccountStatus } from "@/lib/admin/account-status";
+import { AgreementDownload } from "@/components/reports/AgreementDownload";
 
 function formatDateTime(iso: string | null): string {
   if (!iso) return "—";
@@ -52,11 +53,14 @@ export default async function AdminStewardDetailPage({
           <h1 className="font-serif text-[28px] leading-tight text-ink">
             {steward.full_name ?? "Supervisor"}
           </h1>
-          <span
-            className={`inline-flex items-center rounded-[4px] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.02em] ${style}`}
-          >
-            {status}
-          </span>
+          <div className="flex flex-wrap items-center gap-3">
+            <AgreementDownload href={`/api/agreements/supervisor?user=${steward.id}`} label="Supervisor agreement" />
+            <span
+              className={`inline-flex items-center rounded-[4px] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.02em] ${style}`}
+            >
+              {status}
+            </span>
+          </div>
         </div>
       </div>
 

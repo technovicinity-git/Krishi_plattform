@@ -15,7 +15,8 @@ import { InvestmentSidebar } from "@/components/plan-detail/InvestmentSidebar";
 import { DocumentsPanel } from "@/components/plan-detail/DocumentsPanel";
 import { RiskCard } from "@/components/plan-detail/RiskCard";
 import { FinalCta } from "@/components/plan-detail/FinalCta";
-import { findPublicOfferingBySlug } from "@/lib/public/plans";
+import { PlanAtAGlance } from "@/components/plan-detail/PlanAtAGlance";
+import { findPublicOfferingBySlug, offeringAnimalAge } from "@/lib/public/plans";
 import { RevealOnScroll } from "@/components/home/RevealOnScroll";
 import { delay } from "@/components/home/motion";
 
@@ -31,6 +32,7 @@ export default async function PlanDetailPage({
   if (!offering) notFound();
 
   const locale = await getLocale();
+  const animalAge = await offeringAnimalAge(offering.offeringId);
   const title = locale === "bn" ? offering.planNameBn : offering.planNameEn;
 
   return (
@@ -42,6 +44,9 @@ export default async function PlanDetailPage({
         <Container>
           <div className="grid grid-cols-1 gap-16 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-16">
             <div className="flex min-w-0 flex-col gap-20">
+              <div data-reveal>
+                <PlanAtAGlance offering={offering} animalAge={animalAge} />
+              </div>
               <div data-reveal>
                 <AllocationSection
                 animalAllocation={offering.animalAllocation}

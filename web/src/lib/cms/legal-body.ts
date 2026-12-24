@@ -1,10 +1,12 @@
 export type LegalBlock =
   | { kind: "h"; text: string }
+  | { kind: "h3"; text: string }
   | { kind: "p"; text: string }
   | { kind: "ul"; items: string[] };
 
 /**
- * Turns the CMS's simple text into blocks: "## " a heading, "- " a bullet,
+ * Turns the CMS's simple text into blocks: "## " a heading, "### " a
+ * sub-heading, "- " a bullet,
  * a blank line ends a paragraph. Plain text only (no HTML), so nothing an
  * admin types can run as code.
  */
@@ -22,6 +24,9 @@ export function parseLegalBody(body: string): LegalBlock[] {
     const line = raw.trim();
     if (!line) {
       flush();
+    } else if (line.startsWith("### ")) {
+      flush();
+      blocks.push({ kind: "h3", text: line.replace(/^#+\s*/, "") });
     } else if (line.startsWith("## ") || line.startsWith("# ")) {
       flush();
       blocks.push({ kind: "h", text: line.replace(/^#+\s*/, "") });

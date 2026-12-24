@@ -452,6 +452,7 @@
   "currentPassword": "বর্তমান পাসওয়ার্ড",
   "passwordChanged": "পাসওয়ার্ড বদলানো হয়েছে।",
   "downloadStatement": "স্টেটমেন্ট ডাউনলোড (PDF)",
+  "downloadAgreement": "চুক্তিপত্র ডাউনলোড (PDF)",
   "rateSteward": "আপনার পরিদর্শককে রেটিং দিন",
   "yourReview": "আপনার মতামত",
   "reviewComment": "মন্তব্য",

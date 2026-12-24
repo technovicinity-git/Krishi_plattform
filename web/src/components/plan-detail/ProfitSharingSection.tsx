@@ -2,11 +2,12 @@ import { useTranslations } from "next-intl";
 import { Heading } from "@/components/ui/Heading";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 
+/** In the client's order: farmer, investor, supervisor, Hadiana. */
 const ROWS = [
-  { key: "farmer", barColor: "bg-green-deep", width: "60%" },
-  { key: "investor", barColor: "bg-brand", width: "30%" },
-  { key: "platform", barColor: "bg-ink", width: "5%" },
-  { key: "steward", barColor: "bg-green-olive", width: "5%" },
+  { key: "farmer", tile: "bg-green-deep text-white" },
+  { key: "investor", tile: "bg-brand text-white" },
+  { key: "steward", tile: "bg-[#E8892B] text-white" },
+  { key: "platform", tile: "bg-ink text-white" },
 ] as const;
 
 export function ProfitSharingSection() {
@@ -25,21 +26,16 @@ export function ProfitSharingSection() {
       </div>
 
       <div className="flex flex-col gap-6 rounded-xl border border-border-light bg-white p-8">
-        {ROWS.map((row) => (
-          <div key={row.key} className="flex flex-col gap-3">
-            <div className="flex items-baseline justify-between gap-4">
-              <span className="text-[14px] font-semibold text-ink">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {ROWS.map((row) => (
+            <div key={row.key} className={`flex flex-col gap-2 rounded-xl px-4 py-5 ${row.tile}`}>
+              <span className="text-[30px] font-bold leading-none">{t(`rows.${row.key}.value`)}</span>
+              <span className="text-[13px] font-semibold leading-[1.35] opacity-90">
                 {t(`rows.${row.key}.label`)}
               </span>
-              <span className="text-[14px] font-bold text-ink">
-                {t(`rows.${row.key}.value`)}
-              </span>
             </div>
-            <div className="h-2 w-full overflow-hidden rounded-full bg-cream">
-              <div className={`k-grow-x h-full rounded-full ${row.barColor}`} style={{ width: row.width }} />
-            </div>
-          </div>
-        ))}
+          ))}
+        </div>
 
         <p className="pt-2 text-[12px] italic leading-[1.5] text-ink-secondary">
           {t("footnote")}

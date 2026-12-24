@@ -1557,6 +1557,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get downloadStatement => 'স্টেটমেন্ট ডাউনলোড (PDF)';
 
   @override
+  String get downloadAgreement => 'চুক্তিপত্র ডাউনলোড (PDF)';
+
+  @override
   String get rateSteward => 'আপনার পরিদর্শককে রেটিং দিন';
 
   @override

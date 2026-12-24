@@ -2810,6 +2810,12 @@ abstract class AppLocalizations {
   /// **'Download statement (PDF)'**
   String get downloadStatement;
 
+  /// No description provided for @downloadAgreement.
+  ///
+  /// In en, this message translates to:
+  /// **'Download agreement (PDF)'**
+  String get downloadAgreement;
+
   /// No description provided for @rateSteward.
   ///
   /// In en, this message translates to:

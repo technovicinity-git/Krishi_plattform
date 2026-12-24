@@ -15,6 +15,14 @@ describe("legal page text", () => {
     ]);
   });
 
+  it("reads ### as a sub-heading", () => {
+    expect(parseLegalBody("## 2. Collect\n### 2.1. Identity\nText")).toEqual([
+      { kind: "h", text: "2. Collect" },
+      { kind: "h3", text: "2.1. Identity" },
+      { kind: "p", text: "Text" },
+    ]);
+  });
+
   it("keeps markup as plain text", () => {
     const [block] = parseLegalBody("<script>alert(1)</script>");
     expect(block).toEqual({ kind: "p", text: "<script>alert(1)</script>" });
