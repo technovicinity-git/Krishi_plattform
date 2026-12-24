@@ -105,8 +105,8 @@ flutter:
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
 
-# App icon (from the website logo's emblem). Regenerate after changing the
-# images in assets/icon: dart run flutter_launcher_icons
+# App icon: the Hadiana bull + handshake emblem (assets/icon/emblem_source.png).
+# Regenerate after changing the images in assets/icon: dart run flutter_launcher_icons
 flutter_launcher_icons:
   android: true
   ios: true
