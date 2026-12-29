@@ -596,6 +596,8 @@ Hadiana shall not bear or subsidise these external transaction costs.
 
 Applicable charges shall be disclosed where known before a transaction is confirmed.
 
+Hadiana does not charge withdrawal fees. Any fees charged by banks or mobile wallet providers are payable by the investor and will be shown before withdrawal.
+
 ## 13. Farmer and Supervisor responsibilities
 Farmers and Supervisors must comply with their respective agreements with Hadiana.
 

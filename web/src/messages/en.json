@@ -157,17 +157,17 @@
   "howItWorks": {
     "hero": {
       "tag": "How Hadiana Works",
-      "headingLine1": "From Your Investment",
-      "headingLine2": "to Real Livestock.",
-      "subline": "Understand every step of the journey — from choosing an opportunity to the final sale and settlement.",
-      "paragraph": "Hadiana connects investors with professional livestock managers, bringing financial transparency and visibility to certified partner farmers across Bangladesh.",
+      "headingLine1": "Your Investment",
+      "headingLine2": "to Your Own Livestock",
+      "subline": "See every step, from choosing your plan to the sale of your animals and receiving your money.",
+      "paragraph": "Hadiana connects investors with trusted supervisors and local farmers across Bangladesh, making every step clear and easy to follow.",
       "ctaPrimary": "Explore Investment Plans",
       "ctaSecondary": "Meet Our Supervisors",
       "imageAlt": "Bangladeshi farmer with Sahiwal cattle grazing at sunset"
     },
     "journey": {
       "tag": "The Hadiana Journey",
-      "heading": "One Investment. A Journey You Can Follow.",
+      "heading": "Your Investment. Real Livestock. Every Step Clear.",
       "steps": {
         "explore": { "title": "Explore", "description": "Browse open livestock plans" },
         "express": { "title": "Express Interest", "description": "Reserve units digitally" },
@@ -183,16 +183,16 @@
     },
     "stepExplore": {
       "tag": "01 — Explore",
-      "heading": "Start With an Opportunity That Makes Sense to You.",
-      "paragraph": "Investors can browse available livestock investment plans and review key information before deciding whether to express interest.",
+      "heading": "Choose a Plan That Works for You.",
+      "paragraph": "Investors can view available livestock plans and check the details before deciding to invest.",
       "parametersLabel": "Key Parameters Under Review",
       "parameters": {
-        "unit": { "label": "Investment per Unit", "value": "Determines minimum capital required" },
-        "duration": { "label": "Duration", "value": "Asset lock-in period (typically 4–8 months)" },
-        "roi": { "label": "Estimated ROI", "value": "Projections based on historical regional trade cycles" },
-        "location": { "label": "Location", "value": "Vetted agricultural regional clusters across Bangladesh" },
-        "category": { "label": "Livestock Category", "value": "Breeds (Sahiwal, Red Chittagong, Local Native)" },
-        "availability": { "label": "Availability", "value": "Total batch capacity vs. remaining units" }
+        "unit": { "label": "Investment per Unit", "value": "Sets the Minimum Investment." },
+        "duration": { "label": "Duration", "value": "Investment Period (Usually 3–12 Months)" },
+        "roi": { "label": "Estimated ROI", "value": "Estimated Returns Based on Past Market Trends." },
+        "location": { "label": "Location", "value": "Selected Farming Areas Across Bangladesh." },
+        "category": { "label": "Livestock Category", "value": "Cattle Breeds (Sahiwal, Red Chittagong and Local)" },
+        "availability": { "label": "Availability", "value": "Total Units and Units Available." }
       },
       "preview": {
         "title": "Cow Fattening Plan",
@@ -207,8 +207,8 @@
     },
     "stepInterest": {
       "tag": "02 — Express Interest",
-      "heading": "Tell Us Which Opportunity Interests You.",
-      "paragraph": "Expressing interest is the first interactive step. It allows our dedicated customer experience supervisors to pre-allocate availability and contact you directly.",
+      "heading": "Choose the Plan You Are Interested In.",
+      "paragraph": "Showing interest helps us reserve a place for you. Our team will then contact you to explain the next steps.",
       "form": {
         "title": "Express Interest",
         "fullName": "Full Name",
@@ -225,12 +225,12 @@
       },
       "notice": {
         "title": "Onboarding Notice",
-        "body": "Your submitted interest is manually reviewed by a supervisor before formal investment onboarding begins. This ensures strict limits on cattle clusters are never oversubscribed."
+        "body": "A supervisor checks your request before you can invest. This helps us make sure each plan has enough animals and places available."
       }
     },
     "stepOnboarding": {
       "tag": "03 — Get Ready to Invest",
-      "heading": "Complete Your Investor Onboarding.",
+      "heading": "Complete Your Investor Registration.",
       "items": {
         "phone": { "title": "Phone Verification", "description": "Secure your account with active OTP validation" },
         "kyc": { "title": "KYC Verification", "description": "Submit standard national identification details" },
@@ -238,28 +238,28 @@
         "deposit": { "title": "Fund Deposit", "description": "Initiate structured escrow allocation" }
       },
       "infoCard": {
-        "title": "Required Identification Information",
-        "paragraph": "To comply with regional financial security standards, our administrators verify the following credentials before unlocking investment gates:",
+        "title": "Your ID Details.",
+        "paragraph": "Our team checks these details to confirm your identity before you can invest.",
+        "listLabel": "Investor Details Required:",
         "items": {
-          "name": "Full Name matching official documents",
-          "phone": "Mobile Phone with OTP accessibility",
-          "email": "Personal Email Address for statement delivery",
-          "nid": "Bangladeshi NID (National Identification Number)",
-          "address": "Current Residential Address mapping",
-          "photo": "Clear Portrait Photo for facial validation"
+          "name": "Full Name",
+          "phone": "Mobile Number (OTP verification)",
+          "email": "Email Address (optional)",
+          "nid": "NID Number",
+          "address": "Current Residential Address"
         }
       }
     },
     "stepDeposit": {
       "tag": "04 — Fund Your Investment",
-      "heading": "Deposit Your Investment and Activate Your Units.",
-      "paragraph": "Once your onboarding details are fully vetted and approved, you can complete payment through our certified regional channel partner. All capital is transferred directly into structured escrow accounts dedicated to your selected batch.",
+      "heading": "Pay for Your Units and Get Started.",
+      "paragraph": "Once your details are checked and approved, you can pay through our approved payment partner. Your money is held securely for the livestock plan you choose.",
       "paymentNotice": {
         "title": "Authorized Payment Integration",
-        "body": "Secure processing handled natively via SSLCommerz supporting major local banks and mobile payment gateways (bKash, Nagad)."
+        "body": "Payments are processed securely through SSLCommerz, supporting major local banks and mobile wallets such as bKash and Nagad."
       },
       "unitCard": {
-        "label": "Structured Unit Sizes",
+        "label": "Clear Investment Units",
         "title": "৳1,00,000 per Unit",
         "rows": {
           "one":   { "units": "1 Unit", "description": "Corresponds to 1 physical livestock animal", "amount": "৳1,00,000" },
@@ -270,14 +270,14 @@
     },
     "stepRealAnimal": {
       "tag": "05 — Real Livestock",
-      "heading": "Your Investment Unit Represents a Real Animal.",
-      "paragraph": "Unlike abstract derivatives, each unit you hold corresponds directly to an active physical bio-tagged animal inside our regional cluster.",
+      "heading": "Your Investment Is Linked to a Real Animal.",
+      "paragraph": "Each investment unit is linked to a real animal with its own ID tag and record.",
       "batchCard": {
         "label": "Your Digital Portfolio",
         "batchId": "Batch KR-INV-000125",
         "units": "2 Units Allocated",
         "amount": "৳2,00,000",
-        "description": "This digital capital is structured and divided. The platform immediately matches your transaction to procure physical animals on active grasslands."
+        "description": "Your investment is used to buy real animals for your selected livestock plan."
       },
       "animals": {
         "sahiwal": { "name": "Sahiwal (Male)", "tag": "KR-COW-001", "farmerLabel": "Assigned Farmer", "farmer": "Abul Kashem", "stewardLabel": "Assigned Supervisor", "steward": "Dr. Rashid (Vet Graduate)", "weightLabel": "Current Weight", "weight": "380kg" },
@@ -286,31 +286,31 @@
     },
     "stepPeople": {
       "tag": "06 — People Behind the Investment",
-      "heading": "Farmers Care for the Livestock. Supervisors Coordinate the Journey.",
-      "paragraph": "A clear separation of daily caretaking and rigorous financial oversight creates a secure framework for growth.",
+      "heading": "Farmers Care for Your Animals. Supervisors Oversee the Process.",
+      "paragraph": "Farmers look after the animals, while supervisors check the costs and manage the process. This keeps everything clear and accountable.",
       "farmer": {
-        "role": "Professional Partner Farmer",
+        "role": "Approved Local Farmer",
         "subrole": "On-Ground Custody",
-        "description": "Responsible for the daily on-ground care of your assigned livestock within certified regional farm clusters. Farmers ensure proper feeding, pasture health, and physical security.",
+        "description": "Looks after your animals every day, providing proper food, care and a safe place to live.",
         "items": {
-          "care": "Day-to-day feeding, shelter maintenance, and biological security",
-          "logs": "Logs feed intake and updates physical weight statistics",
-          "trade": "Co-authorizes regional trade and optimal harvest cycles"
+          "care": "Feeds and cares for the animals and keeps their shelter clean and safe.",
+          "logs": "Records feeding details and updates animal weights.",
+          "trade": "Helps decide the best time and place to sell the animals."
         }
       },
       "steward": {
-        "role": "Verified Agricultural Supervisor",
+        "role": "Approved Farm Supervisor",
         "subrole": "Operational Oversight",
-        "description": "Assigned veterinarians and agronomists who oversee livestock parameters, approve escrow fund drawdowns, and verify farmer update records. They represent the investor's interests locally.",
+        "description": "Supervisors work with vets and farming experts to check animal health, approve care payments and review farmer updates. They help protect the investor's interests.",
         "items": {
-          "audit": "Conducts regular health audits and verified biometric tagging",
-          "escrow": "Reviews fodder bills and releases monthly care escrow payouts",
-          "reports": "Delivers unbiased monthly health reports and verified photos"
+          "audit": "Checks animal health regularly and makes sure each animal has an ID tag.",
+          "escrow": "Checks vaccination and emergency care bills.",
+          "reports": "Provides regular health reports and genuine animal photos."
         }
       },
-      "flowLabel": "Structured Ecosystem Controls · Transparent Flow",
+      "flowLabel": "Clear Responsibilities · Full Transparency",
       "flow": {
-        "investor": { "title": "Digital Investor", "subtitle": "Commits Capital" },
+        "investor": { "title": "Investor", "subtitle": "Commits Capital" },
         "escrow": { "title": "Hadiana Escrow", "subtitle": "Secures Funds" },
         "steward": { "title": "Expert Supervisor", "subtitle": "Audits Operations" },
         "farmer": { "title": "Partner Farmer", "subtitle": "Daily Animal Care" },
@@ -319,11 +319,11 @@
     },
     "stepPurchaseCare": {
       "tag": "07 — Purchase & Care",
-      "heading": "Track What Happens After Purchase.",
-      "paragraph": "Every investment unit is split transparently between initial animal acquisition and structured operational care reserves.",
+      "heading": "Follow Your Animals' Progress.",
+      "paragraph": "Each investment is clearly split between buying the animal and vaccination & emergency care allocation.",
       "animalCard": {
-        "title": "Animal Allocation",
-        "description": "Capital secured exclusively for procuring verified healthy livestock.",
+        "title": "Your Animal Allocation",
+        "description": "Money used only to buy healthy, checked animals.",
         "plannedLabel": "Planned Allocation",
         "plannedValue": "৳50,000",
         "actualLabel": "Actual Purchase Cost",
@@ -334,8 +334,8 @@
         "barSecondaryLabel": "3% Ledger Balance"
       },
       "careCard": {
-        "title": "Care & Escrow Allocation",
-        "description": "Escrowed operational reserve for feeding, diagnostics, vaccines, and insurance.",
+        "title": "Animal Care Fund",
+        "description": "Money set aside for animal vaccination and emergency care.",
         "poolLabel": "Care & Emergency Pool",
         "poolValue": "৳50,000",
         "usedLabel": "Care Used to Date",
@@ -346,14 +346,14 @@
         "barSecondaryLabel": "87% Safe Escrow"
       },
       "notice": {
-        "title": "Escrow Cost Protection",
-        "body": "Actual livestock purchase costs may differ from the planned allocation depending on regional auction indices. Hadiana securely records actual costs down to the single decimal and keeps the real-time financial history transparently visible in your portfolio."
+        "title": "Clear Purchase Costs",
+        "body": "The actual cost of buying animals may vary depending on local market prices. Hadiana records every purchase and shows all costs clearly in your account."
       }
     },
     "stepUpdates": {
-      "tag": "08 — Follow the Journey",
+      "tag": "08 — Track Your Animals' Progress",
       "heading": "See How Your Livestock Is Progressing.",
-      "paragraph": "We provide structural bi-weekly biometric reporting, vet logs, and visual proof of your animal assets.",
+      "paragraph": "We provide updates, including animal weights, health reports and photos of your animals.",
       "animal": {
         "tag": "KR-COW-001",
         "stage": "Growing & Care",
@@ -370,13 +370,13 @@
     },
     "stepExpenses": {
       "tag": "09 — Expenses",
-      "heading": "Every Care Expense Has a Trail.",
-      "paragraph": "Farmers request funds, local supervisors verify receipts, and transactions populate directly on your dashboard. No hidden administration overheads.",
+      "heading": "Every Cost is Recorded.",
+      "paragraph": "Vaccinations and Emergency Care: Supervisors check and approve every cost. All payments are recorded in your account, with no hidden charges.",
       "process": {
-        "request":  { "title": "Farmer Requests Fodder or Medicine", "description": "Farmer logs a request inside the Hadiana app specifying the item and local store quote." },
-        "review":   { "title": "Supervisor Reviews & Vets Quotation", "description": "Veterinarian Supervisor audits the price validity and issues direct micro-approval." },
-        "payout":   { "title": "Authorized Payout Released", "description": "Specific care escrow funds disburse directly to regional vendor accounts." },
-        "recorded": { "title": "Transaction Permanently Recorded", "description": "The ledger logs the purchase receipt, invoice, and photo evidence." }
+        "request":  { "title": "Farmer Requests Vaccination or emergency care (Medicine)", "description": "The farmer submits a request through the Hadiana app, including the item details and price quote from a local supplier." },
+        "review":   { "title": "Supervisor Checks and Approves", "description": "The supervisor checks the request and price before approving the payment." },
+        "payout":   { "title": "Payment Is Released", "description": "Once approved, the payment is released to the farmer from the animal care fund." },
+        "recorded": { "title": "All Payments Are Recorded", "description": "The receipt, invoice and photos are saved in Hadiana for investors to view." }
       },
       "ledger": {
         "voucher": "Voucher #KS-LEDG-8102",
@@ -395,10 +395,10 @@
     },
     "stepSale": {
       "tag": "10 — Sale & Maturation",
-      "heading": "When the Livestock Is Sold, the Numbers Become Final.",
-      "paragraph": "At the optimal weight maturation and peak market demand cycle, your assigned livestock is traded on monitored wholesale markets.",
+      "heading": "When Your Animals Are Sold, Your Final Returns Are Calculated.",
+      "paragraph": "Your animals are sold at local markets when they reach the right weight and market prices are favourable.",
       "table": {
-        "title": "Maturation Settlement Log",
+        "title": "Final Sale Record",
         "asset": "Asset: KR-COW-001",
         "revenueLabel": "Gross Sale Revenue (Peak Market Trade)",
         "revenueValue": "৳72,000",
@@ -410,26 +410,27 @@
         "profitValue": "৳17,000"
       },
       "formula": {
-        "title": "Formula for Net Profit",
-        "description": "Our net returns are derived transparently from real commercial trade. Net profit equals the final marketplace sale revenue minus actual purchase cost and approved care escrow drawdowns.",
+        "title": "How Profit Is Calculated",
+        "description": "Your profit is based on the actual sale price, minus the animal purchase cost and approved care expenses. All figures are clearly recorded.",
         "equation": "Actual Profit = Sale Revenue − Eligible Costs",
         "footnote": "*Illustrative example based on average regional Cow Fattening cycle data."
       }
     },
     "profitSharing": {
       "tag": "Profit Sharing",
-      "heading": "Actual Profit Is Shared According to the Defined Structure.",
-      "paragraph": "Every stakeholder's incentive is aligned with the health and successful outcome of the livestock.",
+      "heading": "Profit is Shared as Agreed.",
+      "paragraph": "Everyone receives their agreed share when the animals are sold successfully.",
       "info": {
-        "title": "Structured Revenue Sharing Model",
-        "description": "Once the livestock matures and is sold, final actual profits are distributed according to our predefined transparent framework. This ensures fair reward distribution across the agricultural chain.",
+        "title": "How Profit is Shared",
+        "description": "When the animals are sold, the actual profit is shared as follows:",
+        "summary": "Each party receives their agreed share of the actual profit.",
         "items": {
-          "farmer": "60% of actual profits go directly to the Partner Farmer",
-          "investor": "30% of actual profits settle directly to the Investor",
-          "platform": "5% of actual profits to the Operational Platform",
-          "steward": "5% of actual profits go to the Veterinarian Supervisor"
+          "farmer": "60% – Farmer",
+          "investor": "30% – Investor",
+          "platform": "5% – Hadiana",
+          "steward": "5% – Supervisor"
         },
-        "footnote": "Note: Pre-completion estimates are seasonal market projections, not legally guaranteed returns."
+        "footnote": "Note: Estimated profits are based on market conditions and are not guaranteed. Final profit is calculated after the animals are sold and all approved costs are deducted."
       },
       "chart": {
         "title": "Actual Profit Distribution Split",
@@ -444,58 +445,60 @@
     },
     "settlement": {
       "tag": "Settlement",
-      "heading": "Your Investment Is Settled After the Final Outcome.",
-      "paragraph": "At cycle maturation, your primary capital plus your designated share of actual profit settles securely back into your wallet.",
+      "heading": "Your Investment is Settled After the Sale.",
+      "paragraph": "After the animals are sold, your original investment and share of any profit are paid into your Hadiana account.",
       "explanation": {
-        "title": "Maturation Settlement Calculation",
-        "paragraph": "Upon optimized seasonal wholesale auction, Hadiana releases all remaining care escrow balances and profit percentages natively into your digital portal for seamless regional banking checkout.",
-        "footnote": "*Illustrative example only. Hadiana never utilizes terms like 'guaranteed returns', 'earn', or 'fixed interest'."
+        "title": "Final Payment Calculation",
+        "paragraph": "When the animals are sold, any unused care funds and your share of the actual profit are credited to your Hadiana account. You can then withdraw your balance through supported banks or mobile payment services.",
+        "footnote": "Note: Illustrative example only. Actual profits may vary and are not guaranteed. Hadiana does not offer fixed returns or interest.",
+        "feeNote": "Hadiana does not charge withdrawal fees. Any fees charged by banks or mobile wallet providers are payable by the investor and will be shown before withdrawal."
       },
       "math": {
         "principalLabel": "Original Unit Principal",
         "principalValue": "৳1,00,000",
         "shareLabel": "Investor Share of Profit (30%)",
-        "shareValue": "+৳7,050",
+        "shareValue": "+৳5,100",
         "totalLabel": "Total Settlement Wallet payout",
-        "totalValue": "৳1,07,050"
+        "totalValue": "৳1,05,100"
       }
     },
     "visibility": {
       "tag": "Portfolio Visibility",
-      "heading": "Unprecedented Visibility Throughout the Journey.",
-      "paragraph": "No black boxes. Access verified records of everything happening with your agricultural assets.",
+      "heading": "Full Transparency at Every Step.",
+      "paragraph": "No hidden details. See clear, verified records of your animals, their care and all related costs.",
       "items": {
-        "investment":   { "title": "Investment Details", "description": "Principal allocation, lock-in duration, and regional cluster tracking logs." },
-        "livestock":    { "title": "Livestock Information", "description": "Physical biometric tagging metadata, breed origin, and quarantine clearance." },
-        "purchase":     { "title": "Purchase Records", "description": "Verifiable procurement price index, age certificates, and health parameters." },
-        "photos":       { "title": "Photos & Updates", "description": "Time-stamped pasture images uploaded directly by your expert regional Supervisor." },
-        "expenses":     { "title": "Expense History", "description": "Itemized feed invoices, medicinal supplement records, and vet checkups." },
-        "sale":         { "title": "Sale Information", "description": "Final wholesale marketplace trade receipts and maturation weight statistics." },
-        "transactions": { "title": "Transactions", "description": "Secure escrow fund payouts and real-time ledger accounting history." },
-        "documents":    { "title": "Documents", "description": "Regulated platform agreements, unit assignment deeds, and security certificates." },
-        "reports":      { "title": "Reports", "description": "Comprehensive monthly performance and biosecure audit paperwork downloads." },
-        "settlement":   { "title": "Settlement Information", "description": "Full breakdown of wallet payouts, profit shares, and operational fee ledgers." }
+        "investment":   { "title": "Investment Details", "description": "Your investment amount, project duration and farm location." },
+        "livestock":    { "title": "Animal Information", "description": "Animal ID tag, breed, origin and health status." },
+        "purchase":     { "title": "Purchase Records", "description": "Purchase price, animal age and health check records." },
+        "photos":       { "title": "Photos & Updates", "description": "Regular photos and updates from the farm supervisor." },
+        "expenses":     { "title": "Expense Records", "description": "Details of vaccinations and emergency care costs." },
+        "sale":         { "title": "Sale Information", "description": "Final sale price, animal weight and market sale records." },
+        "transactions": { "title": "Payment History", "description": "All payments, approved expenses and money received." },
+        "documents":    { "title": "Documents", "description": "Investment agreements, animal ownership records and relevant documents." },
+        "reports":      { "title": "Reports", "description": "Progress reports, animal health updates and inspection records." },
+        "settlement":   { "title": "Final Settlement", "description": "A full breakdown of your original investment, unused care funds, profit share and final payment." }
       }
     },
     "faqPreview": {
       "tag": "Information Centre",
       "heading": "Still Have Questions?",
       "items": {
-        "q1": { "question": "What is an investment unit?", "answer": "An investment unit represents a single share in a specific, physical biological livestock animal. Your unit is securely back-allocated on our digital ledger to ensure strict 1-to-1 asset tracking." },
-        "q2": { "question": "Are estimated returns guaranteed?", "answer": "No. Livestock investments carry biological risk, meaning that disease, climate, or trade index shifts can impact yields. Estimates are based strictly on historical regional performance." },
-        "q3": { "question": "How is my livestock tracked?", "answer": "Each animal carries a custom biosecure RFID ear tag. Supervisors use these tags to physically match, record weights, log vet checks, and authorize monthly escrow payouts." },
-        "q4": { "question": "Who takes care of the livestock?", "answer": "Daily custody and care are handled by vetted partner farmers with certified grassland facilities, overseen by professional veterinary Supervisors." },
-        "q5": { "question": "How are expenses approved?", "answer": "Farmers upload digital invoices and weight certificates inside our portal. Veterinarian Supervisors manually inspect these claims before any escrow care capital is authorized." },
-        "q6": { "question": "When is profit calculated?", "answer": "Net profits are finalized only at the maturation sale point, calculated directly as final marketplace sale revenue minus total purchase and care ledger costs." },
-        "q7": { "question": "How can I withdraw funds?", "answer": "At maturation settlement, your principal capital and profit shares settle directly into your Hadiana wallet, allowing checkout to verified Bangladeshi banks or mobile wallets." }
+        "q1": { "question": "What is an investment unit?", "answer": "Each investment unit is linked to a specific, real animal. Hadiana records this link in its system so you can track your animal throughout the project." },
+        "q2": { "question": "Are estimated returns guaranteed?", "answer": "No. Livestock investments involve risks. Animal illness, weather and changes in market prices can affect the final profit. Any estimates are based on past market performance and are not guaranteed." },
+        "q3": { "question": "How is my livestock tracked?", "answer": "Each animal has its own ID ear tag. Supervisors use it to identify the animal, record its weight, check its health and approve monthly care payments." },
+        "q4": { "question": "Who takes care of the livestock?", "answer": "Approved local farmers look after the animals on their farms, with regular checks from supervisors." },
+        "q5": { "question": "How are expenses approved?", "answer": "Farmers upload bills and animal weight records to Hadiana. Supervisors check and approve each request before any care payments are made." },
+        "q6": { "question": "When is profit calculated?", "answer": "Final profit is calculated after the animals are sold. It is the sale price minus the animal purchase cost and all approved care expenses." },
+        "q7": { "question": "How can I withdraw funds?", "answer": "After the animals are sold, your original investment and share of any profit are credited to your Hadiana account. You can withdraw the money to a supported Bangladeshi bank or mobile wallet." },
+        "q8": {"question": "Any withdrawal fee - who bears it?", "answer": "Hadiana does not charge withdrawal fees. Any fees charged by banks or mobile wallet providers are payable by the investor and will be shown before withdrawal."}
       },
       "moreHelp": "Need more help?",
       "viewAll": "View All FAQs"
     },
     "finalCta": {
       "eyebrow": "Understand the Journey",
-      "heading": "Understand the Journey. Then Explore the Opportunities.",
-      "paragraph": "Take a closer look at available livestock investment plans and see how each opportunity works. Connect your digital capital to verified Bangladeshi soil today.",
+      "heading": "Learn How It Works. Then Choose Your Plan.",
+      "paragraph": "Explore our livestock plans and see how each one works. Choose a plan that suits you and take the first step towards investing in real livestock in Bangladesh.",
       "ctaPrimary": "Explore Investment Plans",
       "ctaSecondary": "Meet Our Supervisors",
       "footnote": "Minimum investment starts from ৳40,000. All platform-level escrow funds are regulated."
@@ -504,10 +507,10 @@
   "plansPage": {
     "hero": {
       "tag": "Investment Opportunities",
-      "heading": "Find an investment that fits your goals",
-      "paragraph": "Explore livestock opportunities managed by verified supervisors and professional partners. Each opportunity has a defined investment unit, duration, and estimated return.",
-      "trust1": "Verified Opportunities",
-      "trust2": "Transparent Structure",
+      "heading": "Choose a Plan That Suits You.",
+      "paragraph": "Explore livestock plans managed by approved supervisors and trusted farmers. Each plan shows the investment amount, duration and estimated profit.",
+      "trust1": "Approved Investment Plans",
+      "trust2": "Clear Investment Plans",
       "trust3": "Regular Updates"
     },
     "filters": {
@@ -607,24 +610,24 @@
       "next": "Next"
     },
     "trust": {
-      "eyebrow": "Verification & Governance",
-      "heading": "Invest with clarity",
+      "eyebrow": "Checks & Security",
+      "heading": "Invest with Confidence",
       "items": {
         "allocation": {
-          "title": "Know your allocation",
-          "description": "Your committed funds map to a single bio-tagged live animal pool. No complex financial derivative pools or hidden asset layers."
+          "title": "See How Your Money Is Used",
+          "description": "Your money is linked to real animals, each with its own tag and record. There are no complicated investment products or hidden assets."
         },
         "track": {
           "title": "Track your livestock",
-          "description": "Access complete live dashboard logs of weekly growth markers, biosecurity status, and veterinarian inspection reports."
+          "description": "View regular growth updates, health checks and vet reports in your account."
         },
         "care": {
-          "title": "Verified care approvals",
-          "description": "Capital earmarked for food and treatment sits securely in trust, disbursed only upon digital verification by regional Supervisors."
+          "title": "Approved Livestock Care Costs",
+          "description": "Money set aside for animal vaccination and emergency care is held securely and paid out only after the supervisor checks and approves each request."
         },
         "settlement": {
-          "title": "Transparent settlement",
-          "description": "At point of seasonal maturity, trade receipt audits are issued directly to your investor wallet instantly."
+          "title": "Clear Final Payments",
+          "description": "When the animals are sold, the final payment details are sent straight to your Hadiana account."
         }
       }
     },
@@ -828,19 +831,19 @@
     "stewardsPage": {
     "hero": {
       "tag": "Our Supervisors",
-      "headingLine1": "Meet the People Behind",
-      "headingLine2": "the Journey.",
-      "paragraph": "Supervisors help coordinate farmers, livestock care and investment operations throughout the journey.",
+      "headingLine1": "Meet the People",
+      "headingLine2": "Who Make It Happen.",
+      "paragraph": "Supervisors oversee farmers, animal care and operations from start to sale.",
       "ctaPrimary": "Explore Investment Plans",
       "ctaSecondary": "How Hadiana Works",
       "imageAlt": "Bangladeshi farmer with Sahiwal cattle grazing at sunset"
     },
     "intro": {
       "tag": "Rooted in Local Knowledge",
-      "headingLine1": "Local Knowledge.",
-      "headingLine2": "Responsible Coordination.",
-      "paragraph1": "Hadiana works with supervisors who coordinate local farming operations and help keep each livestock investment moving through its journey.",
-      "paragraph2": "Farmers provide daily livestock care. Supervisors coordinate the relationship between farmers, livestock care and investment operations through Hadiana — rather than personally carrying out all farming activities."
+      "headingLine1": "Local Expertise.",
+      "headingLine2": "Trusted Care.",
+      "paragraph1": "Hadiana works with local supervisors who oversee farming activities and coordinate each livestock project.",
+      "paragraph2": "Farmers provide daily care for the animals, while supervisors monitor progress, check records and coordinate operations through Hadiana. This helps keep each project organised and transparent from start to sale."
     },
     "directory": {
       "tag": "Supervisor Directory",
@@ -982,24 +985,24 @@
     "aboutPage": {
     "hero": {
       "tag": "About Hadiana",
-      "headingLine1": "Building a more",
-      "headingLine2": "transparent way to invest in livestock.",
-      "paragraph": "Hadiana connects investors with local supervisors and partner farmers to participate in livestock investment opportunities, while making the journey visible from investment to sale.",
+      "headingLine1": "Making Livestock Investment",
+      "headingLine2": "Clearer and More Transparent.",
+      "paragraph": "Hadiana connects investors with local supervisors and farmers to invest in livestock projects, with clear updates from purchase to final sale.",
       "ctaPrimary": "Explore Investment Plans",
       "ctaSecondary": "How Hadiana Works",
       "imageAlt": "Bangladeshi farmer holding fresh hay in a modern dairy farm"
     },
     "whyKrishi": {
       "eyebrow": "Why Hadiana",
-      "headingLine1": "Livestock investment has",
-      "headingLine2": "always depended on trust.",
-      "paragraph": "Traditional livestock investment can provide limited visibility into money allocation, associated livestock, progress, expenses, sale and the final outcome.",
-      "purpose": "Hadiana was designed to make more of that journey visible."
+      "headingLine1": "Livestock Investment",
+      "headingLine2": "Starts with Trust.",
+      "paragraph": "Traditional livestock investment often offers limited information about how money is spent, which animals are purchased, their progress, running costs and final sale results.",
+      "purpose": "Hadiana makes every step clearer and easier to follow."
     },
     "connected": {
-      "headingLine1": "One platform.",
-      "headingLine2": "Multiple people.",
-      "headingLine3": "One connected journey.",
+      "headingLine1": "One Platform.",
+      "headingLine2": "Everyone Connected.",
+      "headingLine3": "Every Step Visible.",
       "stages": {
         "investor": { "title": "Investor", "description": "Provides investment capital and follows the investment journey." },
         "krishi": { "title": "Hadiana", "description": "Provides the platform, records, workflows and visibility connecting the participants." },
@@ -1010,7 +1013,7 @@
     },
     "lifecycle": {
       "eyebrow": "The Investment Journey",
-      "heading": "From investment to outcome, the journey stays connected.",
+      "heading": "Connected from Investment to Final Sale.",
       "stages": {
         "investment": "Investment",
         "deposited": "Funds Deposited",
@@ -1021,11 +1024,11 @@
         "sale": "Sale",
         "settlement": "Settlement"
       },
-      "paragraph": "Each investment can be connected to individual livestock and followed through key stages of the investment lifecycle."
+      "paragraph": "Each investment is linked to specific animals, allowing you to follow their progress from purchase to final sale."
     },
     "transparency": {
       "eyebrow": "Transparency",
-      "heading": "Designed so the journey stays visible.",
+      "heading": "Clear Updates at Every Step.",
       "items": {
         "records": { "title": "Investment Records", "description": "Follow investment and livestock records throughout the journey." },
         "updates": { "title": "Livestock Updates", "description": "Photos, notes and progress information help keep livestock activity visible." },
@@ -1035,7 +1038,7 @@
     },
     "clearRoles": {
       "eyebrow": "Clear Roles",
-      "heading": "Trust starts with clear roles.",
+      "heading": "Trust Through Clear Responsibilities.",
       "roles": {
         "investor": { "title": "Investor", "description": "Provides investment capital and follows the investment journey." },
         "steward": { "title": "Supervisor", "description": "Coordinates local livestock operations and works with farmers." },
@@ -1046,11 +1049,11 @@
     },
     "allocation": {
       "eyebrow": "Investment Allocation",
-      "heading": "Know what your investment is allocated toward.",
+      "heading": "Know Where Your Money Goes.",
       "items": {
-        "animal": { "title": "Animal Allocation", "description": "The expected portion of the investment intended for acquiring the livestock unit." },
-        "care": { "title": "Care & Emergency Allocation", "description": "The expected budget for eligible livestock care and emergency-related expenses." },
-        "record": { "title": "Investment Record", "description": "The investment remains connected to its investment batch and associated livestock throughout the journey." }
+        "animal": { "title": "Animal Purchase Cost", "description": "The amount of your investment set aside to buy the animal." },
+        "care": { "title": "Animal Care Fund", "description": "The amount set aside for animal care, health checks, medicines and emergency expenses." },
+        "record": { "title": "Investment Record", "description": "Your investment is linked to its project and assigned animal(s), so you can follow its progress from purchase to sale." }
       }
     },
     "realLivestock": {
@@ -1070,9 +1073,9 @@
       }
     },
     "honestReturns": {
-      "headingLine1": "We don't promise what",
-      "headingLine2": "livestock cannot guarantee.",
-      "paragraph": "Livestock investment outcomes can vary based on animal health, market conditions, purchase and sale prices, care costs and other circumstances.",
+      "headingLine1": "No Guaranteed Returns.",
+      "headingLine2": "Just Real Livestock and Clear Records.",
+      "paragraph": "Animal health, market prices, purchase costs, care expenses and other factors can affect the final outcome of your investment.",
       "qualification": "Estimated ROI is an estimate, not a guaranteed return.",
       "link": "Read the Risk Disclosure"
     },
@@ -1084,11 +1087,13 @@
         "stewards": "A platform connecting investors, supervisors and farmers",
         "updates": "A place to make relevant updates and records more visible"
       },
-      "isNotLabel": "Hadiana is not",
+      "isNotLabel": "What Hadiana Does Not Promise",
+      "isNotNote": "Note: Any withdrawal fees charged by banks or mobile wallet providers are payable by the investor. Hadiana does not charge its own withdrawal fee.",
       "isNotItems": {
-        "guarantee": "A guarantee of investment returns",
-        "judgment": "A replacement for independent financial judgment",
-        "promise": "A promise that every livestock investment will be profitable"
+        "guarantee": "Guaranteed profits or fixed returns.",
+        "judgment": "A replacement for your own investment decisions.",
+        "promise": "That every livestock project will make a profit.",
+        "withdrawals": "Free withdrawals where banks or mobile wallet providers charge transaction fees."
       }
     },
     "meetStewards": {
@@ -1697,7 +1702,7 @@
       "copyright": "© {year} Green Aro Bangladesh Ltd, T/A Hadiana.com. All rights reserved.",
       "privacy": "Privacy Policy",
       "terms": "Terms and Conditions",
-      "madeIn": "Made with Care in Bangladesh"
+      "madeIn": "Proudly Made in Bangladesh"
     }
   },
   "app": {
@@ -2121,7 +2126,7 @@
     "reports": {
       "title": "Reports",
       "subtitle": "Download PDF statements of your batches and your wallet.",
-      "download": "Download PDF",
+      "download": "Statement (PDF)",
       "downloadBn": "বাংলা PDF",
       "downloadEn": "English PDF",
       "walletHeading": "Wallet statement",

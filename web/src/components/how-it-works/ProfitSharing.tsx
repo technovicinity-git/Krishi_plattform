@@ -48,6 +48,9 @@ export function ProfitSharing() {
                   </li>
                 ))}
               </ul>
+              <p className="text-[14px] leading-[1.6] text-ink-secondary">
+                {t("info.summary")}
+              </p>
               <p className="text-[12px] italic text-brand">
                 {t("info.footnote")}
               </p>

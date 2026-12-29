@@ -6,7 +6,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { FaqAccordion } from "@/components/faq/FaqAccordion";
 
 const HOME_ITEMS = ["q1", "q2", "q3", "q4", "q5"] as const;
-const DETAIL_ITEMS = ["q1", "q2", "q3", "q4", "q5", "q6", "q7"] as const;
+const DETAIL_ITEMS = ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8"] as const;
 
 export default async function FaqPage() {
   const t = await getTranslations("home.faq");
