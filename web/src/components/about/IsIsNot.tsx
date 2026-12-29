@@ -4,7 +4,7 @@ import { Section } from "@/components/ui/Section";
 import { NavIcon } from "@/components/dashboard/NavIcon";
 
 const IS_KEYS = ["platform", "tracking", "stewards", "updates"] as const;
-const IS_NOT_KEYS = ["guarantee", "judgment", "promise"] as const;
+const IS_NOT_KEYS = ["guarantee", "judgment", "promise", "withdrawals"] as const;
 
 export function IsIsNot() {
   const t = useTranslations("aboutPage.isIsNot");
@@ -57,6 +57,7 @@ export function IsIsNot() {
                 </div>
               ))}
             </div>
+            <p className="text-[13px] leading-[1.6] text-ink-tertiary">{t("isNotNote")}</p>
           </div>
         </div>
       </Container>

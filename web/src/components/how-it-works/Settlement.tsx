@@ -32,6 +32,9 @@ export function Settlement() {
               <p className="text-[11px] italic text-ink-tertiary">
                 {t("explanation.footnote")}
               </p>
+              <p className="text-[13px] leading-[1.6] text-ink-secondary">
+                {t("explanation.feeNote")}
+              </p>
             </div>
 
             <div className="flex flex-col gap-5 rounded-[8px] border border-border-light bg-white p-8">

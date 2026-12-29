@@ -6,7 +6,7 @@ import { Pill } from "@/components/ui/Pill";
 import { CheckCircle } from "@/components/icons";
 
 const STEPS = ["phone", "kyc", "withdrawal", "deposit"] as const;
-const CHECK_KEYS = ["name", "phone", "email", "nid", "address", "photo"] as const;
+const CHECK_KEYS = ["name", "phone", "nid", "address", "email"] as const;
 
 export function StepOnboarding() {
   const t = useTranslations("howItWorks.stepOnboarding");
@@ -51,6 +51,7 @@ export function StepOnboarding() {
               <p className="text-[14px] leading-[1.5] text-ink-secondary">
                 {t("infoCard.paragraph")}
               </p>
+              <p className="text-[14px] font-semibold text-ink">{t("infoCard.listLabel")}</p>
               <ul className="flex flex-col gap-3">
                 {CHECK_KEYS.map((key) => (
                   <li key={key} className="flex items-center gap-3">
